@@ -65,9 +65,14 @@ export async function lightUp(actor, item) {
   const beforeLock = already ? !!token.getFlag(MODULE_ID, "beforeLock") : !!token.lockRotation;
   // A beam turns with the token's rotation: the token's picture is held upright meanwhile, so a portrait does not spin.
   const beam = (light.angle ?? 360) < 360;
+  const held = beam && setting("uprightImage");
+  // While the picture is held upright, only the beam uses the rotation: the token's own rotation is kept aside
+  // and given back when the light goes out, so the picture does not swing to where the beam pointed.
+  const beforeRotation = already ? token.getFlag(MODULE_ID, "beforeRotation") : (held ? token.rotation : null);
   await token.update({
-    light, lockRotation: (beam && setting("uprightImage")) ? true : beforeLock,
-    [`flags.${MODULE_ID}.lit`]: item.id, [`flags.${MODULE_ID}.before`]: before, [`flags.${MODULE_ID}.beforeLock`]: beforeLock
+    light, lockRotation: held ? true : beforeLock,
+    [`flags.${MODULE_ID}.lit`]: item.id, [`flags.${MODULE_ID}.before`]: before, [`flags.${MODULE_ID}.beforeLock`]: beforeLock,
+    [`flags.${MODULE_ID}.beforeRotation`]: beforeRotation ?? null
   });
   return true;
 }
@@ -77,10 +82,15 @@ export async function putOut(actor) {
   const token = tokenOf(actor)?.document;
   if ( !token?.getFlag(MODULE_ID, "lit") ) return false;
   const before = token.getFlag(MODULE_ID, "before") ?? { bright: 0, dim: 0 };
-  await token.update({
+  const changes = {
     light: before, lockRotation: !!token.getFlag(MODULE_ID, "beforeLock"),
-    [`flags.${MODULE_ID}.-=lit`]: null, [`flags.${MODULE_ID}.-=before`]: null, [`flags.${MODULE_ID}.-=beforeLock`]: null
-  });
+    [`flags.${MODULE_ID}.-=lit`]: null, [`flags.${MODULE_ID}.-=before`]: null, [`flags.${MODULE_ID}.-=beforeLock`]: null,
+    [`flags.${MODULE_ID}.-=beforeRotation`]: null
+  };
+  const rotation = token.getFlag(MODULE_ID, "beforeRotation");
+  if ( Number.isFinite(rotation) ) changes.rotation = rotation;
+  // No turning animation: the picture never moved on screen.
+  await token.update(changes, { animate: false });
   return true;
 }
 
