@@ -80,11 +80,31 @@ function html() {
  * there, and frames placed under it ended up off the screen.)
  */
 function place() {
-  const sidebar = document.getElementById("sidebar")?.getBoundingClientRect();
-  const edge = (sidebar && sidebar.width) ? sidebar.left : window.innerWidth;
+  // The sidebar is two elements: its strip of tabs, and the drawer that slides out beside it.
+  let edge = window.innerWidth;
+  for ( const id of ["sidebar", "sidebar-content"] ) {
+    const box = document.getElementById(id)?.getBoundingClientRect();
+    if ( box && box.width && box.height ) edge = Math.min(edge, box.left);
+  }
+  watchSidebar();
   root.style.left = "auto";
   root.style.right = `${Math.round(Math.max(0, window.innerWidth - edge) + 14)}px`;
   root.style.setProperty("--dasc-party-scale", setting("partyScale"));
+}
+
+let watching = false;
+/** Follow the drawer while it slides open or shut: the hook fires before the animation, and its size changes after. */
+function watchSidebar() {
+  if ( watching ) return;
+  const parts = ["sidebar", "sidebar-content"].map(id => document.getElementById(id)).filter(Boolean);
+  if ( !parts.length ) return;
+  watching = true;
+  const observer = new ResizeObserver(() => root && place());
+  for ( const part of parts ) {
+    observer.observe(part);
+    part.addEventListener("transitionend", () => root && place());
+  }
+  Hooks.on("collapseSidebar", () => { for ( const delay of [60, 200, 400, 700] ) setTimeout(() => root && place(), delay); });
 }
 
 async function resize(direction) {
