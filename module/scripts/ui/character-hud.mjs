@@ -143,45 +143,25 @@ function handMenu(actor, hand, anchor) {
   openMenu(anchor, entries);
 }
 
-/**
- * Roll at once through the system's third-party entry (`actor.runRoll`): the system's dialog and card are kept, but
- * a Keeper rolling for a player's investigator does not get the system's "standby" button instead of the dice.
- * @param {{itemUuid?: string, attribute?: string, characteristic?: string, skill?: string}} what
- */
-async function roll(actor, what, event) {
-  const fastForward = !!event?.shiftKey;
-  try {
-    if ( what.skill ) {
-      const skill = await actor.getItemOrAdd(what.skill, "skill");
-      if ( !skill ) return;
-      what = { itemUuid: skill.uuid };
-    }
-    await actor.runRoll({ ...what, fastForward });
-  }
-  catch (error) {
-    // Closing the system's dialog ends in an error inside runRoll: nothing to report.
-    if ( !(error instanceof TypeError) ) console.error(`${MODULE_ID} | roll failed`, error);
-  }
-}
-
 function rollMenu(actor, anchor) {
+  const shift = event => !!event?.shiftKey;
   const entries = [];
   const characteristics = Object.keys(actor.system.characteristics ?? {});
   const sys = key => game.i18n.localize(`CoC7.${key}`);
   // The three everyday rolls first, apart: Luck, Idea (INT) and Know (EDU).
-  if ( actor.system.attribs?.lck ) entries.push({ label: sys("Luck"), icon: "fa-clover", callback: event => roll(actor, { attribute: "lck" }, event) });
-  if ( characteristics.includes("int") ) entries.push({ label: sys("Idea"), icon: "fa-lightbulb", callback: event => roll(actor, { characteristic: "int" }, event) });
-  if ( characteristics.includes("edu") ) entries.push({ label: sys("Know"), icon: "fa-book-open", callback: event => roll(actor, { characteristic: "edu" }, event) });
+  if ( actor.system.attribs?.lck ) entries.push({ label: sys("Luck"), icon: "fa-clover", callback: event => actor.attributeCheck("lck", shift(event)) });
+  if ( characteristics.includes("int") ) entries.push({ label: sys("Idea"), icon: "fa-lightbulb", callback: event => actor.characteristicCheck("int", shift(event)) });
+  if ( characteristics.includes("edu") ) entries.push({ label: sys("Know"), icon: "fa-book-open", callback: event => actor.characteristicCheck("edu", shift(event)) });
   if ( characteristics.length ) entries.push({ heading: true, label: t("Rolls.Characteristics") });
   for ( const key of characteristics ) {
     const full = { str: "Strength", con: "Constitution", siz: "Size", dex: "Dexterity", app: "Appearance", int: "Intelligence", pow: "Power", edu: "Education" }[key];
     const label = full ? game.i18n.localize(`CHARAC.${full}`) : key.toUpperCase();
-    entries.push({ label, icon: "fa-dice-d10", callback: event => roll(actor, { characteristic: key }, event) });
+    entries.push({ label, icon: "fa-dice-d10", callback: event => actor.characteristicCheck(key, shift(event)) });
   }
-  if ( actor.system.attribs?.san ) entries.push({ label: t("Rolls.Sanity"), icon: "fa-brain", callback: event => roll(actor, { attribute: "san" }, event) });
+  if ( actor.system.attribs?.san ) entries.push({ label: t("Rolls.Sanity"), icon: "fa-brain", callback: event => actor.attributeCheck("san", shift(event)) });
   const skills = actor.items.filter(item => item.type === "skill").sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   if ( skills.length ) entries.push({ heading: true, label: t("Rolls.Skills") });
-  for ( const skill of skills ) entries.push({ label: skill.name, icon: "fa-dice-d10", callback: event => roll(actor, { itemUuid: skill.uuid }, event) });
+  for ( const skill of skills ) entries.push({ label: skill.name, icon: "fa-dice-d10", callback: event => actor.skillCheck(skill.uuid, shift(event)) });
   openMenu(anchor, entries, { title: t("Rolls.Title"), search: true });
 }
 
@@ -195,7 +175,7 @@ function onClick(event) {
   const button = event.target.closest("[data-action]");
   switch ( button?.dataset.action ) {
     case "sheet": return actor.sheet.render(true);
-    case "spot": return roll(actor, { skill: SPOT_HIDDEN }, event);
+    case "spot": return actor.skillCheck(SPOT_HIDDEN, event.shiftKey);
     case "rolls": return rollMenu(actor, button);
     case "hide": return game.settings.set(MODULE_ID, "hudHidden", true);
     case "show": return game.settings.set(MODULE_ID, "hudHidden", false);
