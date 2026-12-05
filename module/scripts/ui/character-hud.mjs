@@ -72,7 +72,7 @@ function html(actor) {
       <button type="button" class="face" data-action="sheet" data-tooltip="${escape(t("Portrait.Open", { name: actor.name }))}" style="background-image:url('${escape(actor.img)}')"><span class="blood"></span></button>
       <div class="glass"></div>
       <button type="button" class="sat spot" data-action="spot" data-tooltip="${escape(t("Spot"))}"><i class="fa-solid fa-magnifying-glass"></i></button>
-      <button type="button" class="sat roll" data-action="rolls" data-tooltip="${escape(t("Rolls"))}"><i class="fa-solid fa-dice-d10"></i></button>
+      <button type="button" class="sat roll" data-action="rolls" data-tooltip="${escape(t("Rolls.Title"))}"><i class="fa-solid fa-dice-d10"></i></button>
       <button type="button" class="hide" data-action="hide" data-tooltip="${escape(t("Hud.Hide"))}"><i class="fa-solid fa-chevron-down"></i></button>
     </div>
     ${handHtml(actor, "right", hands.right, lit)}`;
@@ -153,7 +153,7 @@ function rollMenu(actor, anchor) {
   const skills = actor.items.filter(item => item.type === "skill").sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   if ( skills.length ) entries.push({ heading: true, label: t("Rolls.Skills") });
   for ( const skill of skills ) entries.push({ label: skill.name, icon: "fa-dice-d10", callback: event => actor.skillCheck(skill.uuid, shift(event)) });
-  openMenu(anchor, entries, { title: t("Rolls"), search: true });
+  openMenu(anchor, entries, { title: t("Rolls.Title"), search: true });
 }
 
 function onClick(event) {

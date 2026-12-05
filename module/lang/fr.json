@@ -10,7 +10,7 @@
   "DASC.Hud.Hide": "Masquer",
   "DASC.Hud.Show": "Afficher",
   "DASC.Spot": "Trouver Objet Caché",
-  "DASC.Rolls": "Jets",
+  "DASC.Rolls.Title": "Jets",
   "DASC.Hand.Left": "Main gauche",
   "DASC.Hand.Right": "Main droite",
   "DASC.Hand.Empty": "{hand} libre — clic : prendre un objet",

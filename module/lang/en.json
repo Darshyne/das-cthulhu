@@ -10,7 +10,7 @@
   "DASC.Hud.Hide": "Hide",
   "DASC.Hud.Show": "Show",
   "DASC.Spot": "Spot Hidden",
-  "DASC.Rolls": "Rolls",
+  "DASC.Rolls.Title": "Rolls",
   "DASC.Hand.Left": "Left hand",
   "DASC.Hand.Right": "Right hand",
   "DASC.Hand.Empty": "{hand} free — click: take an object",
