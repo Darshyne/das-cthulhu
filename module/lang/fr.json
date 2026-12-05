@@ -103,5 +103,7 @@
   "DASC.Frame.sun": "Soleil levant",
   "DASC.Frame.chev": "Chevrons",
   "DASC.Frame.oval": "Médaillon",
-  "DASC.Frame.block": "Double filet"
+  "DASC.Frame.block": "Double filet",
+  "DASC.Settings.SmoothMovement.Name": "Déplacement adouci",
+  "DASC.Settings.SmoothMovement.Hint": "Les pions accélèrent au départ et freinent à l'arrivée, sur tout le trajet, au lieu de glisser à vitesse constante."
 }

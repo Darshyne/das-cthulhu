@@ -33,6 +33,7 @@ export const TABS = [
     range("shadowStrength", "world", 1, 0.4, 1.6, 0.1)
   ] },
   { id: "Map", icon: "fa-solid fa-map-location-dot", settings: [
+    bool("smoothMovement", "world"),
     bool("groundMenu", "client"),
     bool("attackMenu", "client")
   ] }

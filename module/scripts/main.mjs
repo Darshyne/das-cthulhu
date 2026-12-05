@@ -10,6 +10,7 @@ import { registerSettings } from "./settings.mjs";
 import { registerSettingsMenu } from "./ui/settings-window.mjs";
 import { registerLightHooks } from "./data/lights.mjs";
 import { registerCombatHooks } from "./data/combat.mjs";
+import { installMotion } from "./move/motion.mjs";
 
 let pending = null;
 
@@ -32,7 +33,7 @@ Hooks.once("init", () => {
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows
   });
   registerSettingsMenu();
-  if ( isCoC7() ) { registerShadows(); registerLightHooks(); }
+  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); }
 });
 
 Hooks.once("ready", () => {
