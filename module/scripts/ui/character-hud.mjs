@@ -83,6 +83,7 @@ function place() {
   const hotbar = document.getElementById("hotbar")?.getBoundingClientRect();
   const bottom = (hotbar && hotbar.height) ? (window.innerHeight - hotbar.top) + 14 : 18;
   root.style.bottom = `${Math.round(bottom)}px`;
+  root.style.setProperty("--dasc-scale", setting("hudScale"));
 }
 
 export function renderCharacterHud() {

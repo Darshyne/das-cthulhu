@@ -6,6 +6,9 @@ import { mountPartyHud, renderPartyHud } from "./ui/party-hud.mjs";
 import { mountCombatHud, renderCombatHud } from "./ui/combat-hud.mjs";
 import { refreshAllShadows, registerShadows } from "./shadows/shadows.mjs";
 import { registerGroundMenu } from "./move/ground-menu.mjs";
+import { registerSettings } from "./settings.mjs";
+import { registerSettingsMenu } from "./ui/settings-window.mjs";
+import { registerLightHooks } from "./data/lights.mjs";
 
 let pending = null;
 
@@ -19,24 +22,12 @@ function refresh() {
 }
 
 Hooks.once("init", () => {
-  const world = (key, name) => game.settings.register(MODULE_ID, key, {
-    name: `DASC.Settings.${name}.Name`, hint: `DASC.Settings.${name}.Hint`,
-    scope: "client", config: true, type: Boolean, default: true, onChange: refresh
+  // Shadows are the Keeper's choice for the whole table; the rest redraws the HUDs.
+  registerSettings({
+    "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows
   });
-  world("tremor", "Tremor");
-  world("party", "Party");
-  world("combat", "Combat");
-  // Shadows are the Keeper's choice for the whole table.
-  for ( const [key, name] of [["contactShadows", "ContactShadows"], ["castShadows", "CastShadows"]] ) {
-    game.settings.register(MODULE_ID, key, {
-      name: `DASC.Settings.${name}.Name`, hint: `DASC.Settings.${name}.Hint`,
-      scope: "world", config: true, type: Boolean, default: true, onChange: refreshAllShadows
-    });
-  }
-  if ( isCoC7() ) registerShadows();
-  for ( const key of ["hudHidden", "partyHidden"] ) {
-    game.settings.register(MODULE_ID, key, { scope: "client", config: false, type: Boolean, default: false, onChange: refresh });
-  }
+  registerSettingsMenu();
+  if ( isCoC7() ) { registerShadows(); registerLightHooks(); }
 });
 
 Hooks.once("ready", () => {

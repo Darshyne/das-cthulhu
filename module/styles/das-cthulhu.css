@@ -18,7 +18,7 @@
 .dasc button:focus-visible { outline: 1px solid var(--dasc-bone); }
 
 /* ================= Character HUD ================= */
-#dasc-character { left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; pointer-events: none; }
+#dasc-character { left: 50%; transform: translateX(-50%) scale(var(--dasc-scale, 1)); transform-origin: bottom center; display: flex; align-items: center; gap: 16px; pointer-events: none; }
 #dasc-character > * { pointer-events: auto; }
 
 #dasc-character .portrait { position: relative; width: 128px; height: 128px; --wounds: 0; --san-left: 1; --amp: 0px; --tremor: 20s; }
@@ -124,15 +124,31 @@
 /* ================= Popup menu ================= */
 .dasc-menu { z-index: 200; min-width: 150px; max-width: 260px; padding: 4px;
   background: var(--dasc-page) center / 300px; border: 1px solid var(--dasc-line); border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .7); }
-.dasc-menu header { padding: 3px 8px 5px; font: 12px var(--dasc-title); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.dasc-menu header { text-align: left; padding: 3px 8px 5px; font: 12px var(--dasc-title); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
 .dasc-menu input[type="search"] { width: 100%; height: 24px; margin-bottom: 4px; padding: 0 6px; font: inherit; color: var(--dasc-bone);
   background: rgba(0, 0, 0, .4); border: 1px solid var(--dasc-line); border-radius: 2px; }
 .dasc-menu .rows { max-height: 46vh; overflow-y: auto; scrollbar-width: thin; }
-.dasc-menu .heading { padding: 6px 8px 2px; font: 10px var(--dasc-title); letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
-.dasc-menu .rows button { display: flex; align-items: center; gap: 8px; width: 100%; height: auto; padding: 4px 8px; text-align: left;
+.dasc-menu .heading { text-align: left; padding: 6px 8px 2px; font: 10px var(--dasc-title); letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.dasc-menu .rows button { display: flex; align-items: center; gap: 8px; width: 100%; height: auto; padding: 4px 8px; justify-content: flex-start; text-align: left;
   background: none; border: 0; border-radius: 2px; font-size: 13px; }
 .dasc-menu .rows button[hidden] { display: none; }
 .dasc-menu .rows button:hover { background: rgba(255, 255, 255, .08); }
 .dasc-menu .rows button i { width: 18px; text-align: center; font-size: 12px; opacity: .8; }
 .dasc-menu .rows button img { width: 20px; height: 20px; border: 0; border-radius: 50%; object-fit: cover; }
-.dasc-menu .rows button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dasc-menu .rows button span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Settings window: Foundry's own form styles, tabs on the left ---------- */
+.dasc-settings .dasc-settings-body { display: flex; gap: 14px; min-height: 300px; }
+.dasc-settings .dasc-settings-tabs { flex: 0 0 150px; display: flex; flex-direction: column; gap: 2px; padding-right: 10px; border-right: 1px solid var(--color-border, rgba(128, 128, 128, .4)); }
+.dasc-settings .dasc-settings-tabs a { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 3px; cursor: pointer; opacity: .75; }
+.dasc-settings .dasc-settings-tabs a i { width: 18px; text-align: center; }
+.dasc-settings .dasc-settings-tabs a:hover { opacity: 1; }
+.dasc-settings .dasc-settings-tabs a.active { opacity: 1; background: rgba(128, 128, 128, .18); font-weight: bold; }
+.dasc-settings .dasc-settings-panes { flex: 1; min-width: 0; }
+.dasc-settings .pane { display: flex; flex-direction: column; gap: 12px; }
+.dasc-settings .pane[hidden] { display: none; }
+.dasc-settings fieldset { display: flex; flex-direction: column; gap: 8px; }
+.dasc-settings .form-group { flex-wrap: wrap; }
+.dasc-settings .form-group .hint { flex: 0 0 100%; margin: 0; }
+.dasc-settings .form-footer { display: flex; gap: 8px; margin-top: 12px; }
+.dasc-settings .form-footer button { flex: 1; }

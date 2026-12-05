@@ -1,6 +1,6 @@
 // Light sources carried in hand. An object is a light when it carries `flags.das-cthulhu.light`
 // (a partial token light config) or when its name matches one of the presets below.
-import { MODULE_ID, t } from "../constants.mjs";
+import { MODULE_ID, setting, t } from "../constants.mjs";
 import { tokenOf } from "./actor.mjs";
 
 const WARM = "#ffc98a";
@@ -8,7 +8,7 @@ const FLAME = "#ffb066";
 
 /** Radii in metres; converted to the scene's unit when lit. Order matters: the first match wins. */
 const PRESETS = [
-  { id: "flashlight", match: /lampe[ -]?torche|lampe de poche|flashlight|electric torch|pocket (lamp|torch)/i,
+  { id: "flashlight", match: /lampe[ -]?torche|lampe de poche|(lampe|torche) [ée]lectrique|flashlight|electric (torch|lamp)|pocket (lamp|torch)/i,
     light: { bright: 6, dim: 14, angle: 55, color: "#fff1d0", alpha: 0.22, animation: { type: null } } },
   { id: "lantern", match: /lanterne|lampe[- ]temp[êe]te|lampe à (pétrole|huile)|lantern|oil lamp|kerosene/i,
     light: { bright: 4, dim: 9, angle: 360, color: WARM, alpha: 0.28, animation: { type: "torch", speed: 1, intensity: 1 } } },
@@ -54,9 +54,21 @@ export async function lightUp(actor, item) {
   if ( !token ) { ui.notifications.warn(t("Warn.NoToken", { name: actor.name })); return false; }
   const scene = token.parent;
   const light = foundry.utils.deepClone(source.light);
-  if ( !source.custom ) { light.bright = fromMetres(light.bright, scene); light.dim = fromMetres(light.dim, scene); }
-  const before = token.getFlag(MODULE_ID, "lit") ? token.getFlag(MODULE_ID, "before") : token.light.toObject();
-  await token.update({ light, [`flags.${MODULE_ID}.lit`]: item.id, [`flags.${MODULE_ID}.before`]: before });
+  if ( !source.custom ) {
+    const reach = setting("lightRange");
+    light.bright = fromMetres(light.bright * reach, scene);
+    light.dim = fromMetres(light.dim * reach, scene);
+    if ( source.id === "flashlight" ) light.angle = setting("flashlightAngle");
+  }
+  const already = !!token.getFlag(MODULE_ID, "lit");
+  const before = already ? token.getFlag(MODULE_ID, "before") : token.light.toObject();
+  const beforeLock = already ? !!token.getFlag(MODULE_ID, "beforeLock") : !!token.lockRotation;
+  // A beam turns with the token's rotation: the token's picture is held upright meanwhile, so a portrait does not spin.
+  const beam = (light.angle ?? 360) < 360;
+  await token.update({
+    light, lockRotation: (beam && setting("uprightImage")) ? true : beforeLock,
+    [`flags.${MODULE_ID}.lit`]: item.id, [`flags.${MODULE_ID}.before`]: before, [`flags.${MODULE_ID}.beforeLock`]: beforeLock
+  });
   return true;
 }
 
@@ -65,10 +77,30 @@ export async function putOut(actor) {
   const token = tokenOf(actor)?.document;
   if ( !token?.getFlag(MODULE_ID, "lit") ) return false;
   const before = token.getFlag(MODULE_ID, "before") ?? { bright: 0, dim: 0 };
-  await token.update({ light: before, [`flags.${MODULE_ID}.-=lit`]: null, [`flags.${MODULE_ID}.-=before`]: null });
+  await token.update({
+    light: before, lockRotation: !!token.getFlag(MODULE_ID, "beforeLock"),
+    [`flags.${MODULE_ID}.-=lit`]: null, [`flags.${MODULE_ID}.-=before`]: null, [`flags.${MODULE_ID}.-=beforeLock`]: null
+  });
   return true;
 }
 
 export async function toggleLight(actor, item) {
   return (litItemId(actor) === item.id) ? putOut(actor) : lightUp(actor, item);
+}
+
+/** Does this token carry a beam (a light of this module narrower than a full circle)? */
+export const hasBeam = token => !!token?.getFlag(MODULE_ID, "lit") && ((token.light?.angle ?? 360) < 360);
+
+/** Turn the beam towards a point of the scene. Foundry's rotation 0 looks down the screen. */
+export async function aimBeam(token, point) {
+  const { x, y } = token.object.center;
+  const degrees = (Math.atan2(point.y - y, point.x - x) * 180 / Math.PI) - 90;
+  return token.update({ rotation: ((degrees % 360) + 360) % 360 });
+}
+
+/** A token that carries a beam turns in the direction it walks, whatever the core's auto-rotate setting. */
+export function registerLightHooks() {
+  Hooks.on("preMoveToken", (token, move) => {
+    if ( hasBeam(token) && setting("coneFollows") ) move.autoRotate = true;
+  });
 }

@@ -17,7 +17,12 @@ No figures on screen: this is a game of mood first.
 - **Party frames** — portrait and name; HP, SAN and MP on hover, for the Keeper and for a player's own character.
 - **Combat strip** — order of action, firearm ready, end of turn.
 - **Token shadows** — a contact shadow, and shadows cast by the scene's and hand-held lights.
-- **Right-click on the map** — "Go here", with a path around walls.
+- **Right-click on the map** — "Go here", with a path around walls; "Light this way" when a flashlight is lit.
+- **Right-click on another token** — attack it; a firearm lists its firing modes (single shot, multiple shots,
+  burst, full auto) and sets the chosen one on the system's card.
+- **Flashlights light in a cone**, turned towards the walk; the token's picture stays upright.
+- **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Map; what the Keeper sets
+  for the whole table, and what each player sets for their own machine.
 
 ## Install
 

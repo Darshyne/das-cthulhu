@@ -80,7 +80,7 @@ function syncContact(token) {
   shadow.elevation = groundOf(token.document);
   shadow.sortLayer = sortLayer(1);
   shadow.sort = mesh.sort;
-  shadow.alpha = geom.alpha * token.alpha * token.document.alpha;
+  shadow.alpha = Math.min(1, geom.alpha * setting("shadowStrength") * token.alpha * token.document.alpha);
   shadow.visible = mesh.visible;
 }
 
@@ -158,7 +158,7 @@ function syncCast(token) {
     height: (token.document.depth || 1) * grid.distance,
     elevation: token.document.elevation - ground
   };
-  const strength = CAST.intensity * token.alpha * token.document.alpha;
+  const strength = CAST.intensity * setting("shadowStrength") * token.alpha * token.document.alpha;
 
   let used = 0;
   for ( const { source, intensity } of picks ) {

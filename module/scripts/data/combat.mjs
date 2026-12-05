@@ -71,3 +71,47 @@ export async function toggleGun(combatant) {
   const initiative = await combatant.actor.rollInitiative(ready, { hidden: combatant.hidden });
   if ( !ready || (combatant.initiative < initiative) ) await game.combat.setInitiative(combatant.id, initiative);
 }
+
+const RANGED = "CoC7ChatCombatRanged";
+/** Firing modes of the system's ranged card, with the weapon data that offers each. */
+const MODES = [
+  ["singleShot", "CoC7.rangeCombatCard.SingleShot", item => item.system.singleShot],
+  ["multipleShots", "CoC7.rangeCombatCard.MultipleShots", item => item.system.multipleShots],
+  ["burst", "CoC7.rangeCombatCard.Burst", item => item.system.properties?.brst],
+  ["fullAuto", "CoC7.rangeCombatCard.FullAuto", item => item.system.properties?.auto]
+];
+
+/** The firing modes this weapon offers on the system's card, named by the system. */
+export function firingModes(item) {
+  if ( !item?.system?.properties?.rngd ) return [];
+  return MODES.filter(([, , offered]) => { try { return !!offered(item); } catch { return false; } })
+    .map(([id, label]) => ({ id, label: game.i18n.localize(label) }));
+}
+
+/**
+ * Attack a token with a weapon: the system opens its own card. For a firearm, the wanted firing mode is then set
+ * by pressing the card's own switch.
+ */
+export async function attack(actor, item, target, mode = null) {
+  target?.setTarget(true, { releaseOthers: true });
+  if ( !mode ) return actor.weaponCheck({ id: item.id });
+  const created = new Promise(done => {
+    const timeout = setTimeout(() => { Hooks.off("createChatMessage", hook); done(null); }, 5000);
+    const hook = Hooks.on("createChatMessage", message => {
+      const load = message.flags?.[SYSTEM_ID]?.load;
+      if ( (load?.as !== RANGED) || (load.itemUuid !== item.uuid) ) return;
+      clearTimeout(timeout);
+      Hooks.off("createChatMessage", hook);
+      done(message);
+    });
+  });
+  await actor.weaponCheck({ id: item.id });
+  const message = await created;
+  if ( !message || message.flags[SYSTEM_ID].load[mode] ) return;
+  // The card is drawn a moment after the message exists.
+  for ( let tries = 0; tries < 20; tries++ ) {
+    const button = cardOf(message.id)?.querySelector(`[data-action="toggleValue"][data-set="${mode}"]`);
+    if ( button ) { if ( !button.disabled ) button.click(); return; }
+    await new Promise(done => setTimeout(done, 100));
+  }
+}

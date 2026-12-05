@@ -1,8 +1,10 @@
 // Right-click on the map: "Go here", with a path that walks around walls. Right-click on another token: attack
 // with what is held. A right-drag still pans the map, and a right-click on one's own token keeps Foundry's token HUD.
-import { MODULE_ID, t } from "../constants.mjs";
+import { MODULE_ID, setting, t } from "../constants.mjs";
 import { hudActor, tokenOf } from "../data/actor.mjs";
 import { handsOf, kindOf } from "../data/hands.mjs";
+import { attack, firingModes } from "../data/combat.mjs";
+import { aimBeam, hasBeam } from "../data/lights.mjs";
 import { openMenu } from "../ui/menu.mjs";
 import { findPath, turningPoints } from "./pathfind.mjs";
 
@@ -83,22 +85,36 @@ function onRightClick(event) {
   const point = canvas.mousePosition;
   const hovered = canvas.tokens.hover;
 
-  // Another token: attack with what is held. The Keeper keeps Foundry's own token HUD there.
+  // Another token: attack it. Weapons held come first; with empty hands, every weapon of the sheet (fists included).
   if ( hovered ) {
-    if ( (hovered === token) || hovered.isOwner || game.user.isGM ) return;
-    const weapons = Object.values(handsOf(actor)).filter(item => kindOf(item) === "weapon");
+    if ( (hovered === token) || !setting("attackMenu") ) return;
+    if ( hovered.isOwner && !game.user.isGM ) return;
+    let weapons = Object.values(handsOf(actor)).filter(item => kindOf(item) === "weapon");
+    if ( !weapons.length ) weapons = actor.items.filter(item => item.type === "weapon").slice(0, 8);
     if ( !weapons.length ) return;
-    const entries = weapons.map(item => ({ label: t("Menu.AttackWith", { name: item.name }), img: item.img, callback: clicked => {
-      hovered.setTarget(true, { releaseOthers: true });
-      actor.weaponCheck({ id: item.id }, !!clicked?.shiftKey);
-    } }));
-    return openMenu(anchorAt(event), entries, { title: hovered.name, onClose: clearPreview });
+    const entries = [];
+    for ( const item of weapons ) {
+      const modes = firingModes(item);
+      if ( modes.length < 2 ) {
+        entries.push({ label: t("Menu.AttackWith", { name: item.name }), img: item.img, callback: () => attack(actor, item, hovered, modes[0]?.id) });
+        continue;
+      }
+      entries.push({ heading: true, label: item.name });
+      for ( const mode of modes ) entries.push({ label: mode.label, img: item.img, callback: () => attack(actor, item, hovered, mode.id) });
+    }
+    return openMenu(anchorAt(event), entries, { title: t("Menu.AttackTarget", { name: hovered.name }), onClose: clearPreview });
   }
 
+  if ( !setting("groundMenu") ) return;
+  const entries = [];
   const centres = pathTo(token, point);
-  if ( !centres?.length ) return ui.notifications.info(t("Menu.NoPath"));
-  drawPreview(token, centres);
-  openMenu(anchorAt(event), [{ label: t("Menu.GoHere"), icon: "fa-shoe-prints", callback: () => walk(token, centres) }], { onClose: clearPreview });
+  if ( centres?.length ) {
+    drawPreview(token, centres);
+    entries.push({ label: t("Menu.GoHere"), icon: "fa-shoe-prints", callback: () => walk(token, centres) });
+  }
+  if ( hasBeam(token.document) ) entries.push({ label: t("Menu.LightHere"), icon: "fa-flashlight", callback: () => aimBeam(token.document, point) });
+  if ( !entries.length ) return ui.notifications.info(t("Menu.NoPath"));
+  openMenu(anchorAt(event), entries, { onClose: clearPreview });
 }
 
 export function registerGroundMenu() {
