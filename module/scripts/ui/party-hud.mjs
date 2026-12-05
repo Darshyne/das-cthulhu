@@ -34,7 +34,7 @@ function html() {
   const actors = party();
   if ( !actors.length ) return "";
   if ( setting("partyHidden") ) {
-    return `<button type="button" class="toggle" data-action="show" data-tooltip="${escape(t("Party.Show"))}"><i class="fa-solid fa-chevron-right"></i></button>`;
+    return `<button type="button" class="toggle" data-action="show" data-tooltip="${escape(t("Party.Show"))}"><i class="fa-solid fa-chevron-left"></i></button>`;
   }
   const mine = game.user.character?.id;
   return `${actors.map(actor => `<div class="member${actor.id === mine ? " mine" : ""}" data-actor="${actor.id}">
@@ -42,15 +42,19 @@ function html() {
       <span class="name">${escape(actor.name)}</span>
       ${more(actor)}
     </div>`).join("")}
-    <button type="button" class="toggle" data-action="hide" data-tooltip="${escape(t("Party.Hide"))}"><i class="fa-solid fa-chevron-left"></i></button>`;
+    <button type="button" class="toggle" data-action="hide" data-tooltip="${escape(t("Party.Hide"))}"><i class="fa-solid fa-chevron-right"></i></button>`;
 }
 
-/** Stand to the right of Foundry's scene controls, below the scene navigation. */
+/**
+ * Stand at the top right of the map, along the sidebar. (The left side is no safe place: Foundry's scene
+ * navigation grows there, and frames placed under it ended up off the screen.)
+ */
 function place() {
-  const controls = document.getElementById("scene-controls")?.getBoundingClientRect();
-  const navigation = document.getElementById("scene-navigation")?.getBoundingClientRect();
-  root.style.left = `${Math.round((controls?.right ?? 0) + 14)}px`;
-  root.style.top = `${Math.round(Math.max(navigation?.bottom ?? 0, 0) + 14)}px`;
+  const sidebar = document.getElementById("sidebar")?.getBoundingClientRect();
+  const edge = (sidebar && sidebar.width) ? sidebar.left : window.innerWidth;
+  root.style.left = "auto";
+  root.style.right = `${Math.round(Math.max(0, window.innerWidth - edge) + 14)}px`;
+  root.style.top = "14px";
 }
 
 export function renderPartyHud() {

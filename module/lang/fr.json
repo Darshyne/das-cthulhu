@@ -2,7 +2,7 @@
   "DASC.Settings.Tremor.Name": "Frisson du portrait",
   "DASC.Settings.Tremor.Hint": "Le portrait frissonne par moments quand la santé mentale perdue dans la journée devient importante.",
   "DASC.Settings.Party.Name": "Cadres de l'équipe",
-  "DASC.Settings.Party.Hint": "Affiche les portraits des investigateurs sur le côté gauche.",
+  "DASC.Settings.Party.Hint": "Affiche les portraits des investigateurs en haut à droite de la carte.",
   "DASC.Settings.Combat.Name": "Bandeau de combat",
   "DASC.Settings.Combat.Hint": "Affiche l'ordre d'action en haut de l'écran pendant un combat.",
   "DASC.Portrait.Open": "Ouvrir la fiche de {name}",
