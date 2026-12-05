@@ -211,3 +211,9 @@
 body.dasc-no-hotbar #hotbar { display: none; }
 #dasc-character .hand.lowered img { filter: grayscale(1) brightness(.6); opacity: .55; }
 #dasc-character .hand.lowered { border-style: dashed; }
+/* Glass over each party portrait: a flat pane, so a slanted streak and a soft top highlight rather than a dome. */
+#dasc-party .pic::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 0 14%, rgba(255, 255, 255, .34) 22%, rgba(255, 255, 255, .10) 36%, transparent 44%, transparent 62%, rgba(255, 255, 255, .07) 68%, transparent 74%),
+    radial-gradient(ellipse 75% 26% at 30% 5%, rgba(255, 255, 255, .42) 0, transparent 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 2px 3px rgba(255, 255, 255, .14), inset 0 -8px 12px rgba(0, 0, 0, .45), inset 0 0 12px rgba(0, 0, 0, .4); }
