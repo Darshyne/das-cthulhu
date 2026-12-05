@@ -152,3 +152,7 @@
 .dasc-settings .form-group .hint { flex: 0 0 100%; margin: 0; }
 .dasc-settings .form-footer { display: flex; gap: 8px; margin-top: 12px; }
 .dasc-settings .form-footer button { flex: 1; }
+
+body.dasc-no-hotbar #hotbar { display: none; }
+#dasc-character .hand.lowered img { filter: grayscale(1) brightness(.6); opacity: .55; }
+#dasc-character .hand.lowered { border-style: dashed; }

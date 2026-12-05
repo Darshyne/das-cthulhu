@@ -4,8 +4,9 @@ import { MODULE_ID, SPOT_HIDDEN, escape, setting, t } from "../constants.mjs";
 import { hudActor, sanityLeftOf, woundsOf } from "../data/actor.mjs";
 import { HANDS, ammoOf, handsOf, hold, holdable, kindOf, stow } from "../data/hands.mjs";
 import { lightOf, litItemId, toggleLight } from "../data/lights.mjs";
-import { combatantOf, hasGunReady, pendingAttack, respond, toggleGun } from "../data/combat.mjs";
-import { closeMenu, openMenu } from "./menu.mjs";
+import { gunReadyOf, pendingAttack, respond, setGunReady } from "../data/combat.mjs";
+import { closeOrphanMenu, openMenu } from "./menu.mjs";
+import { adjustVitals } from "./keeper-adjust.mjs";
 
 const RESPONSES = [
   ["dodge", "Combat.Dodge", "fa-person-walking-arrow-loop-left"],
@@ -37,7 +38,9 @@ function handHtml(actor, hand, item, lit) {
   }
   const light = lightOf(item);
   const face = light ? `<i class="fa-solid ${light.icon}"></i>` : `<img src="${escape(item.img)}" alt="">`;
-  return `<button type="button" class="hand ${kind}${on ? " on" : ""}" data-hand="${hand}" data-tooltip="${escape(tip)}">${face}${pips}</button>`;
+  // A firearm that is not out is shown greyed: the system's initiative only counts a gun that is ready.
+  const lowered = (kind === "weapon") && item.system?.properties?.rngd && !gunReadyOf(actor);
+  return `<button type="button" class="hand ${kind}${on ? " on" : ""}${lowered ? " lowered" : ""}" data-hand="${hand}" data-tooltip="${escape(tip)}">${face}${pips}</button>`;
 }
 
 function html(actor) {
@@ -89,7 +92,7 @@ function place() {
 export function renderCharacterHud() {
   if ( !root ) return;
   const next = html(hudActor());
-  if ( next !== last ) { root.innerHTML = last = next; closeMenu(); }
+  if ( next !== last ) { root.innerHTML = last = next; closeOrphanMenu(); }
   root.hidden = !next;
   place();
 }
@@ -122,9 +125,10 @@ function handMenu(actor, hand, anchor) {
   if ( kind === "weapon" ) {
     entries.push({ label: t("Menu.Attack"), icon: "fa-crosshairs", callback: event => attackWith(actor, item, event) });
     if ( ammoOf(item) ) entries.push({ label: t("Menu.Reload"), icon: "fa-rotate", callback: () => item.system.reload() });
-    const combatant = combatantOf(actor);
-    if ( combatant && item.system.properties?.rngd ) {
-      entries.push({ label: t(hasGunReady(combatant) ? "Menu.Lower" : "Menu.Ready"), icon: "fa-gun", callback: () => toggleGun(combatant) });
+    // Always offered for a firearm: the system's initiative counts a gun that is out.
+    if ( item.system.properties?.rngd ) {
+      const ready = gunReadyOf(actor);
+      entries.push({ label: t(ready ? "Menu.Lower" : "Menu.Ready"), icon: "fa-gun", callback: () => setGunReady(actor, !ready) });
     }
   }
   if ( kind === "light" ) {
@@ -133,7 +137,7 @@ function handMenu(actor, hand, anchor) {
   }
   entries.push(
     { label: t("Menu.Sheet"), icon: "fa-file-lines", callback: () => item.sheet.render(true) },
-    { label: t("Menu.Stow"), icon: "fa-box-archive", callback: () => stow(actor, hand) },
+    { label: t("Menu.Stow"), icon: "fa-box-archive", callback: () => { if ( item.system?.properties?.rngd && gunReadyOf(actor) ) setGunReady(actor, false); return stow(actor, hand); } },
     { label: t("Menu.Swap"), icon: "fa-right-left", callback: () => pickObject(actor, hand, anchor) }
   );
   openMenu(anchor, entries);
@@ -143,13 +147,17 @@ function rollMenu(actor, anchor) {
   const shift = event => !!event?.shiftKey;
   const entries = [];
   const characteristics = Object.keys(actor.system.characteristics ?? {});
+  const sys = key => game.i18n.localize(`CoC7.${key}`);
+  // The three everyday rolls first, apart: Luck, Idea (INT) and Know (EDU).
+  if ( actor.system.attribs?.lck ) entries.push({ label: sys("Luck"), icon: "fa-clover", callback: event => actor.attributeCheck("lck", shift(event)) });
+  if ( characteristics.includes("int") ) entries.push({ label: sys("Idea"), icon: "fa-lightbulb", callback: event => actor.characteristicCheck("int", shift(event)) });
+  if ( characteristics.includes("edu") ) entries.push({ label: sys("Know"), icon: "fa-book-open", callback: event => actor.characteristicCheck("edu", shift(event)) });
   if ( characteristics.length ) entries.push({ heading: true, label: t("Rolls.Characteristics") });
   for ( const key of characteristics ) {
     const full = { str: "Strength", con: "Constitution", siz: "Size", dex: "Dexterity", app: "Appearance", int: "Intelligence", pow: "Power", edu: "Education" }[key];
     const label = full ? game.i18n.localize(`CHARAC.${full}`) : key.toUpperCase();
     entries.push({ label, icon: "fa-dice-d10", callback: event => actor.characteristicCheck(key, shift(event)) });
   }
-  if ( actor.system.attribs?.lck ) entries.push({ label: t("Rolls.Luck"), icon: "fa-clover", callback: event => actor.attributeCheck("lck", shift(event)) });
   if ( actor.system.attribs?.san ) entries.push({ label: t("Rolls.Sanity"), icon: "fa-brain", callback: event => actor.attributeCheck("san", shift(event)) });
   const skills = actor.items.filter(item => item.type === "skill").sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   if ( skills.length ) entries.push({ heading: true, label: t("Rolls.Skills") });
@@ -176,10 +184,17 @@ function onClick(event) {
 
 function onContextMenu(event) {
   const hand = event.target.closest("[data-hand]");
-  if ( !hand ) return;
-  event.preventDefault();
   const actor = hudActor();
-  if ( actor ) handMenu(actor, hand.dataset.hand, hand);
+  if ( hand ) {
+    event.preventDefault();
+    if ( actor ) handMenu(actor, hand.dataset.hand, hand);
+    return;
+  }
+  // Keeper: right-click on the portrait sets hit points and sanity.
+  if ( game.user.isGM && actor && event.target.closest(".portrait") ) {
+    event.preventDefault();
+    adjustVitals(actor);
+  }
 }
 
 export function mountCharacterHud() {

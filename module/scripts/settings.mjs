@@ -8,6 +8,7 @@ const range = (key, scope, fallback, min, max, step) => ({ key, scope, type: Num
 /** @type {Array<{id: string, icon: string, settings: object[]}>} */
 export const TABS = [
   { id: "Interface", icon: "fa-solid fa-user-circle", settings: [
+    bool("hideHotbar", "world"),
     range("hudScale", "client", 1, 0.7, 1.4, 0.05),
     bool("tremor", "client"),
     bool("party", "client"),

@@ -87,7 +87,21 @@ export class SettingsWindow extends ApplicationV2 {
   }
 }
 
+/** A button in the sidebar's Settings tab, next to Foundry's own "Configure Settings". */
+function sidebarButton(_app, html) {
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  const anchor = root?.querySelector?.('button[data-app="configure"]');
+  if ( !anchor || root.querySelector(".dasc-sidebar-settings") ) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "dasc-sidebar-settings";
+  button.innerHTML = `<i class="fa-solid fa-sliders" inert></i> ${escape(game.modules.get(MODULE_ID)?.title ?? "DAS · Cthulhu")}`;
+  button.addEventListener("click", event => { event.preventDefault(); new SettingsWindow().render({ force: true }); });
+  anchor.after(button);
+}
+
 export function registerSettingsMenu() {
+  Hooks.on("renderSettings", sidebarButton);
   game.settings.registerMenu(MODULE_ID, "window", {
     name: "DASC.Config.Menu.Name", label: "DASC.Config.Menu.Label", hint: "DASC.Config.Menu.Hint",
     icon: "fa-solid fa-sliders", type: SettingsWindow, restricted: false

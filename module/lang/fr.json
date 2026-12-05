@@ -21,7 +21,7 @@
   "DASC.Hand.Nothing": "Rien à prendre en main",
   "DASC.Menu.Attack": "Attaquer",
   "DASC.Menu.Reload": "Recharger",
-  "DASC.Menu.Ready": "Tenir l'arme prête",
+  "DASC.Menu.Ready": "Sortir l'arme (prête à tirer)",
   "DASC.Menu.Lower": "Baisser l'arme",
   "DASC.Menu.LightOn": "Allumer",
   "DASC.Menu.LightOff": "Éteindre",
@@ -31,7 +31,6 @@
   "DASC.Menu.Search": "Recherche…",
   "DASC.Rolls.Characteristics": "Caractéristiques",
   "DASC.Rolls.Skills": "Compétences",
-  "DASC.Rolls.Luck": "Chance",
   "DASC.Rolls.Sanity": "Santé mentale",
   "DASC.Party.Hide": "Masquer l'équipe",
   "DASC.Party.Show": "Afficher l'équipe",
@@ -84,5 +83,7 @@
   "DASC.Settings.AttackMenu.Name": "Clic droit pour attaquer",
   "DASC.Settings.AttackMenu.Hint": "Un clic droit sur un autre pion propose l'attaque, avec le mode de tir pour une arme à feu.",
   "DASC.Menu.AttackTarget": "Attaquer {name}",
-  "DASC.Menu.LightHere": "Éclairer par ici"
+  "DASC.Menu.LightHere": "Éclairer par ici",
+  "DASC.Settings.HideHotbar.Name": "Barre de macros masquée pour les joueurs",
+  "DASC.Settings.HideHotbar.Hint": "Les joueurs n'ont plus la barre de macros en bas de l'écran. Le Gardien garde la sienne."
 }

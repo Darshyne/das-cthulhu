@@ -11,6 +11,11 @@ export function closeMenu() {
   closing?.onClose?.();
 }
 
+/** Close the menu only when what it hung on is gone (its HUD was redrawn). */
+export function closeOrphanMenu() {
+  if ( open && !open.anchor.isConnected ) closeMenu();
+}
+
 /**
  * @param {HTMLElement} anchor
  * @param {Array<{label: string, icon?: string, img?: string, heading?: boolean, callback?: Function}>} entries

@@ -21,6 +21,11 @@ No figures on screen: this is a game of mood first.
 - **Right-click on another token** — attack it; a firearm lists its firing modes (single shot, multiple shots,
   burst, full auto) and sets the chosen one on the system's card.
 - **Flashlights light in a cone**, turned towards the walk; the token's picture stays upright.
+- **Gun out or lowered** — a firearm's right-click menu draws or lowers it, in or out of combat; a lowered gun is
+  greyed, and a gun that is out gives the system's "gun ready" initiative when the combat starts.
+- **Keeper** — right-click a portrait (central or party frame) to set hit points and sanity through the system.
+- **Players' macro bar hidden** by default (Keeper's setting); a "DAS · Cthulhu" button sits in the sidebar's
+  Settings tab.
 - **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Map; what the Keeper sets
   for the whole table, and what each player sets for their own machine.
 

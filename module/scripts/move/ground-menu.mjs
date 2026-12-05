@@ -77,11 +77,9 @@ function anchorAt(event) {
   return anchor;
 }
 
-function onRightClick(event) {
+function onRightClick(event, { actor, token }) {
   clearPreview();
-  const actor = hudActor();
-  const token = tokenOf(actor);
-  if ( !actor || !token?.isOwner ) return;
+  if ( !actor || !token?.isOwner || token.destroyed ) return;
   const point = canvas.mousePosition;
   const hovered = canvas.tokens.hover;
 
@@ -92,6 +90,11 @@ function onRightClick(event) {
     let weapons = Object.values(handsOf(actor)).filter(item => kindOf(item) === "weapon");
     if ( !weapons.length ) weapons = actor.items.filter(item => item.type === "weapon").slice(0, 8);
     if ( !weapons.length ) return;
+    // Foundry gives a Keeper (or an owner) the right-clicked token and its HUD: hand the attacker back.
+    setTimeout(() => {
+      if ( hovered.hasActiveHUD ) canvas.hud?.token?.close();
+      if ( !token.destroyed && !token.controlled ) token.control({ releaseOthers: true });
+    }, 60);
     const entries = [];
     for ( const item of weapons ) {
       const modes = firingModes(item);
@@ -120,14 +123,18 @@ function onRightClick(event) {
 export function registerGroundMenu() {
   const onBoard = event => event.target?.id === "board";
   document.addEventListener("pointerdown", event => {
-    down = ((event.button === 2) && onBoard(event) && canvas?.ready) ? { x: event.clientX, y: event.clientY, at: performance.now() } : null;
+    down = null;
+    if ( (event.button !== 2) || !onBoard(event) || !canvas?.ready ) return;
+    // Who acts is read now: Foundry's own right-click then takes control of the token under the pointer.
+    const actor = hudActor();
+    down = { x: event.clientX, y: event.clientY, at: performance.now(), actor, token: tokenOf(actor) };
   }, true);
   document.addEventListener("pointerup", event => {
     const start = down;
     down = null;
     if ( !start || (event.button !== 2) || !onBoard(event) ) return;
     if ( (Math.hypot(event.clientX - start.x, event.clientY - start.y) > CLICK_SLOP) || ((performance.now() - start.at) > CLICK_TIME) ) return;
-    try { onRightClick(event); }
+    try { onRightClick(event, start); }
     catch (error) { console.error(`${MODULE_ID} | ground menu failed`, error); }
   }, true);
 }

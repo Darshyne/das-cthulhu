@@ -1,5 +1,5 @@
 // Combat state read from the CoC7 system, and the few writes the system itself does from its tracker and cards.
-import { SYSTEM_ID, t } from "../constants.mjs";
+import { MODULE_ID, SYSTEM_ID, t } from "../constants.mjs";
 
 const MELEE = "CoC7ChatCombatMelee";
 const TARGET = 1;   // CoC7ChatCombatMelee.participant.target
@@ -69,7 +69,28 @@ export async function toggleGun(combatant) {
   const ready = !hasGunReady(combatant);
   await combatant.setFlag(SYSTEM_ID, "hasGun", ready);
   const initiative = await combatant.actor.rollInitiative(ready, { hidden: combatant.hidden });
-  if ( !ready || (combatant.initiative < initiative) ) await game.combat.setInitiative(combatant.id, initiative);
+  if ( !ready || (combatant.initiative < initiative) ) await combatant.parent.setInitiative(combatant.id, initiative);
+}
+
+/** Is the firearm out and ready? In a combat the system's own flag answers; outside, what the player declared. */
+export function gunReadyOf(actor) {
+  const combatant = combatantOf(actor);
+  return combatant ? hasGunReady(combatant) : !!actor?.getFlag(MODULE_ID, "gunReady");
+}
+
+/** Draw or lower the firearm. Declared outside a combat, it is carried into the next one (the system's initiative counts it). */
+export async function setGunReady(actor, ready) {
+  await actor.setFlag(MODULE_ID, "gunReady", !!ready);
+  const combatant = combatantOf(actor);
+  if ( combatant && (hasGunReady(combatant) !== !!ready) ) await toggleGun(combatant);
+}
+
+/** An investigator who enters a combat with the firearm already out gets the system's "gun ready" initiative. */
+export function registerCombatHooks() {
+  Hooks.on("createCombatant", combatant => {
+    if ( !game.users.activeGM?.isSelf ) return;
+    if ( combatant.actor?.getFlag(MODULE_ID, "gunReady") && !hasGunReady(combatant) ) toggleGun(combatant);
+  });
 }
 
 const RANGED = "CoC7ChatCombatRanged";

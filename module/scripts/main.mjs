@@ -9,6 +9,7 @@ import { registerGroundMenu } from "./move/ground-menu.mjs";
 import { registerSettings } from "./settings.mjs";
 import { registerSettingsMenu } from "./ui/settings-window.mjs";
 import { registerLightHooks } from "./data/lights.mjs";
+import { registerCombatHooks } from "./data/combat.mjs";
 
 let pending = null;
 
@@ -16,7 +17,11 @@ let pending = null;
 function refresh() {
   clearTimeout(pending);
   pending = setTimeout(() => {
-    try { renderCharacterHud(); renderPartyHud(); renderCombatHud(); }
+    try {
+      // Players get a bare screen: no macro bar unless the Keeper wants it.
+      document.body.classList.toggle("dasc-no-hotbar", !game.user.isGM && game.settings.get(MODULE_ID, "hideHotbar"));
+      renderCharacterHud(); renderPartyHud(); renderCombatHud();
+    }
     catch (error) { console.error(`${MODULE_ID} | HUD refresh failed`, error); }
   }, 40);
 }
@@ -36,6 +41,7 @@ Hooks.once("ready", () => {
   mountPartyHud();
   mountCombatHud();
   registerGroundMenu();
+  registerCombatHooks();
 
   // Anything that can change what the HUDs show. Rendering is cheap: the DOM is only touched when the markup differs.
   const hooks = [

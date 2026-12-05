@@ -2,17 +2,20 @@
 // and only to the character's owner and the Keeper.
 import { MODULE_ID, escape, setting, t } from "../constants.mjs";
 import { figuresOf, tokenOf } from "../data/actor.mjs";
+import { adjustVitals } from "./keeper-adjust.mjs";
 
 let root = null;
 let last = "";
 
-/** The investigators: the character of every player, in the players' order. */
+/**
+ * The investigators: the character of every player, in the players' order, then every investigator who stands on
+ * the scene with a linked token (a table where the players have no assigned character still gets its frames).
+ */
 function party() {
   const seen = new Set();
-  return game.users
-    .filter(user => !user.isGM && user.character)
-    .map(user => user.character)
-    .filter(actor => !seen.has(actor.id) && seen.add(actor.id));
+  const assigned = game.users.filter(user => !user.isGM && user.character).map(user => user.character);
+  const present = (canvas?.scene?.tokens ?? []).filter(token => token.actorLink && (token.actor?.type === "character")).map(token => token.actor);
+  return [...assigned, ...present].filter(actor => !seen.has(actor.id) && seen.add(actor.id));
 }
 
 function more(actor) {
@@ -77,6 +80,13 @@ export function mountPartyHud() {
   root.className = "dasc";
   root.hidden = true;
   root.addEventListener("click", onClick);
+  // Keeper: right-click on a frame sets hit points and sanity.
+  root.addEventListener("contextmenu", event => {
+    const actor = game.actors.get(event.target.closest("[data-actor]")?.dataset.actor);
+    if ( !game.user.isGM || !actor ) return;
+    event.preventDefault();
+    adjustVitals(actor);
+  });
   document.body.append(root);
   window.addEventListener("resize", () => root && place());
 }

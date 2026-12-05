@@ -21,7 +21,7 @@
   "DASC.Hand.Nothing": "Nothing to hold",
   "DASC.Menu.Attack": "Attack",
   "DASC.Menu.Reload": "Reload",
-  "DASC.Menu.Ready": "Keep the gun ready",
+  "DASC.Menu.Ready": "Draw the gun (ready to fire)",
   "DASC.Menu.Lower": "Lower the gun",
   "DASC.Menu.LightOn": "Light",
   "DASC.Menu.LightOff": "Put out",
@@ -31,7 +31,6 @@
   "DASC.Menu.Search": "Search…",
   "DASC.Rolls.Characteristics": "Characteristics",
   "DASC.Rolls.Skills": "Skills",
-  "DASC.Rolls.Luck": "Luck",
   "DASC.Rolls.Sanity": "Sanity",
   "DASC.Party.Hide": "Hide the party",
   "DASC.Party.Show": "Show the party",
@@ -84,5 +83,7 @@
   "DASC.Settings.AttackMenu.Name": "Right-click to attack",
   "DASC.Settings.AttackMenu.Hint": "A right-click on another token offers the attack, with the firing mode for a firearm.",
   "DASC.Menu.AttackTarget": "Attack {name}",
-  "DASC.Menu.LightHere": "Light this way"
+  "DASC.Menu.LightHere": "Light this way",
+  "DASC.Settings.HideHotbar.Name": "Macro bar hidden for players",
+  "DASC.Settings.HideHotbar.Hint": "Players no longer have the macro bar at the bottom of the screen. The Keeper keeps theirs."
 }

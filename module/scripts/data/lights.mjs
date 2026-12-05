@@ -9,7 +9,7 @@ const FLAME = "#ffb066";
 /** Radii in metres; converted to the scene's unit when lit. Order matters: the first match wins. */
 const PRESETS = [
   { id: "flashlight", match: /lampe[ -]?torche|lampe de poche|(lampe|torche) [ée]lectrique|flashlight|electric (torch|lamp)|pocket (lamp|torch)/i,
-    light: { bright: 6, dim: 14, angle: 55, color: "#fff1d0", alpha: 0.22, animation: { type: null } } },
+    light: { bright: 6, dim: 14, angle: 55, color: "#ffd77a", alpha: 0.3, animation: { type: null } } },
   { id: "lantern", match: /lanterne|lampe[- ]temp[êe]te|lampe à (pétrole|huile)|lantern|oil lamp|kerosene/i,
     light: { bright: 4, dim: 9, angle: 360, color: WARM, alpha: 0.28, animation: { type: "torch", speed: 1, intensity: 1 } } },
   { id: "candle", match: /bougie|chandelle|chandelier|candle/i,
