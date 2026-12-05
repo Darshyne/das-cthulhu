@@ -3,6 +3,7 @@
 import { MODULE_ID, escape, setting, t } from "../constants.mjs";
 import { figuresOf, tokenOf, woundsOf } from "../data/actor.mjs";
 import { adjustVitals } from "./keeper-adjust.mjs";
+import { FRAMES } from "../settings.mjs";
 
 let root = null;
 let last = "";
@@ -50,11 +51,14 @@ function html() {
   const mine = game.user.character?.id;
   const raised = raisedHands();
   const canDrop = !!game.user.can?.("TOKEN_CREATE");
+  const frame = FRAMES.includes(setting("partyFrame")) ? setting("partyFrame") : FRAMES[0];
+  // The Keeper tries the frames from here; the choice is the whole table's.
+  const style = game.user.isGM ? `<button type="button" class="tool" data-action="frame" data-tooltip="${escape(t("Party.Frame", { name: t(`Frame.${frame}`) }))}"><i class="fa-solid fa-border-top-left"></i></button>` : "";
   const member = actor => {
     const hand = raised.has(actor.id)
       ? `<button type="button" class="raised" data-action="lower" data-tooltip="${escape(t("Party.Raised", { name: actor.name }))}"><i class="fa-solid fa-hand"></i></button>` : "";
     return `<div class="member${actor.id === mine ? " mine" : ""}" data-actor="${actor.id}" ${canDrop ? 'draggable="true"' : ""}>
-      <div class="frame"><div class="pic" style="background-image:url('${escape(actor.img)}')"><div class="blood" style="height:${Math.round(woundsOf(actor) * 100)}%"></div></div></div>
+      <div class="frame f-${frame}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="pic" style="background-image:url('${escape(actor.img)}')"><div class="blood" style="height:${Math.round(woundsOf(actor) * 100)}%"></div></div></div>
       ${hand}
       <span class="name">${escape(actor.name)}</span>
       ${more(actor)}
@@ -64,7 +68,7 @@ function html() {
   const ask = (mine && actors.some(actor => actor.id === mine))
     ? `<button type="button" class="tool ask${raised.has(mine) ? " on" : ""}" data-action="hand" data-tooltip="${escape(t(raised.has(mine) ? "Party.Lower" : "Party.Raise"))}"><i class="fa-solid fa-hand"></i></button>` : "";
   return `${actors.map(member).join("")}
-    <div class="tools">${ask}
+    <div class="tools">${ask}${style}
       <button type="button" class="tool" data-action="smaller" data-tooltip="${escape(t("Party.Smaller"))}"><i class="fa-solid fa-minus"></i></button>
       <button type="button" class="tool" data-action="bigger" data-tooltip="${escape(t("Party.Bigger"))}"><i class="fa-solid fa-plus"></i></button>
       <button type="button" class="tool" data-action="hide" data-tooltip="${escape(t("Party.Hide"))}"><i class="fa-solid fa-chevron-right"></i></button>
@@ -106,6 +110,7 @@ function onClick(event) {
   const action = event.target.closest("[data-action]")?.dataset.action;
   switch ( action ) {
     case "hide": case "show": return game.settings.set(MODULE_ID, "partyHidden", action === "hide");
+    case "frame": return game.settings.set(MODULE_ID, "partyFrame", FRAMES[(FRAMES.indexOf(setting("partyFrame")) + 1) % FRAMES.length]);
     case "smaller": return resize(-1);
     case "bigger": return resize(1);
     case "hand": return game.user.setFlag(MODULE_ID, "raised", !game.user.getFlag(MODULE_ID, "raised"));

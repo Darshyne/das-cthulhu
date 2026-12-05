@@ -5,6 +5,11 @@ import { MODULE_ID } from "./constants.mjs";
 const bool = (key, scope, fallback = true) => ({ key, scope, type: Boolean, default: fallback });
 const range = (key, scope, fallback, min, max, step) => ({ key, scope, type: Number, default: fallback, range: { min, max, step } });
 
+/** The art deco frames of the party portraits (styles in das-cthulhu.css, `.f-<id>`). */
+export const FRAMES = ["step", "cut", "arch", "tower", "sun", "chev", "oval", "block"];
+const choice = (key, scope, fallback, ids, group) => ({ key, scope, type: String, default: fallback,
+  choices: Object.fromEntries(ids.map(id => [id, `DASC.${group}.${id}`])) });
+
 /** @type {Array<{id: string, icon: string, settings: object[]}>} */
 export const TABS = [
   { id: "Interface", icon: "fa-solid fa-user-circle", settings: [
@@ -13,6 +18,7 @@ export const TABS = [
     bool("tremor", "client"),
     bool("party", "client"),
     range("partyScale", "client", 1, 0.7, 1.8, 0.1),
+    choice("partyFrame", "world", "step", FRAMES, "Frame"),
     bool("combat", "client")
   ] },
   { id: "Lights", icon: "fa-solid fa-lightbulb", settings: [
@@ -42,7 +48,7 @@ export function registerSettings(onChange) {
   for ( const entry of ALL_SETTINGS ) {
     game.settings.register(MODULE_ID, entry.key, {
       name: nameOf(entry), hint: hintOf(entry), scope: entry.scope, config: false,
-      type: entry.type, default: entry.default, range: entry.range,
+      type: entry.type, default: entry.default, range: entry.range, choices: entry.choices,
       onChange: onChange[entry.key] ?? onChange["*"]
     });
   }

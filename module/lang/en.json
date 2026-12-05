@@ -92,5 +92,16 @@
   "DASC.Party.Smaller": "Smaller frames",
   "DASC.Party.Raise": "Ask to speak",
   "DASC.Party.Lower": "Lower your hand",
-  "DASC.Party.Raised": "{name} asks to speak"
+  "DASC.Party.Raised": "{name} asks to speak",
+  "DASC.Settings.PartyFrame.Name": "Party portrait frame",
+  "DASC.Settings.PartyFrame.Hint": "The Keeper can also try them one by one with the button under the frames.",
+  "DASC.Party.Frame": "Change frame (now: {name})",
+  "DASC.Frame.step": "Stepped corners",
+  "DASC.Frame.cut": "Cut corners",
+  "DASC.Frame.arch": "Arch",
+  "DASC.Frame.tower": "Skyscraper",
+  "DASC.Frame.sun": "Rising sun",
+  "DASC.Frame.chev": "Chevrons",
+  "DASC.Frame.oval": "Medallion",
+  "DASC.Frame.block": "Double line"
 }

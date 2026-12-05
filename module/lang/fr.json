@@ -92,5 +92,16 @@
   "DASC.Party.Smaller": "Réduire les cadres",
   "DASC.Party.Raise": "Demander la parole",
   "DASC.Party.Lower": "Baisser la main",
-  "DASC.Party.Raised": "{name} demande la parole"
+  "DASC.Party.Raised": "{name} demande la parole",
+  "DASC.Settings.PartyFrame.Name": "Cadre des portraits de l'équipe",
+  "DASC.Settings.PartyFrame.Hint": "Le Gardien peut aussi les essayer un par un avec le bouton sous les cadres.",
+  "DASC.Party.Frame": "Changer de cadre (actuel : {name})",
+  "DASC.Frame.step": "Angles à gradins",
+  "DASC.Frame.cut": "Pans coupés",
+  "DASC.Frame.arch": "Arche",
+  "DASC.Frame.tower": "Gratte-ciel",
+  "DASC.Frame.sun": "Soleil levant",
+  "DASC.Frame.chev": "Chevrons",
+  "DASC.Frame.oval": "Médaillon",
+  "DASC.Frame.block": "Double filet"
 }

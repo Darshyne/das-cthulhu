@@ -90,19 +90,51 @@
 #dasc-party { --dasc-brass: #b89b5e; top: 50%; transform: translateY(-50%) scale(var(--dasc-party-scale, 1)); transform-origin: right center;
   display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 #dasc-party .member { position: relative; width: 70px; cursor: pointer; text-align: center; }
-/* Art deco frame: a double brass line with a block at each corner. */
-#dasc-party .frame { position: relative; width: 70px; height: 84px; padding: 5px; border: 1px solid var(--dasc-brass);
-  background:
-    linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 top 0 / 5px 5px no-repeat,
-    linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 top 0 / 5px 5px no-repeat,
-    linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 bottom 0 / 5px 5px no-repeat,
-    linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 bottom 0 / 5px 5px no-repeat,
-    linear-gradient(#17140f, #0c0b09);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
-#dasc-party .frame::before { content: ""; position: absolute; inset: 3px; border: 1px solid color-mix(in oklab, var(--dasc-brass), transparent 45%); pointer-events: none; z-index: 1; }
-#dasc-party .frame::after { content: ""; position: absolute; left: 50%; top: -4px; width: 18px; height: 7px; transform: translateX(-50%);
-  background: var(--dasc-brass); clip-path: polygon(0 100%, 22% 100%, 22% 55%, 40% 55%, 40% 0, 60% 0, 60% 55%, 78% 55%, 78% 100%, 100% 100%); }
-#dasc-party .pic { position: relative; width: 100%; height: 100%; overflow: hidden; background-size: cover; background-position: 50% 20%; }
+/* Art deco frames: a stack of layers sharing one outline (brass, dark, brass, dark, portrait). The Keeper picks one. */
+#dasc-party .frame { position: relative; width: 70px; height: 84px; --dark: #100e0b; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6)); }
+#dasc-party .frame > i, #dasc-party .frame > .pic { position: absolute; display: block; clip-path: var(--shape); border-radius: var(--round, 0); }
+#dasc-party .frame > .a { inset: 0; background: var(--dasc-brass); }
+#dasc-party .frame > .b { inset: 1px; background: var(--dark); }
+#dasc-party .frame > .c { inset: 3px; background: var(--dasc-brass); }
+#dasc-party .frame > .d { inset: 4px; background: var(--dark); }
+#dasc-party .frame > .pic { inset: 6px; overflow: hidden; background-size: cover; background-position: 50% 20%; }
+/* Cut corners */
+#dasc-party .f-cut { --k: 8px; --shape: polygon(var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k)); }
+/* Stepped corners */
+#dasc-party .f-step { --s: 4px; --t: calc(var(--s) * 2); --shape: polygon(
+  var(--t) 0, calc(100% - var(--t)) 0, calc(100% - var(--t)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) var(--t), 100% var(--t),
+  100% calc(100% - var(--t)), calc(100% - var(--s)) calc(100% - var(--t)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--t)) calc(100% - var(--s)), calc(100% - var(--t)) 100%,
+  var(--t) 100%, var(--t) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--t)), 0 calc(100% - var(--t)),
+  0 var(--t), var(--s) var(--t), var(--s) var(--s), var(--t) var(--s)); }
+/* Arch with a diamond keystone */
+#dasc-party .f-arch { --round: 50% 50% 0 0 / 38% 38% 0 0; }
+#dasc-party .f-arch::after { content: ""; position: absolute; left: 50%; top: -4px; width: 9px; height: 9px; transform: translateX(-50%) rotate(45deg);
+  background: var(--dasc-brass); box-shadow: inset 0 0 0 2px var(--dark), inset 0 0 0 3px var(--dasc-brass); }
+/* Skyscraper: ziggurat top */
+#dasc-party .f-tower { --s: 5px; --shape: polygon(
+  calc(var(--s) * 3) 0, calc(100% - var(--s) * 3) 0, calc(100% - var(--s) * 3) var(--s), calc(100% - var(--s) * 2) var(--s), calc(100% - var(--s) * 2) calc(var(--s) * 2),
+  calc(100% - var(--s)) calc(var(--s) * 2), calc(100% - var(--s)) calc(var(--s) * 3), 100% calc(var(--s) * 3),
+  100% 100%, 0 100%, 0 calc(var(--s) * 3), var(--s) calc(var(--s) * 3), var(--s) calc(var(--s) * 2), calc(var(--s) * 2) calc(var(--s) * 2), calc(var(--s) * 2) var(--s), calc(var(--s) * 3) var(--s)); }
+/* Rising sun: rays behind an arched portrait */
+#dasc-party .f-sun > .d { background: repeating-conic-gradient(from -90deg at 50% 100%, var(--dasc-brass) 0 3deg, var(--dark) 3deg 12deg); }
+#dasc-party .f-sun > .pic { inset: 13px 10px 6px; border-radius: 50% 50% 0 0 / 42% 42% 0 0; box-shadow: 0 0 0 1px var(--dasc-brass), 0 0 0 3px var(--dark), 0 0 0 4px var(--dasc-brass); }
+/* Chevron pilasters */
+#dasc-party .f-chev > .d { background:
+  repeating-linear-gradient(135deg, var(--dasc-brass) 0 1px, transparent 1px 4px) left / 7px 100% no-repeat,
+  repeating-linear-gradient(45deg, var(--dasc-brass) 0 1px, transparent 1px 4px) right / 7px 100% no-repeat,
+  var(--dark); }
+#dasc-party .f-chev > .pic { inset: 6px 12px; box-shadow: 0 0 0 1px var(--dasc-brass); }
+/* Oval medallion */
+#dasc-party .f-oval { --round: 50%; }
+#dasc-party .f-oval::before, #dasc-party .f-oval::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; z-index: 2;
+  transform: translateX(-50%) rotate(45deg); background: var(--dasc-brass); box-shadow: inset 0 0 0 2px var(--dark); }
+#dasc-party .f-oval::before { top: -3px; } #dasc-party .f-oval::after { bottom: -3px; }
+/* Double line with a block at each corner */
+#dasc-party .f-block > .a { box-shadow: 0 0 0 1px var(--dasc-brass); background:
+  linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 top 0 / 5px 5px no-repeat, linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 top 0 / 5px 5px no-repeat,
+  linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 bottom 0 / 5px 5px no-repeat, linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 bottom 0 / 5px 5px no-repeat,
+  var(--dark); }
+#dasc-party .f-block > .b { display: none; }
 /* Wounds rise in red over the portrait, as on the character HUD. */
 #dasc-party .blood { position: absolute; left: 0; right: 0; bottom: 0; transition: height .5s; pointer-events: none;
   background: linear-gradient(to top, color-mix(in oklab, var(--dasc-hp), transparent 12%), color-mix(in oklab, var(--dasc-hp), transparent 35%)); mix-blend-mode: multiply; }
