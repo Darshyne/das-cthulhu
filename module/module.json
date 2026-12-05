@@ -1,0 +1,19 @@
+{
+  "id": "das-cthulhu",
+  "title": "DAS · Cthulhu",
+  "description": "A quiet, atmospheric interface for Call of Cthulhu 7e: character portrait HUD (wounds, sanity lost today, hands, lights), party frames and combat strip. The system keeps every roll and card.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Darshyne" }],
+  "url": "https://github.com/Darshyne/das-cthulhu",
+  "license": "LICENSE",
+  "compatibility": { "minimum": "14", "verified": "14" },
+  "relationships": {
+    "systems": [{ "id": "CoC7", "type": "system", "compatibility": { "minimum": "9.2" } }]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/das-cthulhu.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "fr", "name": "Français", "path": "lang/fr.json" }
+  ]
+}

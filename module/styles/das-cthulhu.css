@@ -1,0 +1,138 @@
+/* DAS · Cthulhu — HUD styles. Colours, fonts and the page texture are the CoC7 system's own
+   (its variables and its files, by path); the fallbacks only cover a missing variable. */
+.dasc {
+  --dasc-hp: var(--color-hp-base, #922d2e);
+  --dasc-mp: color-mix(in oklab, var(--color-mp-base, #101345), #fff 50%);
+  --dasc-sanity: color-mix(in oklab, var(--color-sanity-base, #2e4b1f), #9fe870 45%);
+  --dasc-page: url(../../../systems/CoC7/assets/art/page-dark.webp);
+  --dasc-title: var(--coc7-font-sans-serif-main, Voltaire), sans-serif;
+  --dasc-serif: var(--coc7-font-serif, Lusitana), serif;
+  --dasc-bone: #d9d4c1;
+  --dasc-lit: #e9c46a;
+  --dasc-line: rgba(217, 212, 193, .28);
+  --dasc-well: rgba(12, 12, 13, .78);
+  position: fixed; z-index: 60; color: var(--dasc-bone); font: 13px var(--dasc-serif);
+}
+.dasc[hidden] { display: none !important; }
+.dasc button { font: inherit; color: inherit; cursor: pointer; margin: 0; line-height: 1; min-height: 0; box-shadow: none; outline: none; }
+.dasc button:focus-visible { outline: 1px solid var(--dasc-bone); }
+
+/* ================= Character HUD ================= */
+#dasc-character { left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; pointer-events: none; }
+#dasc-character > * { pointer-events: auto; }
+
+#dasc-character .portrait { position: relative; width: 128px; height: 128px; --wounds: 0; --san-left: 1; --amp: 0px; --tremor: 20s; }
+#dasc-character .ring, #dasc-character .ring-track { position: absolute; inset: 0; border-radius: 50%;
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+          mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+#dasc-character .ring-track { background: rgba(217, 212, 193, .13); }
+#dasc-character .ring { background: conic-gradient(var(--dasc-sanity) calc(var(--san-left) * 1turn), transparent 0); }
+#dasc-character .face { position: absolute; inset: 9px; width: auto; height: auto; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
+  background-color: #111; background-size: cover; background-position: 50% 20%; background-repeat: no-repeat;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .8); animation: dasc-tremor var(--tremor) infinite; }
+#dasc-character .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); transition: height .5s;
+  background: linear-gradient(to top, color-mix(in oklab, var(--dasc-hp), #000 20%), var(--dasc-hp)); mix-blend-mode: multiply; opacity: .92; }
+#dasc-character .blood::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #c8494b; opacity: .7; }
+/* Glass over the portrait, like a watch crystal: it stays still while the face shivers underneath. */
+#dasc-character .glass { position: absolute; inset: 9px; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 26% at 34% 17%, rgba(255, 255, 255, .42) 0, rgba(255, 255, 255, .12) 55%, transparent 72%),
+    radial-gradient(ellipse 30% 9% at 66% 90%, rgba(255, 255, 255, .16) 0, transparent 100%),
+    linear-gradient(128deg, rgba(255, 255, 255, .14) 0, rgba(255, 255, 255, .03) 38%, transparent 46%, transparent 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 3px 5px rgba(255, 255, 255, .18),
+    inset 0 -12px 18px rgba(0, 0, 0, .5), inset 0 0 22px rgba(0, 0, 0, .45); }
+/* A short, faint shiver: under 1.5px, about a third of a second, no blur, no rotation. */
+@keyframes dasc-tremor {
+  0%, 96.5%, 100% { transform: none; }
+  97.2% { transform: translateX(var(--amp)); }
+  97.9% { transform: translateX(calc(var(--amp) * -1)); }
+  98.6% { transform: translateX(calc(var(--amp) * .6)); }
+  99.3% { transform: translateX(calc(var(--amp) * -.4)); }
+}
+@media (prefers-reduced-motion: reduce) { #dasc-character .face { animation: none; } }
+
+#dasc-character .sat { position: absolute; width: 30px; height: 30px; border-radius: 50%; padding: 0; font-size: 13px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
+#dasc-character .sat.spot { left: -8px; bottom: 2px; }
+#dasc-character .sat.roll { right: -8px; bottom: 2px; }
+#dasc-character .sat:hover, #dasc-character .hand:hover, #dasc-character .act:hover, #dasc-character .stub:hover { border-color: var(--dasc-bone); }
+#dasc-character .hide { position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); width: 26px; height: 12px; padding: 0;
+  background: none; border: 0; font-size: 9px; opacity: .45; }
+#dasc-character .hide:hover { opacity: 1; }
+
+#dasc-character .hand { position: relative; width: 62px; height: 62px; border-radius: 50%; padding: 0; font-size: 22px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center;
+  transition: box-shadow .3s, color .3s, border-color .3s; }
+#dasc-character .hand img { width: 40px; height: 40px; border: 0; border-radius: 50%; object-fit: cover; pointer-events: none; }
+#dasc-character .hand.empty { font-size: 16px; color: rgba(217, 212, 193, .35); border-style: dashed; }
+#dasc-character .hand.on { color: var(--dasc-lit); border-color: var(--dasc-lit);
+  box-shadow: 0 0 22px rgba(233, 196, 106, .45), inset 0 0 14px rgba(233, 196, 106, .25); }
+#dasc-character .pips { position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%); display: flex; gap: 3px; }
+#dasc-character .pips i { width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--dasc-bone); background: var(--dasc-bone); }
+#dasc-character .pips i.spent { background: transparent; opacity: .5; }
+#dasc-character .pips.bar { width: 44px; height: 3px; background: rgba(217, 212, 193, .2); }
+#dasc-character .pips.bar b { display: block; height: 100%; background: var(--dasc-bone); }
+
+/* Answers to an attack: only while a combat card of the system waits for this character. */
+#dasc-character .acts { position: absolute; left: 50%; bottom: 142px; transform: translateX(-50%); display: flex; gap: 8px; }
+#dasc-character .acts .from { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); white-space: nowrap;
+  font-style: italic; font-size: 12px; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+#dasc-character .act { width: 36px; height: 36px; border-radius: 50%; padding: 0; font-size: 14px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
+#dasc-character .act:first-of-type, #dasc-character .act:last-of-type { transform: translateY(12px); }
+#dasc-character .act.on { border-color: var(--dasc-lit); color: var(--dasc-lit); }
+
+#dasc-character .stub { width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--dasc-line); opacity: .75;
+  background-color: #111; background-size: cover; background-position: 50% 20%; }
+#dasc-character .stub:hover { opacity: 1; }
+
+/* ================= Party HUD ================= */
+#dasc-party { display: flex; flex-direction: column; gap: 10px; }
+#dasc-party .member { position: relative; width: 66px; cursor: pointer; text-align: center; }
+#dasc-party .frame { width: 66px; height: 74px; border: 1px solid var(--dasc-line); border-radius: 2px; padding: 3px; background: var(--dasc-well); }
+#dasc-party .frame div { width: 100%; height: 100%; background-size: cover; background-position: 50% 20%; }
+#dasc-party .member.mine .frame { border-color: var(--dasc-bone); }
+#dasc-party .name { display: block; margin-top: 2px; font: 12px var(--dasc-title); letter-spacing: .03em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+#dasc-party .more { position: absolute; left: 76px; top: 4px; display: none; width: 150px; padding: 7px 9px; text-align: left;
+  background: var(--dasc-page) center / 300px; border: 1px solid var(--dasc-line); border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .7); }
+#dasc-party .member:hover .more { display: block; }
+#dasc-party .line { display: grid; grid-template-columns: 30px 1fr 42px; gap: 6px; align-items: center; font-size: 12px; }
+#dasc-party .line + .line { margin-top: 4px; }
+#dasc-party .line span:first-child { font: 10px var(--dasc-title); letter-spacing: .08em; opacity: .8; }
+#dasc-party .line span:last-child { text-align: right; }
+#dasc-party .bar { height: 4px; background: rgba(0, 0, 0, .45); }
+#dasc-party .bar b { display: block; height: 100%; }
+#dasc-party .hp b { background: var(--dasc-hp); } #dasc-party .mp b { background: var(--dasc-mp); } #dasc-party .san b { background: var(--dasc-sanity); }
+#dasc-party .toggle { align-self: flex-start; width: 22px; height: 16px; padding: 0; background: none; border: 0; font-size: 9px; opacity: .45; }
+#dasc-party .toggle:hover { opacity: 1; }
+
+/* ================= Combat HUD ================= */
+#dasc-combat { left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; }
+#dasc-combat .who { position: relative; width: 38px; height: 38px; border: 1px solid var(--dasc-line); border-radius: 50%; cursor: pointer;
+  background-color: #111; background-size: cover; background-position: 50% 20%; }
+#dasc-combat .who.now { width: 52px; height: 52px; border: 2px solid var(--dasc-lit); box-shadow: 0 0 12px rgba(233, 196, 106, .4); }
+#dasc-combat .who.foe { border-color: #b44849; }
+#dasc-combat .who.done { filter: grayscale(1) brightness(.55); }
+#dasc-combat .who.out { filter: grayscale(1) brightness(.3); }
+#dasc-combat .ready { position: absolute; right: -4px; top: -4px; width: 15px; height: 15px; border-radius: 50%; font-size: 7px;
+  background: var(--color-red, #670b0b); color: #fff; display: grid; place-items: center; }
+#dasc-combat .next { width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 10px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
+#dasc-combat .next:hover { border-color: var(--dasc-bone); }
+
+/* ================= Popup menu ================= */
+.dasc-menu { z-index: 200; min-width: 150px; max-width: 260px; padding: 4px;
+  background: var(--dasc-page) center / 300px; border: 1px solid var(--dasc-line); border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .7); }
+.dasc-menu header { padding: 3px 8px 5px; font: 12px var(--dasc-title); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.dasc-menu input[type="search"] { width: 100%; height: 24px; margin-bottom: 4px; padding: 0 6px; font: inherit; color: var(--dasc-bone);
+  background: rgba(0, 0, 0, .4); border: 1px solid var(--dasc-line); border-radius: 2px; }
+.dasc-menu .rows { max-height: 46vh; overflow-y: auto; scrollbar-width: thin; }
+.dasc-menu .heading { padding: 6px 8px 2px; font: 10px var(--dasc-title); letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.dasc-menu .rows button { display: flex; align-items: center; gap: 8px; width: 100%; height: auto; padding: 4px 8px; text-align: left;
+  background: none; border: 0; border-radius: 2px; font-size: 13px; }
+.dasc-menu .rows button[hidden] { display: none; }
+.dasc-menu .rows button:hover { background: rgba(255, 255, 255, .08); }
+.dasc-menu .rows button i { width: 18px; text-align: center; font-size: 12px; opacity: .8; }
+.dasc-menu .rows button img { width: 20px; height: 20px; border: 0; border-radius: 50%; object-fit: cover; }
+.dasc-menu .rows button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

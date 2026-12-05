@@ -1,0 +1,117 @@
+// Right-click on the map: "Go here", with a path that walks around walls. Right-click on another token: attack
+// with what is held. A right-drag still pans the map, and a right-click on one's own token keeps Foundry's token HUD.
+import { MODULE_ID, t } from "../constants.mjs";
+import { hudActor, tokenOf } from "../data/actor.mjs";
+import { handsOf, kindOf } from "../data/hands.mjs";
+import { openMenu } from "../ui/menu.mjs";
+import { findPath, turningPoints } from "./pathfind.mjs";
+
+const CLICK_SLOP = 6;     // pixels the pointer may travel and still be a click
+const CLICK_TIME = 450;   // milliseconds
+
+let down = null;
+let preview = null;
+let anchor = null;
+
+const isSquare = () => canvas.grid?.type === CONST.GRID_TYPES.SQUARE;
+const centreOf = cell => canvas.grid.getCenterPoint(cell);
+
+/** Top-left position of the token's document when its centre stands on this point. */
+function documentPosition(token, centre) {
+  const { width, height } = token.document.getSize();
+  return { x: Math.round(centre.x - (width / 2)), y: Math.round(centre.y - (height / 2)) };
+}
+
+/** A step is open when no wall stands between the two cell centres; a diagonal must not cut a corner. */
+function stepper(token) {
+  const open = (a, b) => !token.checkCollision(centreOf(b), { origin: centreOf(a), type: "move", mode: "any" });
+  return (from, to) => {
+    if ( !open(from, to) ) return false;
+    if ( (from.i === to.i) || (from.j === to.j) ) return true;
+    return open(from, { i: to.i, j: from.j }) && open(from, { i: from.i, j: to.j });
+  };
+}
+
+/** The centres to walk through, start excluded, or null when there is no way. */
+function pathTo(token, point) {
+  if ( !isSquare() ) {
+    const blocked = token.checkCollision(point, { origin: token.center, type: "move", mode: "any" });
+    return blocked ? null : [point];
+  }
+  const start = canvas.grid.getOffset(token.center);
+  const goal = canvas.grid.getOffset(point);
+  const cells = findPath({ start, goal, canStep: stepper(token) });
+  return cells ? turningPoints(cells).slice(1).map(centreOf) : null;
+}
+
+function clearPreview() {
+  preview?.destroy();
+  preview = null;
+  anchor?.remove();
+  anchor = null;
+}
+
+function drawPreview(token, centres) {
+  preview = canvas.interface.addChild(new PIXI.Graphics());
+  preview.eventMode = "none";
+  preview.lineStyle({ width: 3, color: 0xd9d4c1, alpha: 0.75 });
+  preview.moveTo(token.center.x, token.center.y);
+  for ( const centre of centres ) preview.lineTo(centre.x, centre.y);
+  const end = centres.at(-1);
+  preview.beginFill(0xd9d4c1, 0.85).drawCircle(end.x, end.y, 6).endFill();
+}
+
+async function walk(token, centres) {
+  const waypoints = centres.map(centre => ({ ...documentPosition(token, centre), snapped: isSquare() }));
+  try { await token.document.move(waypoints); }
+  catch (error) { console.error(`${MODULE_ID} | move failed`, error); }
+}
+
+/** An invisible element under the pointer, for the menu to hang on. */
+function anchorAt(event) {
+  anchor = document.createElement("div");
+  Object.assign(anchor.style, { position: "fixed", left: `${event.clientX}px`, top: `${event.clientY}px`, width: "1px", height: "1px" });
+  document.body.append(anchor);
+  return anchor;
+}
+
+function onRightClick(event) {
+  clearPreview();
+  const actor = hudActor();
+  const token = tokenOf(actor);
+  if ( !actor || !token?.isOwner ) return;
+  const point = canvas.mousePosition;
+  const hovered = canvas.tokens.hover;
+
+  // Another token: attack with what is held. The Keeper keeps Foundry's own token HUD there.
+  if ( hovered ) {
+    if ( (hovered === token) || hovered.isOwner || game.user.isGM ) return;
+    const weapons = Object.values(handsOf(actor)).filter(item => kindOf(item) === "weapon");
+    if ( !weapons.length ) return;
+    const entries = weapons.map(item => ({ label: t("Menu.AttackWith", { name: item.name }), img: item.img, callback: clicked => {
+      hovered.setTarget(true, { releaseOthers: true });
+      actor.weaponCheck({ id: item.id }, !!clicked?.shiftKey);
+    } }));
+    return openMenu(anchorAt(event), entries, { title: hovered.name, onClose: clearPreview });
+  }
+
+  const centres = pathTo(token, point);
+  if ( !centres?.length ) return ui.notifications.info(t("Menu.NoPath"));
+  drawPreview(token, centres);
+  openMenu(anchorAt(event), [{ label: t("Menu.GoHere"), icon: "fa-shoe-prints", callback: () => walk(token, centres) }], { onClose: clearPreview });
+}
+
+export function registerGroundMenu() {
+  const onBoard = event => event.target?.id === "board";
+  document.addEventListener("pointerdown", event => {
+    down = ((event.button === 2) && onBoard(event) && canvas?.ready) ? { x: event.clientX, y: event.clientY, at: performance.now() } : null;
+  }, true);
+  document.addEventListener("pointerup", event => {
+    const start = down;
+    down = null;
+    if ( !start || (event.button !== 2) || !onBoard(event) ) return;
+    if ( (Math.hypot(event.clientX - start.x, event.clientY - start.y) > CLICK_SLOP) || ((performance.now() - start.at) > CLICK_TIME) ) return;
+    try { onRightClick(event); }
+    catch (error) { console.error(`${MODULE_ID} | ground menu failed`, error); }
+  }, true);
+}

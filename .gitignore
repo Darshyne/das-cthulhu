@@ -1,0 +1,5 @@
+# Local design mockup and out-of-Foundry test page: they point at pictures of a private Foundry install.
+maquette/
+dist/
+node_modules/
+*.zip
