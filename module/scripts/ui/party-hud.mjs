@@ -1,7 +1,7 @@
-// Party HUD: one plain frame per investigator (portrait and name). Figures only appear on hover,
-// and only to the character's owner and the Keeper.
+// Party HUD: one frame per investigator (portrait, wounds rising in red, name). Figures only appear on hover,
+// and only to the character's owner and the Keeper. A player can ask to speak: a yellow hand shows on their frame.
 import { MODULE_ID, escape, setting, t } from "../constants.mjs";
-import { figuresOf, tokenOf } from "../data/actor.mjs";
+import { figuresOf, tokenOf, woundsOf } from "../data/actor.mjs";
 import { adjustVitals } from "./keeper-adjust.mjs";
 
 let root = null;
@@ -29,6 +29,17 @@ function more(actor) {
   </div>`;
 }
 
+const SCALE = { min: 0.7, max: 1.8, step: 0.1 };
+
+/** The players who ask to speak, by the id of their character. */
+function raisedHands() {
+  const raised = new Map();
+  for ( const user of game.users ) {
+    if ( user.character && user.getFlag?.(MODULE_ID, "raised") ) raised.set(user.character.id, user);
+  }
+  return raised;
+}
+
 function html() {
   if ( !setting("party") ) return "";
   const actors = party();
@@ -37,24 +48,50 @@ function html() {
     return `<button type="button" class="toggle" data-action="show" data-tooltip="${escape(t("Party.Show"))}"><i class="fa-solid fa-chevron-left"></i></button>`;
   }
   const mine = game.user.character?.id;
-  return `${actors.map(actor => `<div class="member${actor.id === mine ? " mine" : ""}" data-actor="${actor.id}">
-      <div class="frame"><div style="background-image:url('${escape(actor.img)}')"></div></div>
+  const raised = raisedHands();
+  const canDrop = !!game.user.can?.("TOKEN_CREATE");
+  const member = actor => {
+    const hand = raised.has(actor.id)
+      ? `<button type="button" class="raised" data-action="lower" data-tooltip="${escape(t("Party.Raised", { name: actor.name }))}"><i class="fa-solid fa-hand"></i></button>` : "";
+    return `<div class="member${actor.id === mine ? " mine" : ""}" data-actor="${actor.id}" ${canDrop ? 'draggable="true"' : ""}>
+      <div class="frame"><div class="pic" style="background-image:url('${escape(actor.img)}')"><div class="blood" style="height:${Math.round(woundsOf(actor) * 100)}%"></div></div></div>
+      ${hand}
       <span class="name">${escape(actor.name)}</span>
       ${more(actor)}
-    </div>`).join("")}
-    <button type="button" class="toggle" data-action="hide" data-tooltip="${escape(t("Party.Hide"))}"><i class="fa-solid fa-chevron-right"></i></button>`;
+    </div>`;
+  };
+  // Asking to speak is for a player whose investigator is in the frames.
+  const ask = (mine && actors.some(actor => actor.id === mine))
+    ? `<button type="button" class="tool ask${raised.has(mine) ? " on" : ""}" data-action="hand" data-tooltip="${escape(t(raised.has(mine) ? "Party.Lower" : "Party.Raise"))}"><i class="fa-solid fa-hand"></i></button>` : "";
+  return `${actors.map(member).join("")}
+    <div class="tools">${ask}
+      <button type="button" class="tool" data-action="smaller" data-tooltip="${escape(t("Party.Smaller"))}"><i class="fa-solid fa-minus"></i></button>
+      <button type="button" class="tool" data-action="bigger" data-tooltip="${escape(t("Party.Bigger"))}"><i class="fa-solid fa-plus"></i></button>
+      <button type="button" class="tool" data-action="hide" data-tooltip="${escape(t("Party.Hide"))}"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>`;
 }
 
 /**
- * Stand at the top right of the map, along the sidebar. (The left side is no safe place: Foundry's scene
- * navigation grows there, and frames placed under it ended up off the screen.)
+ * Stand along the sidebar, centred in height. (The left side is no safe place: Foundry's scene navigation grows
+ * there, and frames placed under it ended up off the screen.)
  */
 function place() {
   const sidebar = document.getElementById("sidebar")?.getBoundingClientRect();
   const edge = (sidebar && sidebar.width) ? sidebar.left : window.innerWidth;
   root.style.left = "auto";
   root.style.right = `${Math.round(Math.max(0, window.innerWidth - edge) + 14)}px`;
-  root.style.top = "14px";
+  root.style.setProperty("--dasc-party-scale", setting("partyScale"));
+}
+
+async function resize(direction) {
+  const next = Math.round((setting("partyScale") + (direction * SCALE.step)) * 10) / 10;
+  await game.settings.set(MODULE_ID, "partyScale", Math.min(SCALE.max, Math.max(SCALE.min, next)));
+}
+
+/** A player lowers their own hand; the Keeper lowers anyone's by clicking the hand on the frame. */
+function lowerHand(actorId) {
+  const user = raisedHands().get(actorId);
+  if ( user && (user.isSelf || game.user.isGM) ) user.setFlag(MODULE_ID, "raised", false);
 }
 
 export function renderPartyHud() {
@@ -67,7 +104,13 @@ export function renderPartyHud() {
 
 function onClick(event) {
   const action = event.target.closest("[data-action]")?.dataset.action;
-  if ( action ) return game.settings.set(MODULE_ID, "partyHidden", action === "hide");
+  switch ( action ) {
+    case "hide": case "show": return game.settings.set(MODULE_ID, "partyHidden", action === "hide");
+    case "smaller": return resize(-1);
+    case "bigger": return resize(1);
+    case "hand": return game.user.setFlag(MODULE_ID, "raised", !game.user.getFlag(MODULE_ID, "raised"));
+    case "lower": return lowerHand(event.target.closest("[data-actor]")?.dataset.actor);
+  }
   const actor = game.actors.get(event.target.closest("[data-actor]")?.dataset.actor);
   if ( !actor ) return;
   // Click: go to the investigator's token (and take it when it is yours). Double click: the sheet.
@@ -90,6 +133,12 @@ export function mountPartyHud() {
     if ( !game.user.isGM || !actor ) return;
     event.preventDefault();
     adjustVitals(actor);
+  });
+  // Drag a portrait onto the map: Foundry drops the investigator's token there, as from the Actors tab.
+  root.addEventListener("dragstart", event => {
+    const actor = game.actors.get(event.target.closest?.("[data-actor]")?.dataset.actor);
+    if ( !actor ) return;
+    event.dataTransfer.setData("text/plain", JSON.stringify({ type: "Actor", uuid: actor.uuid }));
   });
   document.body.append(root);
   window.addEventListener("resize", () => root && place());

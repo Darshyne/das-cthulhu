@@ -12,6 +12,7 @@ export const TABS = [
     range("hudScale", "client", 1, 0.7, 1.4, 0.05),
     bool("tremor", "client"),
     bool("party", "client"),
+    range("partyScale", "client", 1, 0.7, 1.8, 0.1),
     bool("combat", "client")
   ] },
   { id: "Lights", icon: "fa-solid fa-lightbulb", settings: [

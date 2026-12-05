@@ -2,7 +2,7 @@
   "DASC.Settings.Tremor.Name": "Frisson du portrait",
   "DASC.Settings.Tremor.Hint": "Le portrait frissonne par moments quand la santé mentale perdue dans la journée devient importante.",
   "DASC.Settings.Party.Name": "Cadres de l'équipe",
-  "DASC.Settings.Party.Hint": "Affiche les portraits des investigateurs en haut à droite de la carte.",
+  "DASC.Settings.Party.Hint": "Affiche les portraits des investigateurs à droite de la carte.",
   "DASC.Settings.Combat.Name": "Bandeau de combat",
   "DASC.Settings.Combat.Hint": "Affiche l'ordre d'action en haut de l'écran pendant un combat.",
   "DASC.Portrait.Open": "Ouvrir la fiche de {name}",
@@ -85,5 +85,12 @@
   "DASC.Menu.AttackTarget": "Attaquer {name}",
   "DASC.Menu.LightHere": "Éclairer par ici",
   "DASC.Settings.HideHotbar.Name": "Barre de macros masquée pour les joueurs",
-  "DASC.Settings.HideHotbar.Hint": "Les joueurs n'ont plus la barre de macros en bas de l'écran. Le Gardien garde la sienne."
+  "DASC.Settings.HideHotbar.Hint": "Les joueurs n'ont plus la barre de macros en bas de l'écran. Le Gardien garde la sienne.",
+  "DASC.Settings.PartyScale.Name": "Taille des cadres de l'équipe",
+  "DASC.Settings.PartyScale.Hint": "Se règle aussi avec les boutons + et − sous les cadres.",
+  "DASC.Party.Bigger": "Agrandir les cadres",
+  "DASC.Party.Smaller": "Réduire les cadres",
+  "DASC.Party.Raise": "Demander la parole",
+  "DASC.Party.Lower": "Baisser la main",
+  "DASC.Party.Raised": "{name} demande la parole"
 }

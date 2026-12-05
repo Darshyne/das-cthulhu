@@ -2,7 +2,7 @@
   "DASC.Settings.Tremor.Name": "Portrait shiver",
   "DASC.Settings.Tremor.Hint": "The portrait shivers now and then once a large share of today's sanity is lost.",
   "DASC.Settings.Party.Name": "Party frames",
-  "DASC.Settings.Party.Hint": "Shows the investigators' portraits at the top right of the map.",
+  "DASC.Settings.Party.Hint": "Shows the investigators' portraits on the right of the map.",
   "DASC.Settings.Combat.Name": "Combat strip",
   "DASC.Settings.Combat.Hint": "Shows the order of action at the top of the screen during a combat.",
   "DASC.Portrait.Open": "Open {name}'s sheet",
@@ -85,5 +85,12 @@
   "DASC.Menu.AttackTarget": "Attack {name}",
   "DASC.Menu.LightHere": "Light this way",
   "DASC.Settings.HideHotbar.Name": "Macro bar hidden for players",
-  "DASC.Settings.HideHotbar.Hint": "Players no longer have the macro bar at the bottom of the screen. The Keeper keeps theirs."
+  "DASC.Settings.HideHotbar.Hint": "Players no longer have the macro bar at the bottom of the screen. The Keeper keeps theirs.",
+  "DASC.Settings.PartyScale.Name": "Party frame size",
+  "DASC.Settings.PartyScale.Hint": "Also set with the + and − buttons under the frames.",
+  "DASC.Party.Bigger": "Bigger frames",
+  "DASC.Party.Smaller": "Smaller frames",
+  "DASC.Party.Raise": "Ask to speak",
+  "DASC.Party.Lower": "Lower your hand",
+  "DASC.Party.Raised": "{name} asks to speak"
 }

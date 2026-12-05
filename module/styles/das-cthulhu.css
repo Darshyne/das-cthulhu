@@ -87,11 +87,31 @@
 #dasc-character .stub:hover { opacity: 1; }
 
 /* ================= Party HUD ================= */
-#dasc-party { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-height: calc(100vh - 28px); }
-#dasc-party .member { position: relative; width: 66px; cursor: pointer; text-align: center; }
-#dasc-party .frame { width: 66px; height: 74px; border: 1px solid var(--dasc-line); border-radius: 2px; padding: 3px; background: var(--dasc-well); }
-#dasc-party .frame div { width: 100%; height: 100%; background-size: cover; background-position: 50% 20%; }
-#dasc-party .member.mine .frame { border-color: var(--dasc-bone); }
+#dasc-party { --dasc-brass: #b89b5e; top: 50%; transform: translateY(-50%) scale(var(--dasc-party-scale, 1)); transform-origin: right center;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+#dasc-party .member { position: relative; width: 70px; cursor: pointer; text-align: center; }
+/* Art deco frame: a double brass line with a block at each corner. */
+#dasc-party .frame { position: relative; width: 70px; height: 84px; padding: 5px; border: 1px solid var(--dasc-brass);
+  background:
+    linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 top 0 / 5px 5px no-repeat,
+    linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 top 0 / 5px 5px no-repeat,
+    linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 bottom 0 / 5px 5px no-repeat,
+    linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 bottom 0 / 5px 5px no-repeat,
+    linear-gradient(#17140f, #0c0b09);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+#dasc-party .frame::before { content: ""; position: absolute; inset: 3px; border: 1px solid color-mix(in oklab, var(--dasc-brass), transparent 45%); pointer-events: none; z-index: 1; }
+#dasc-party .frame::after { content: ""; position: absolute; left: 50%; top: -4px; width: 18px; height: 7px; transform: translateX(-50%);
+  background: var(--dasc-brass); clip-path: polygon(0 100%, 22% 100%, 22% 55%, 40% 55%, 40% 0, 60% 0, 60% 55%, 78% 55%, 78% 100%, 100% 100%); }
+#dasc-party .pic { position: relative; width: 100%; height: 100%; overflow: hidden; background-size: cover; background-position: 50% 20%; }
+/* Wounds rise in red over the portrait, as on the character HUD. */
+#dasc-party .blood { position: absolute; left: 0; right: 0; bottom: 0; transition: height .5s; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in oklab, var(--dasc-hp), transparent 12%), color-mix(in oklab, var(--dasc-hp), transparent 35%)); mix-blend-mode: multiply; }
+#dasc-party .blood::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #c8494b; opacity: .7; }
+#dasc-party .raised { position: absolute; right: -9px; top: -9px; z-index: 2; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  border: 1px solid #f2c84b; background: #1a1508; color: #f2c84b; font-size: 13px; box-shadow: 0 0 10px rgba(242, 200, 75, .55); animation: dasc-raised 1.6s ease-in-out infinite; }
+@keyframes dasc-raised { 50% { transform: translateY(-2px) rotate(-8deg); box-shadow: 0 0 16px rgba(242, 200, 75, .8); } }
+@media (prefers-reduced-motion: reduce) { #dasc-party .raised { animation: none; } }
+#dasc-party .member.mine .frame { --dasc-brass: #e3c987; }
 #dasc-party .name { display: block; margin-top: 2px; font: 12px var(--dasc-title); letter-spacing: .03em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
 #dasc-party .more { position: absolute; right: 76px; top: 4px; display: none; width: 150px; padding: 7px 9px; text-align: left;
@@ -104,8 +124,11 @@
 #dasc-party .bar { height: 4px; background: rgba(0, 0, 0, .45); }
 #dasc-party .bar b { display: block; height: 100%; }
 #dasc-party .hp b { background: var(--dasc-hp); } #dasc-party .mp b { background: var(--dasc-mp); } #dasc-party .san b { background: var(--dasc-sanity); }
-#dasc-party .toggle { align-self: flex-start; width: 22px; height: 16px; padding: 0; background: none; border: 0; font-size: 9px; opacity: .45; }
-#dasc-party .toggle:hover { opacity: 1; }
+#dasc-party .toggle, #dasc-party .tool { width: 20px; height: 18px; padding: 0; background: none; border: 0; font-size: 10px; opacity: .5; }
+#dasc-party .toggle:hover, #dasc-party .tool:hover { opacity: 1; }
+#dasc-party .tools { display: flex; gap: 2px; align-items: center; }
+#dasc-party .tool.ask { margin-right: 6px; font-size: 12px; }
+#dasc-party .tool.ask.on { opacity: 1; color: #f2c84b; }
 
 /* ================= Combat HUD ================= */
 #dasc-combat { left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; }
