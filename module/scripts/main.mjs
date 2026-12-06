@@ -19,8 +19,10 @@ function refresh() {
   clearTimeout(pending);
   pending = setTimeout(() => {
     try {
-      // Players get a bare screen: no macro bar unless the Keeper wants it.
-      document.body.classList.toggle("dasc-no-hotbar", !game.user.isGM && game.settings.get(MODULE_ID, "hideHotbar"));
+      // The Keeper sets what players get by default (a bare screen); each player may still show or hide their own bar.
+      const own = game.settings.get(MODULE_ID, "hotbar");
+      const hidden = (own === "hide") || ((own === "table") && !game.user.isGM && game.settings.get(MODULE_ID, "hideHotbar"));
+      document.body.classList.toggle("dasc-no-hotbar", hidden);
       renderCharacterHud(); renderPartyHud(); renderCombatHud();
     }
     catch (error) { console.error(`${MODULE_ID} | HUD refresh failed`, error); }

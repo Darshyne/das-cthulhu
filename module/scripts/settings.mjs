@@ -14,6 +14,7 @@ const choice = (key, scope, fallback, ids, group) => ({ key, scope, type: String
 export const TABS = [
   { id: "Interface", icon: "fa-solid fa-user-circle", settings: [
     bool("hideHotbar", "world"),
+    choice("hotbar", "client", "table", ["table", "show", "hide"], "Hotbar"),
     range("hudScale", "client", 1, 0.7, 1.4, 0.05),
     bool("tremor", "client"),
     bool("party", "client"),
