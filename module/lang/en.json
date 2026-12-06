@@ -2,7 +2,7 @@
   "DASC.Settings.Tremor.Name": "Portrait shiver",
   "DASC.Settings.Tremor.Hint": "The portrait shivers now and then once a large share of today's sanity is lost.",
   "DASC.Settings.Party.Name": "Party frames",
-  "DASC.Settings.Party.Hint": "Shows the investigators' portraits on the right of the map.",
+  "DASC.Settings.Party.Hint": "Shows, on the right of the map, the portraits of the investigators whose player is connected.",
   "DASC.Settings.Combat.Name": "Combat strip",
   "DASC.Settings.Combat.Hint": "Shows the order of action at the top of the screen during a combat.",
   "DASC.Portrait.Open": "Open {name}'s sheet",

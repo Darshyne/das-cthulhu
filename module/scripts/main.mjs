@@ -47,7 +47,7 @@ Hooks.once("ready", () => {
   // Anything that can change what the HUDs show. Rendering is cheap: the DOM is only touched when the markup differs.
   const hooks = [
     "canvasReady", "controlToken", "updateActor", "updateToken", "createToken", "deleteToken",
-    "createItem", "updateItem", "deleteItem", "updateUser",
+    "createItem", "updateItem", "deleteItem", "updateUser", "userConnected",
     "createCombat", "updateCombat", "deleteCombat", "createCombatant", "updateCombatant", "deleteCombatant",
     "createChatMessage", "updateChatMessage", "deleteChatMessage",
     "collapseSidebar", "renderHotbar", "renderSceneNavigation", "renderSceneControls"

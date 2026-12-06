@@ -8,15 +8,13 @@ import { FRAMES } from "../settings.mjs";
 let root = null;
 let last = "";
 
-/**
- * The investigators: the character of every player, in the players' order, then every investigator who stands on
- * the scene with a linked token (a table where the players have no assigned character still gets its frames).
- */
+/** The investigators at the table: the character of every connected player, in the players' order. */
 function party() {
   const seen = new Set();
-  const assigned = game.users.filter(user => !user.isGM && user.character).map(user => user.character);
-  const present = (canvas?.scene?.tokens ?? []).filter(token => token.actorLink && (token.actor?.type === "character")).map(token => token.actor);
-  return [...assigned, ...present].filter(actor => !seen.has(actor.id) && seen.add(actor.id));
+  return game.users
+    .filter(user => !user.isGM && user.active && user.character)
+    .map(user => user.character)
+    .filter(actor => !seen.has(actor.id) && seen.add(actor.id));
 }
 
 function more(actor) {
