@@ -32,7 +32,7 @@ No figures on screen: this is a game of mood first.
 ## Install
 
 Copy or link the `module/` folder into `Data/modules/das-cthulhu`, then enable **DAS · Cthulhu** in a CoC7 world.
-No packaged release yet.
+Or install it from this manifest: `https://github.com/Darshyne/das-cthulhu/releases/latest/download/module.json`.
 
 ## For authors
 
