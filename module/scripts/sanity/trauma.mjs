@@ -1,6 +1,7 @@
 // Keeper's « Traumas » window. Top: today's sanity loss of each connected investigator against the daily limit
 // (figures for the Keeper only). Below: bouts of madness, drawn on the usual CoC7 tables, one draw per player,
 // each redrawn or dropped on its own line, then sent to that player as a signed whisper and a full-screen card.
+// Second tab, hallucinations: three choices from each investigator's own table, the Keeper picks one, then sends it.
 // Draws use `RollTable#roll()` (no result is marked drawn) and nothing is written on a sheet.
 import { escape, setting, t } from "../constants.mjs";
 import { connectedPlayers, sendReveal } from "./reveal.mjs";
@@ -104,6 +105,11 @@ export class TraumaWindow extends ApplicationV2 {
   #unchecked = new Set();
   /** @type {Record<string, {html: string, total: number|null, tableName: string, duration: string}>} */
   #draws = {};
+  /** Tab shown: "crisis" or "hallucination". */
+  #tab = "crisis";
+  /** Hallucinations offered to each player: three choices, the Keeper's pick (index or -1). */
+  /** @type {Record<string, {options: string[], chosen: number, tableName: string}>} */
+  #visions = {};
 
   static open() {
     if ( !game.user.isGM ) return;
@@ -113,7 +119,8 @@ export class TraumaWindow extends ApplicationV2 {
 
   /** Read-only state, for tests and the Keeper's console. */
   get state() {
-    return { tableUuid: this.#tableUuid, duration: this.#duration, draws: foundry.utils.deepClone(this.#draws), unchecked: [...this.#unchecked] };
+    return { tab: this.#tab, tableUuid: this.#tableUuid, duration: this.#duration, draws: foundry.utils.deepClone(this.#draws),
+      visions: foundry.utils.deepClone(this.#visions), unchecked: [...this.#unchecked] };
   }
 
   #durationOf(tableName) {
@@ -127,6 +134,7 @@ export class TraumaWindow extends ApplicationV2 {
     if ( !all.some(e => e.uuid === this.#tableUuid) ) this.#tableUuid = all[0]?.uuid ?? "";
     // Drop draws of players who left.
     for ( const id of Object.keys(this.#draws) ) if ( !players.some(p => p.id === id) ) delete this.#draws[id];
+    for ( const id of Object.keys(this.#visions) ) if ( !players.some(p => p.id === id) ) delete this.#visions[id];
 
     const daily = players.map(p => {
       const d = dailyOf(p.actor);
@@ -161,9 +169,15 @@ export class TraumaWindow extends ApplicationV2 {
     }
     const pending = Object.keys(this.#draws).length;
 
-    return `<section class="dasc-trauma-daily"><h3>${escape(t("Trauma.DailyTitle"))}</h3>
+    const tabs = ["crisis", "hallucination"].map(id => `<a data-tab="${id}" class="${id === this.#tab ? "active" : ""}">
+      <i class="fa-solid ${id === "crisis" ? "fa-bolt" : "fa-eye"}"></i> ${escape(t(id === "crisis" ? "Trauma.Crisis" : "Trauma.Hallucinations"))}</a>`).join("");
+    const head = `<section class="dasc-trauma-daily"><h3>${escape(t("Trauma.DailyTitle"))}</h3>
         ${players.length ? `<ul>${daily}</ul>` : `<p class="none">${escape(t("San.NoPlayer"))}</p>`}</section>
-      <section class="dasc-trauma-crisis"><h3>${escape(t("Trauma.Crisis"))}</h3>
+      <nav class="dasc-trauma-tabs">${tabs}</nav>`;
+    if ( this.#tab === "hallucination" ) return head + await this.#hallucinationHtml(players);
+
+    return `${head}
+      <section class="dasc-trauma-crisis">
         <div class="controls">
           <label>${escape(t("Trauma.Table"))}<select name="table" ${all.length ? "" : "disabled"}>${options || `<option>${escape(t("Trauma.NoTable"))}</option>`}</select></label>
           <label>${escape(t("Trauma.DurationLabel"))}<select name="duration">${durations}</select></label>
@@ -175,13 +189,66 @@ export class TraumaWindow extends ApplicationV2 {
         </footer></section>`;
   }
 
+  /** The Hallucinations tab: three choices from each player's own table, the Keeper picks one per player. */
+  async #hallucinationHtml(players) {
+    const TextEditor = foundry.applications.ux.TextEditor.implementation;
+    const rows = [];
+    for ( const p of players ) {
+      const table = await hallucinationTable(p.actor);
+      const vision = this.#visions[p.id];
+      let body;
+      if ( !p.actor ) body = `<div class="result empty">${escape(t("Trauma.NoCharacter"))}</div>`;
+      else if ( !table ) body = `<div class="result empty missing">${escape(t("Trauma.NoHallucinationTable", { name: p.actor.name }))}</div>`;
+      else if ( !vision ) body = `<div class="result empty">${escape(t("Trauma.NoDraw"))} <em class="from">${escape(table.name)} · ${table.results.size}</em></div>`;
+      else {
+        const choices = [];
+        for ( const [i, html] of vision.options.entries() ) {
+          choices.push(`<label class="vision ${i === vision.chosen ? "chosen" : ""}"><input type="radio" name="v-${p.id}" value="${i}" ${i === vision.chosen ? "checked" : ""}>
+            <span>${await TextEditor.enrichHTML(html, { secrets: false })}</span></label>`);
+        }
+        body = `<div class="result visions">${choices.join("")}<em class="from">${escape(vision.tableName)}</em></div>`;
+      }
+      rows.push(`<li class="dasc-trauma-row ${vision?.chosen >= 0 ? "has-draw" : ""}" data-user="${p.id}">
+        <label class="pick"><input type="checkbox" name="u" value="${p.id}" ${this.#unchecked.has(p.id) ? "" : "checked"}>
+          <img src="${escape(p.img)}" alt=""><strong>${escape(p.label)}</strong></label>
+        ${body}
+        <div class="row-actions">
+          <button type="button" data-action="visions" ${table ? "" : "disabled"} data-tooltip="${escape(t(vision ? "Trauma.Redraw" : "Trauma.DrawOne"))}"><i class="fa-solid fa-dice"></i></button>
+          <button type="button" data-action="dropVision" ${vision ? "" : "disabled"} data-tooltip="${escape(t("Trauma.Drop"))}"><i class="fa-solid fa-xmark"></i></button>
+        </div></li>`);
+    }
+    const ready = Object.values(this.#visions).filter(v => v.chosen >= 0).length;
+    return `<section class="dasc-trauma-hallucination">
+        <p class="hint">${escape(t("Trauma.HallucinationHint"))}</p>
+        <ul class="rows">${rows.join("")}</ul>
+        <footer class="form-footer">
+          <button type="button" data-action="visionsAll" ${players.length ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${escape(t("Trauma.DrawAll"))}</button>
+          <button type="button" data-action="sendVisions" ${ready ? "" : "disabled"}><i class="fa-solid fa-paper-plane"></i> ${escape(t("Trauma.Send", { n: ready }))}</button>
+        </footer></section>`;
+  }
+
   _replaceHTML(result, content) {
     content.innerHTML = result;
     if ( content.dataset.listening ) return;
     content.dataset.listening = "1";
+    content.addEventListener("click", event => {
+      const tab = event.target.closest("[data-tab]");
+      if ( !tab ) return;
+      this.#tab = tab.dataset.tab;
+      this.render();
+    });
     content.addEventListener("change", event => {
       const el = event.target;
-      if ( el.name === "table" ) this.#tableUuid = el.value;
+      if ( el.name?.startsWith("v-") ) {
+        const vision = this.#visions[el.name.slice(2)];
+        if ( vision ) vision.chosen = Number(el.value);
+        for ( const label of el.closest(".visions")?.querySelectorAll(".vision") ?? [] ) label.classList.toggle("chosen", label.contains(el));
+        el.closest(".dasc-trauma-row")?.classList.add("has-draw");
+        const ready = Object.values(this.#visions).filter(v => v.chosen >= 0).length;
+        const send = content.querySelector("button[data-action=sendVisions]");
+        if ( send ) { send.disabled = !ready; send.lastChild.textContent = ` ${t("Trauma.Send", { n: ready })}`; }
+      }
+      else if ( el.name === "table" ) this.#tableUuid = el.value;
       else if ( el.name === "duration" ) { this.#duration = el.value; this.render(); }
       else if ( el.name === "u" ) el.checked ? this.#unchecked.delete(el.value) : this.#unchecked.add(el.value);
     });
@@ -196,10 +263,57 @@ export class TraumaWindow extends ApplicationV2 {
           case "redraw": await this.draw([userId]); break;
           case "drop": delete this.#draws[userId]; break;
           case "send": await this.send(); break;
+          case "visions": await this.drawVisions([userId]); break;
+          case "dropVision": delete this.#visions[userId]; break;
+          case "visionsAll": await this.drawVisions(); break;
+          case "sendVisions": await this.sendVisions(); break;
         }
       }
       finally { this.render(); }
     });
+  }
+
+  /**
+   * Three different hallucinations from each player's own table (all checked players without choices yet, or the
+   * given ones, whose choices are replaced). No choice is picked: the Keeper picks.
+   */
+  async drawVisions(userIds = null) {
+    const players = connectedPlayers();
+    const ids = userIds ?? players.map(p => p.id).filter(id => !this.#unchecked.has(id) && !this.#visions[id]);
+    if ( !ids.length ) return ui.notifications.warn(t("San.NoneChecked"));
+    for ( const userId of ids ) {
+      const p = players.find(x => x.id === userId);
+      const table = await hallucinationTable(p?.actor);
+      if ( !table ) { ui.notifications.warn(t("Trauma.NoHallucinationTable", { name: p?.label ?? userId })); continue; }
+      const options = await distinctDraws(table, 3);
+      if ( options.length ) this.#visions[userId] = { options, chosen: -1, tableName: table.name };
+    }
+  }
+
+  /**
+   * Send each picked hallucination to its player: whisper (player + Keepers) and a full-screen card. The card is
+   * titled with the investigator's name, never « hallucination »: the player lives it as real.
+   */
+  async sendVisions() {
+    const players = connectedPlayers();
+    const keepers = game.users.filter(u => u.isGM).map(u => u.id);
+    const alias = setting("sanSignature") || t("Trauma.Title");
+    const sent = [];
+    for ( const [userId, vision] of Object.entries(this.#visions) ) {
+      if ( vision.chosen < 0 ) continue;
+      const p = players.find(x => x.id === userId);
+      if ( !p ) continue;
+      const html = vision.options[vision.chosen];
+      await ChatMessage.create({
+        speaker: { alias },
+        content: `<h3>${escape(p.label)}</h3>${html}`,
+        whisper: [...new Set([userId, ...keepers])]
+      });
+      sendReveal({ userIds: [userId], title: p.label, html, kind: "hallucination" });
+      sent.push(p.label);
+      delete this.#visions[userId];
+    }
+    if ( sent.length ) ui.notifications.info(t("Trauma.VisionSent", { names: sent.join(", ") }));
   }
 
   /** Draw for every checked player who has no pending draw yet. */
@@ -241,6 +355,29 @@ export class TraumaWindow extends ApplicationV2 {
     }
     if ( sent.length ) ui.notifications.info(t("Trauma.Sent", { names: sent.join(", ") }));
   }
+}
+
+/**
+ * An investigator's personal hallucination table: the flag `das-cthulhu.hallucinationTable` (a UUID), then the
+ * older flags of the GM Companion and the Arkham campaign, then the world table « Hallucinations — <name> ».
+ */
+export async function hallucinationTable(actor) {
+  if ( !actor ) return null;
+  const uuid = actor.getFlag?.("das-cthulhu", "hallucinationTable")
+    ?? actor.flags?.["gm-companion"]?.hallucinationTable ?? actor.flags?.["arkham-suivi"]?.hallucinationTableUuid;
+  const byFlag = uuid ? await fromUuid(uuid).catch(() => null) : null;
+  return byFlag ?? game.tables.getName(`Hallucinations — ${actor.name}`) ?? null;
+}
+
+/** Up to `count` different results of a table, each drawn with `RollTable#roll()` (nothing marked drawn). */
+export async function distinctDraws(table, count = 3) {
+  const found = new Map();
+  for ( let tries = 0; (found.size < count) && (tries < count * 8); tries++ ) {
+    const draw = await table.roll();
+    const key = draw.results.map(r => r.id).join("+");
+    if ( key && !found.has(key) ) found.set(key, drawText(draw));
+  }
+  return [...found.values()];
 }
 
 /** Redraw the open window when what it shows changes (players, sanity). */

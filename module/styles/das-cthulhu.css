@@ -304,3 +304,14 @@ body.dasc-shake #board, body.dasc-shake .dasc-reveal-card { animation: dasc-shak
 .dasc-trauma .form-footer { display: flex; gap: 8px; margin-top: 8px; }
 .dasc-trauma .form-footer button { flex: 1; height: 36px; }
 .dasc-reveal-text .dasc-duration { margin-top: .6em; font-style: italic; }
+.dasc-trauma-tabs { display: flex; gap: 4px; border-bottom: 1px solid rgba(128, 128, 128, .35); }
+.dasc-trauma-tabs a { padding: 6px 12px; border-radius: 4px 4px 0 0; cursor: pointer; opacity: .7; font-family: var(--dasc-title); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+.dasc-trauma-tabs a:hover { opacity: 1; }
+.dasc-trauma-tabs a.active { opacity: 1; background: rgba(128, 128, 128, .18); }
+.dasc-trauma-hallucination .hint { margin: 0 0 8px; font-size: 12px; opacity: .7; }
+.dasc-trauma-row .visions { display: flex; flex-direction: column; gap: 4px; }
+.dasc-trauma-row .vision { display: flex; gap: 6px; align-items: flex-start; padding: 4px 6px; border-radius: 4px; border: 1px solid transparent; cursor: pointer; }
+.dasc-trauma-row .vision:hover { background: rgba(128, 128, 128, .12); }
+.dasc-trauma-row .vision.chosen { border-color: var(--dasc-sanity); background: color-mix(in oklab, var(--dasc-sanity), transparent 85%); }
+.dasc-trauma-row .vision input { margin-top: 3px; flex: none; }
+.dasc-trauma-row .result.missing { color: #c0392b; opacity: .9; }

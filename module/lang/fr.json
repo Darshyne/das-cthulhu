@@ -156,5 +156,10 @@
   "DASC.Trauma.Send": "Envoyer ({n})",
   "DASC.Trauma.CrisisTitle": "Crise de folie",
   "DASC.Trauma.CrisisFor": "Crise de folie — {name}",
-  "DASC.Trauma.Sent": "Crise de folie envoyée à {names}."
+  "DASC.Trauma.Sent": "Crise de folie envoyée à {names}.",
+  "DASC.Trauma.Hallucinations": "Hallucinations",
+  "DASC.Trauma.HallucinationHint": "Trois propositions tirées dans la table de chaque investigateur. Choisissez-en une par investigateur, relancez si aucune ne convient, puis envoyez. Le joueur la voit sous le nom de son investigateur, comme si elle était réelle.",
+  "DASC.Trauma.NoCharacter": "Ce joueur n'a pas d'investigateur",
+  "DASC.Trauma.NoHallucinationTable": "{name} n'a pas de table d'hallucinations",
+  "DASC.Trauma.VisionSent": "Hallucination envoyée à {names}."
 }

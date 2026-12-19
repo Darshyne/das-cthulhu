@@ -156,5 +156,10 @@
   "DASC.Trauma.Send": "Send ({n})",
   "DASC.Trauma.CrisisTitle": "Bout of madness",
   "DASC.Trauma.CrisisFor": "Bout of madness — {name}",
-  "DASC.Trauma.Sent": "Bout of madness sent to {names}."
+  "DASC.Trauma.Sent": "Bout of madness sent to {names}.",
+  "DASC.Trauma.Hallucinations": "Hallucinations",
+  "DASC.Trauma.HallucinationHint": "Three choices from each investigator's own table. Pick one per investigator, draw again if none fits, then send. The player sees it under their investigator's name, as if it were real.",
+  "DASC.Trauma.NoCharacter": "No investigator for this player",
+  "DASC.Trauma.NoHallucinationTable": "{name} has no hallucination table",
+  "DASC.Trauma.VisionSent": "Hallucination sent to {names}."
 }
