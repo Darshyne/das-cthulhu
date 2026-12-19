@@ -11,6 +11,7 @@ function fieldHtml(entry) {
   const input = (entry.type === Boolean)
     ? `<input type="checkbox" name="${entry.key}" ${value ? "checked" : ""}>`
     : entry.choices ? `<select name="${entry.key}">${Object.entries(entry.choices).map(([id, label]) => `<option value="${id}" ${id === value ? "selected" : ""}>${loc(label)}</option>`).join("")}</select>`
+    : (entry.type === String) ? `<input type="text" name="${entry.key}" value="${escape(value)}">`
     : `<range-picker name="${entry.key}" value="${value}" min="${entry.range.min}" max="${entry.range.max}" step="${entry.range.step}"></range-picker>`;
   return `<div class="form-group"><label>${loc(nameOf(entry))}</label><div class="form-fields">${input}</div>
     <p class="hint">${loc(hintOf(entry))}</p></div>`;

@@ -11,6 +11,8 @@ import { registerSettingsMenu } from "./ui/settings-window.mjs";
 import { registerLightHooks } from "./data/lights.mjs";
 import { registerCombatHooks } from "./data/combat.mjs";
 import { installMotion } from "./move/motion.mjs";
+import { registerRevealSocket } from "./sanity/reveal.mjs";
+import { registerSanControls, registerSanRoll } from "./sanity/san-roll.mjs";
 
 let pending = null;
 
@@ -35,7 +37,7 @@ Hooks.once("init", () => {
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows
   });
   registerSettingsMenu();
-  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); }
+  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); registerSanControls(); }
 });
 
 Hooks.once("ready", () => {
@@ -45,6 +47,8 @@ Hooks.once("ready", () => {
   mountCombatHud();
   registerGroundMenu();
   registerCombatHooks();
+  registerRevealSocket();
+  registerSanRoll();
 
   // Anything that can change what the HUDs show. Rendering is cheap: the DOM is only touched when the markup differs.
   const hooks = [

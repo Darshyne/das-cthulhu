@@ -33,6 +33,9 @@ export const TABS = [
     bool("castShadows", "world"),
     range("shadowStrength", "world", 1, 0.4, 1.6, 0.1)
   ] },
+  { id: "Sanity", icon: "fa-solid fa-brain", settings: [
+    { key: "sanSignature", scope: "world", type: String, default: "Gardien · Darshyne" }
+  ] },
   { id: "Map", icon: "fa-solid fa-map-location-dot", settings: [
     bool("smoothMovement", "world"),
     bool("groundMenu", "client"),
