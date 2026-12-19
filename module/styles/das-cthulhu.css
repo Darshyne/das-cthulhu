@@ -272,3 +272,35 @@ body:has(#dasc-reveal) #dice-box-canvas { z-index: 10001 !important; }
   60% { transform: translate(4px, 2px); } 70% { transform: translate(-3px, 2px); } 80% { transform: translate(3px, -2px); } 90% { transform: translate(-2px, 0); }
 }
 body.dasc-shake #board, body.dasc-shake .dasc-reveal-card { animation: dasc-shake .6s linear; }
+
+/* ---------- Traumas window ---------- */
+#scene-controls-tools button[data-tool="dascTrauma"],
+#scene-controls button[data-tool="dascTrauma"] { color: color-mix(in oklab, var(--dasc-hp), #fff 25%); }
+.dasc-trauma .window-content { display: flex; flex-direction: column; gap: 12px; }
+.dasc-trauma h3 { margin: 0 0 6px; font-family: var(--dasc-title); text-transform: uppercase; letter-spacing: .08em; font-size: 14px; border: 0; }
+.dasc-trauma .none { margin: 4px; opacity: .7; }
+.dasc-trauma-daily ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; }
+.dasc-trauma-daily li { display: grid; grid-template-columns: 32px 1fr auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center;
+  padding: 4px 8px 4px 4px; border-radius: 6px; border: 1px solid var(--dasc-sanity); background: color-mix(in oklab, var(--dasc-sanity), transparent 88%); }
+.dasc-trauma-daily li img { grid-row: 1 / 3; width: 32px; height: 32px; border: 0; border-radius: 50%; object-fit: cover; object-position: top; }
+.dasc-trauma-daily li .who { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dasc-trauma-daily li .loss { font-family: var(--dasc-title); font-size: 16px; }
+.dasc-trauma-daily li small { grid-column: 2 / 4; opacity: .65; font-size: 11px; }
+.dasc-trauma-daily li.is-near { border-color: #c9a227; background: rgba(201, 162, 39, .14); }
+.dasc-trauma-daily li.is-over { border-color: var(--dasc-hp); background: color-mix(in oklab, var(--dasc-hp), transparent 75%); }
+.dasc-trauma-crisis .controls { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
+.dasc-trauma-crisis .controls label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.dasc-trauma-crisis .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dasc-trauma-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; align-items: start; padding: 6px; border-radius: 6px; border: 1px solid rgba(128, 128, 128, .3); }
+.dasc-trauma-row.has-draw { border-color: var(--dasc-hp); }
+.dasc-trauma-row .pick { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.dasc-trauma-row .pick img { width: 32px; height: 32px; border: 0; border-radius: 50%; object-fit: cover; object-position: top; }
+.dasc-trauma-row .result { font-size: 13px; line-height: 1.4; }
+.dasc-trauma-row .result p { margin: 0 0 4px; }
+.dasc-trauma-row .result.empty { opacity: .55; font-style: italic; }
+.dasc-trauma-row .result .from { display: block; font-size: 11px; opacity: .6; }
+.dasc-trauma-row .row-actions { display: flex; flex-direction: column; gap: 4px; }
+.dasc-trauma-row .row-actions button { width: 30px; height: 28px; padding: 0; }
+.dasc-trauma .form-footer { display: flex; gap: 8px; margin-top: 8px; }
+.dasc-trauma .form-footer button { flex: 1; height: 36px; }
+.dasc-reveal-text .dasc-duration { margin-top: .6em; font-style: italic; }

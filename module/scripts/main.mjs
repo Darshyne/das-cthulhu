@@ -13,6 +13,7 @@ import { registerCombatHooks } from "./data/combat.mjs";
 import { installMotion } from "./move/motion.mjs";
 import { registerRevealSocket } from "./sanity/reveal.mjs";
 import { registerSanControls, registerSanRoll } from "./sanity/san-roll.mjs";
+import { registerTrauma } from "./sanity/trauma.mjs";
 
 let pending = null;
 
@@ -49,6 +50,7 @@ Hooks.once("ready", () => {
   registerCombatHooks();
   registerRevealSocket();
   registerSanRoll();
+  registerTrauma();
 
   // Anything that can change what the HUDs show. Rendering is cheap: the DOM is only touched when the markup differs.
   const hooks = [

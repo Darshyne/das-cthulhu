@@ -4,6 +4,7 @@
 // rolls a die or writes on a sheet.
 import { escape, setting, t } from "../constants.mjs";
 import { connectedPlayers, sendReveal } from "./reveal.mjs";
+import { TraumaWindow } from "./trauma.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 
@@ -151,6 +152,10 @@ export function registerSanControls() {
     tokens.tools.dascSanRoll = {
       name: "dascSanRoll", title: "DASC.San.Title", icon: "fa-solid fa-brain",
       order: last + 1, button: true, visible: true, onChange: () => SanRollWindow.open()
+    };
+    tokens.tools.dascTrauma = {
+      name: "dascTrauma", title: "DASC.Trauma.Title", icon: "fa-solid fa-head-side-virus",
+      order: last + 2, button: true, visible: true, onChange: () => TraumaWindow.open()
     };
   });
 }
