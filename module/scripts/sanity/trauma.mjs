@@ -115,9 +115,14 @@ export class TraumaWindow extends ApplicationV2 {
   /** One window for the session: its draws and pending requests survive closing it. */
   static instance = null;
 
-  static open() {
+  /**
+   * @param {{only?: string[]}} [options]  `only`: user ids to keep ticked, every other connected player unticked
+   *   (the Keeper's token menu preselects one investigator).
+   */
+  static open({ only = null } = {}) {
     if ( !game.user.isGM ) return;
     const app = TraumaWindow.instance ??= new TraumaWindow();
+    if ( Array.isArray(only) ) app.#unchecked = new Set(connectedPlayers().map(p => p.id).filter(id => !only.includes(id)));
     return app.render({ force: true });
   }
 

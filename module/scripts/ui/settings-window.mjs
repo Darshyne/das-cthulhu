@@ -40,7 +40,7 @@ export class SettingsWindow extends ApplicationV2 {
     return TABS.map(tab => ({
       ...tab,
       table: world ? tab.settings.filter(entry => entry.scope === "world") : [],
-      mine: tab.settings.filter(entry => entry.scope === "client")
+      mine: tab.settings.filter(entry => (entry.scope === "client") && (world || !entry.keeper))
     })).filter(tab => tab.table.length || tab.mine.length);
   }
 

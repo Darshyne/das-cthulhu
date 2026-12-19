@@ -50,7 +50,8 @@ export const TABS = [
   { id: "Map", icon: "fa-solid fa-map-location-dot", settings: [
     bool("smoothMovement", "world"),
     bool("groundMenu", "client"),
-    bool("attackMenu", "client")
+    bool("attackMenu", "client"),
+    { ...bool("keeperMenu", "client"), keeper: true }
   ] }
 ];
 

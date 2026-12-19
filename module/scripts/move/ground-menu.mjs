@@ -1,11 +1,13 @@
 // Right-click on the map: "Go here", with a path that walks around walls. Right-click on another token: attack
-// with what is held. A right-drag still pans the map, and a right-click on one's own token keeps Foundry's token HUD.
+// with what is held. The Keeper's right-click on any token opens their own menu (token-menu.mjs). A right-drag still
+// pans the map, and a player's right-click on their own token keeps Foundry's token HUD.
 import { MODULE_ID, setting, t } from "../constants.mjs";
 import { hudActor, tokenOf } from "../data/actor.mjs";
 import { handsOf, kindOf } from "../data/hands.mjs";
 import { attack, firingModes } from "../data/combat.mjs";
 import { aimBeam, hasBeam } from "../data/lights.mjs";
 import { openMenu } from "../ui/menu.mjs";
+import { keeperEntries, keeperMenuWanted } from "../ui/token-menu.mjs";
 import { findPath, turningPoints } from "./pathfind.mjs";
 
 const CLICK_SLOP = 6;     // pixels the pointer may travel and still be a click
@@ -77,38 +79,49 @@ function anchorAt(event) {
   return anchor;
 }
 
+/** Attack entries against another token. Weapons held come first; with empty hands, every weapon of the sheet. */
+function attackEntries(actor, hovered) {
+  let weapons = Object.values(handsOf(actor)).filter(item => kindOf(item) === "weapon");
+  if ( !weapons.length ) weapons = actor.items.filter(item => item.type === "weapon").slice(0, 8);
+  const entries = [];
+  for ( const item of weapons ) {
+    const modes = firingModes(item);
+    if ( modes.length < 2 ) {
+      entries.push({ label: t("Menu.AttackWith", { name: item.name }), img: item.img, callback: () => attack(actor, item, hovered, modes[0]?.id) });
+      continue;
+    }
+    entries.push({ heading: true, label: item.name });
+    for ( const mode of modes ) entries.push({ label: mode.label, img: item.img, callback: () => attack(actor, item, hovered, mode.id) });
+  }
+  return entries;
+}
+
 function onRightClick(event, { actor, token }) {
   clearPreview();
-  if ( !actor || !token?.isOwner || token.destroyed ) return;
+  const actorReady = !!actor && !!token?.isOwner && !token.destroyed;
   const point = canvas.mousePosition;
   const hovered = canvas.tokens.hover;
 
-  // Another token: attack it. Weapons held come first; with empty hands, every weapon of the sheet (fists included).
   if ( hovered ) {
-    if ( (hovered === token) || !setting("attackMenu") ) return;
+    // The Keeper's right-click opens their menu (Foundry's HUD is held back, token-menu.mjs); Shift keeps the HUD.
+    if ( keeperMenuWanted(event) ) {
+      const attacks = (actorReady && (hovered !== token) && setting("attackMenu")) ? attackEntries(actor, hovered) : [];
+      return openMenu(anchorAt(event), [...attacks, ...keeperEntries(hovered)], { title: hovered.document.name, onClose: clearPreview });
+    }
+    // Another token: attack it.
+    if ( !actorReady || (hovered === token) || !setting("attackMenu") ) return;
     if ( hovered.isOwner && !game.user.isGM ) return;
-    let weapons = Object.values(handsOf(actor)).filter(item => kindOf(item) === "weapon");
-    if ( !weapons.length ) weapons = actor.items.filter(item => item.type === "weapon").slice(0, 8);
-    if ( !weapons.length ) return;
+    const entries = attackEntries(actor, hovered);
+    if ( !entries.length ) return;
     // Foundry gives a Keeper (or an owner) the right-clicked token and its HUD: hand the attacker back.
     setTimeout(() => {
       if ( hovered.hasActiveHUD ) canvas.hud?.token?.close();
       if ( !token.destroyed && !token.controlled ) token.control({ releaseOthers: true });
     }, 60);
-    const entries = [];
-    for ( const item of weapons ) {
-      const modes = firingModes(item);
-      if ( modes.length < 2 ) {
-        entries.push({ label: t("Menu.AttackWith", { name: item.name }), img: item.img, callback: () => attack(actor, item, hovered, modes[0]?.id) });
-        continue;
-      }
-      entries.push({ heading: true, label: item.name });
-      for ( const mode of modes ) entries.push({ label: mode.label, img: item.img, callback: () => attack(actor, item, hovered, mode.id) });
-    }
-    return openMenu(anchorAt(event), entries, { title: t("Menu.AttackTarget", { name: hovered.name }), onClose: clearPreview });
+    return openMenu(anchorAt(event), entries, { title: t("Menu.AttackTarget", { name: hovered.document.name }), onClose: clearPreview });
   }
 
-  if ( !setting("groundMenu") ) return;
+  if ( !actorReady || !setting("groundMenu") ) return;
   const entries = [];
   const centres = pathTo(token, point);
   if ( centres?.length ) {

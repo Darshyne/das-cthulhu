@@ -23,6 +23,16 @@ No figures on screen: this is a game of mood first.
 - **Flashlights light in a cone**, turned towards the walk; the token's picture stays upright.
 - **Gun out or lowered** — a firearm's right-click menu draws or lowers it, in or out of combat; a lowered gun is
   greyed, and a gun that is out gives the system's "gun ready" initiative when the combat starts.
+- **Hallucinations** — the Keeper can show a token to some investigators only (hidden from the others), or make a
+  token pass for another (name and image), for every player or for some investigators only. Only what each client
+  shows changes: nothing is written on the token but two flags, and with the module off the token simply stays hidden.
+  The Keeper sees a small violet (seen by some) or green (disguised) dot on such tokens.
+- **Keeper's right-click on a token** — opens the DAS menu instead of Foundry's HUD: ask for a sanity roll or a trauma
+  with that token's investigator ticked, hallucination, disguise (search an identity among the scene's tokens, the
+  world's actors and the actor compendiums), private message, and an entry for Foundry's token HUD. Shift +
+  right-click still opens the HUD; a setting turns the menu off.
+- **Private message** — always from the Keeper (signed like the sanity rolls): a whisper card in the chat and a
+  full-screen card, to the players of that investigator, or to the investigators the Keeper ticks for any other token.
 - **Keeper** — right-click a portrait (central or party frame) to set hit points and sanity through the system.
 - **Players' macro bar hidden** by default (Keeper's setting); a "DAS · Cthulhu" button sits in the sidebar's
   Settings tab.
@@ -37,6 +47,10 @@ Or install it from this manifest: `https://github.com/Darshyne/das-cthulhu/relea
 ## For authors
 
 - Hands are stored on the actor (`flags.das-cthulhu.hands`).
+- Hallucinations are token flags: `flags.das-cthulhu.seenBy` (actor ids; the token is `hidden`) and
+  `flags.das-cthulhu.disguise` (`{ name, img, for }`). From a macro: `game.modules.get("das-cthulhu").api.illusion`
+  — `showOnlyTo(tokenUuid, actorIds)`, `vanish(tokenUuid)`, `revealToAll(tokenUuid)`,
+  `disguise(tokenUuid, { name, img, for })`, `removeDisguise(tokenUuid)`.
 - A light source is recognised by its name (flashlight, lantern, candle, match, torch, lamp, in English or
   French); an item can carry its own token light in `flags.das-cthulhu.light`.
 - Code and comments in English; texts in `module/lang/` (en, fr).

@@ -16,6 +16,8 @@ import { registerSanControls, registerSanRoll } from "./sanity/san-roll.mjs";
 import { registerTrauma, TraumaWindow } from "./sanity/trauma.mjs";
 import { registerAutoLoss } from "./sanity/auto-loss.mjs";
 import { registerBoutExpiry } from "./sanity/bout.mjs";
+import { clearHallucination, disguise, registerIllusions, removeDisguise, showOnlyTo } from "./illusion/illusion.mjs";
+import { registerTokenMenu } from "./ui/token-menu.mjs";
 
 let pending = null;
 
@@ -40,7 +42,7 @@ Hooks.once("init", () => {
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows
   });
   registerSettingsMenu();
-  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); registerSanControls(); }
+  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); registerSanControls(); registerIllusions(); }
 });
 
 Hooks.once("ready", () => {
@@ -53,11 +55,21 @@ Hooks.once("ready", () => {
   registerRevealSocket();
   registerSanRoll();
   registerTrauma();
+  registerTokenMenu();
   if ( isCoC7() ) { registerAutoLoss(); registerBoutExpiry(); }
 
   // Handlers called by Claude through the universal connector (tool call-module-handler).
   const module = game.modules.get(MODULE_ID);
-  module.api = { ...(module.api ?? {}), connector: {
+  // Hallucinations, for macros and Claude (call-module-api): tokens are given by UUID, investigators by actor id.
+  const tokenAt = async uuid => (await fromUuid(uuid)) ?? null;
+  const illusion = {
+    showOnlyTo: async (tokenUuid, actorIds) => showOnlyTo(await tokenAt(tokenUuid), actorIds),
+    vanish: async tokenUuid => clearHallucination(await tokenAt(tokenUuid)),
+    revealToAll: async tokenUuid => clearHallucination(await tokenAt(tokenUuid), { reveal: true }),
+    disguise: async (tokenUuid, { name, img, for: actorIds } = {}) => disguise(await tokenAt(tokenUuid), { name, img, for: actorIds }),
+    removeDisguise: async tokenUuid => removeDisguise(await tokenAt(tokenUuid))
+  };
+  module.api = { ...(module.api ?? {}), illusion, connector: {
     /** Claude's three proposals for a « Contexte IA » request. */
     traumaIdeas: payload => {
       if ( !game.user.isGM ) return { ok: false, reason: "not-gm" };

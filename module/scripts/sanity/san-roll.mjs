@@ -59,13 +59,18 @@ export class SanRollWindow extends ApplicationV2 {
   #values = { success: "0", failure: "1d4", text: "", reason: "" };
   #unchecked = new Set();
 
-  /** Open the window (one instance), optionally filled from a journal link. */
-  static open(values = {}) {
+  /**
+   * Open the window (one instance), optionally filled from a journal link.
+   * @param {object} [values]
+   * @param {{only?: string[]}} [options]  `only`: user ids to keep ticked, every other player unticked.
+   */
+  static open(values = {}, { only = null } = {}) {
     if ( !game.user.isGM ) return;
     const existing = foundry.applications.instances.get("dasc-san-roll");
     const app = existing ?? new SanRollWindow();
     app.#values = { success: "0", failure: "1d4", text: "", reason: "", ...values };
     app.#unchecked.clear();
+    if ( Array.isArray(only) ) for ( const p of connectedPlayers() ) if ( !only.includes(p.id) ) app.#unchecked.add(p.id);
     return app.render({ force: true });
   }
 
