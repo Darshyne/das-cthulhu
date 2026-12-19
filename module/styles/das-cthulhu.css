@@ -193,19 +193,22 @@
 .dasc-menu .rows button span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- Settings window: Foundry's own form styles, tabs on the left ---------- */
-.dasc-settings .dasc-settings-body { display: flex; gap: 14px; min-height: 300px; }
+/* The window never grows past the screen: the tab's settings scroll, the tab list and the buttons stay in view. */
+.dasc-settings { max-height: calc(100vh - 20px); }
+.dasc-settings .window-content { display: flex; flex-direction: column; overflow: hidden; }
+.dasc-settings .dasc-settings-body { display: flex; gap: 14px; min-height: 300px; flex: 1 1 auto; overflow: hidden; }
 .dasc-settings .dasc-settings-tabs { flex: 0 0 150px; display: flex; flex-direction: column; gap: 2px; padding-right: 10px; border-right: 1px solid var(--color-border, rgba(128, 128, 128, .4)); }
 .dasc-settings .dasc-settings-tabs a { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 3px; cursor: pointer; opacity: .75; }
 .dasc-settings .dasc-settings-tabs a i { width: 18px; text-align: center; }
 .dasc-settings .dasc-settings-tabs a:hover { opacity: 1; }
 .dasc-settings .dasc-settings-tabs a.active { opacity: 1; background: rgba(128, 128, 128, .18); font-weight: bold; }
-.dasc-settings .dasc-settings-panes { flex: 1; min-width: 0; }
+.dasc-settings .dasc-settings-panes { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding-right: 6px; }
 .dasc-settings .pane { display: flex; flex-direction: column; gap: 12px; }
 .dasc-settings .pane[hidden] { display: none; }
 .dasc-settings fieldset { display: flex; flex-direction: column; gap: 8px; }
 .dasc-settings .form-group { flex-wrap: wrap; }
 .dasc-settings .form-group .hint { flex: 0 0 100%; margin: 0; }
-.dasc-settings .form-footer { display: flex; gap: 8px; margin-top: 12px; }
+.dasc-settings .form-footer { display: flex; gap: 8px; margin-top: 12px; flex: none; }
 .dasc-settings .form-footer button { flex: 1; }
 
 body.dasc-no-hotbar #hotbar { display: none; }
