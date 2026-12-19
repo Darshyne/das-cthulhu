@@ -152,6 +152,7 @@
   "DASC.Trauma.Hours": "heures",
   "DASC.Trauma.RolledAtSending": "(jetée à l'envoi)",
   "DASC.Trauma.InBout": "En crise",
+  "DASC.Trauma.RoundLeft": "1 round restant",
   "DASC.Trauma.RoundsLeft": "{n} rounds restants",
   "DASC.Trauma.EndBout": "Fin de crise",
   "DASC.Trauma.EndBoutHint": "Retire l'état « Folie temporaire » de la fiche et du token. Hors combat, les rounds ne s'écoulent que si l'horloge du monde avance.",

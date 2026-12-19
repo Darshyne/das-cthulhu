@@ -30,12 +30,13 @@ const PLAIN_1D10 = /\b1d10\b(?=\s*(?:rounds?|tours?|heures?|hours?|minutes?))/gi
 export function withDuration(html, kind, value) {
   if ( !["rounds", "hours"].includes(kind) ) return html;
   const shown = value == null ? "1D10" : `<strong>${value}</strong>`;
+  const note = value == null ? ` <em>${t("Trauma.RolledAtSending")}</em>` : "";
   let found = false;
   const fixed = String(html ?? "").replace(INLINE_1D10, () => { found = true; return shown; })
-    .replace(PLAIN_1D10, () => { found = true; return shown; });
-  if ( found && value != null ) return fixed;
+    .replace(PLAIN_1D10, m => { found = true; return shown; });
+  // The text gives the duration: the Keeper's preview only says it is rolled at sending.
+  if ( found ) return value == null ? fixed.replace(/(1D10\s*(?:rounds?|tours?|heures?|hours?|minutes?)?)/i, `$1${note}`) : fixed;
   const key = kind === "hours" ? "Trauma.DurationHours" : "Trauma.DurationRounds";
-  const note = value == null ? ` <em>${t("Trauma.RolledAtSending")}</em>` : "";
   return `${fixed}<p class="dasc-duration">${t(key, { roll: shown })}${note}</p>`;
 }
 
@@ -57,7 +58,7 @@ export function boutOf(actor) {
   let left = d.label ?? "";
   if ( effect?.flags?.CoC7?.realTime === true ) {
     const rounds = d.units === "rounds" ? d.remaining : (roundTime && Number.isFinite(d.secondsRemaining) ? Math.ceil(d.secondsRemaining / roundTime) : null);
-    if ( Number.isFinite(rounds) && rounds > 0 ) left = t("Trauma.RoundsLeft", { n: rounds });
+    if ( Number.isFinite(rounds) && rounds > 0 ) left = t(rounds === 1 ? "Trauma.RoundLeft" : "Trauma.RoundsLeft", { n: rounds });
   }
   return { effect, left };
 }

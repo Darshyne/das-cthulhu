@@ -152,6 +152,7 @@
   "DASC.Trauma.Hours": "hours",
   "DASC.Trauma.RolledAtSending": "(rolled when sent)",
   "DASC.Trauma.InBout": "In a bout",
+  "DASC.Trauma.RoundLeft": "1 round left",
   "DASC.Trauma.RoundsLeft": "{n} rounds left",
   "DASC.Trauma.EndBout": "End of bout",
   "DASC.Trauma.EndBoutHint": "Lifts the « Temporary insanity » state from the sheet and the token. Out of combat, rounds only pass as the world clock moves on.",
