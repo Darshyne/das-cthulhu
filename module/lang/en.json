@@ -114,6 +114,8 @@
   "DASC.Config.Tab.Sanity": "Sanity",
   "DASC.Settings.SanSignature.Name": "Signature of the messages",
   "DASC.Settings.SanSignature.Hint": "Name shown on the whispers sent to players (sanity rolls, consequences).",
+  "DASC.Settings.SanAutoLoss.Name": "Sanity loss applied automatically",
+  "DASC.Settings.SanAutoLoss.Hint": "After the investigator's sanity roll, the Keeper no longer clicks « Involuntary action », « Roll loss » and « Apply » on the card: the loss is rolled (shown on the card) and taken off the sheet. Decisions (bout of madness, Cthulhu Mythos) stay the Keeper's.",
   "DASC.San.Title": "Sanity roll",
   "DASC.San.Who": "Investigators",
   "DASC.San.NoPlayer": "No player connected.",

@@ -44,6 +44,7 @@ export const TABS = [
   ] },
   { id: "Sanity", icon: "fa-solid fa-brain", settings: [
     { key: "sanSignature", scope: "world", type: String, default: "Gardien · Darshyne" },
+    bool("sanAutoLoss", "world"),
     ...FX_KINDS.flatMap(kind => fxSettings(kind))
   ] },
   { id: "Map", icon: "fa-solid fa-map-location-dot", settings: [

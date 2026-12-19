@@ -134,3 +134,14 @@ icône à la barre pour la même fenêtre.
 2. La trace des pertes de la séance dans un journal du MJ (option A de l'audit) : on la garde, ou le bandeau des
    pertes du jour suffit ?
 3. Le Contexte IA : un bouton dans chaque onglet (plus rapide), ou un troisième onglet ?
+
+## Sanity loss applied automatically (2026-12-19, user's report)
+
+CoC7's sanity card waits for the Keeper after the investigator's roll (« Involuntary action performed », « Roll SAN
+loss » for a dice formula, « Apply »); the player sees none of these buttons, so a sent request never took anything off
+the sheet until the Keeper clicked through the card. `sanity/auto-loss.mjs`: with the world setting `sanAutoLoss` (on by
+default, Sanity tab), the active Keeper's client renders the card off screen (`message.renderHTML()`, CoC7's render hook
+attaches its own click handlers there) and clicks those three steps in turn, so CoC7 rolls the loss (on the card) and
+writes the sheet. Not automated: the player's own rolls (sanity, INT), bout of madness, Cthulhu Mythos, creature data.
+Gotcha: a player's click on a `@coc7.sanloss` link creates the card and rolls at once; « Sanity check » shows only for a
+moment. Bench: scenario `das-cthulhu.perte-auto` (dice loss taken off, setting off = card left alone).

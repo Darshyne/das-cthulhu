@@ -114,6 +114,8 @@
   "DASC.Config.Tab.Sanity": "Santé mentale",
   "DASC.Settings.SanSignature.Name": "Signature des messages",
   "DASC.Settings.SanSignature.Hint": "Nom affiché sur les messages privés envoyés aux joueurs (jets de SAN, conséquences).",
+  "DASC.Settings.SanAutoLoss.Name": "Perte de SAN appliquée d'office",
+  "DASC.Settings.SanAutoLoss.Hint": "Après le jet de SAN de l'investigateur, le Gardien n'a plus à cliquer « Action involontaire », « Jet de perte » puis « Appliquer » sur la carte : la perte est jetée (visible sur la carte) et retirée de la fiche. Les décisions (crise de folie, Mythe de Cthulhu) restent au Gardien.",
   "DASC.San.Title": "Jet de SAN",
   "DASC.San.Who": "Investigateurs",
   "DASC.San.NoPlayer": "Aucun joueur connecté.",
