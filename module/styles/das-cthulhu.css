@@ -318,3 +318,14 @@ body.dasc-shake #board, body.dasc-shake .dasc-reveal-card { animation: dasc-shak
 /* Keeper's looping video (e.g. Winemancer) over the blurred table, under the card; it never takes the clicks. */
 .dasc-reveal-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }
 .dasc-reveal-card { z-index: 1; }
+
+/* « Contexte IA » (lot 5) */
+.dasc-ai-context { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 4px 8px; border-radius: 6px; border: 1px dashed color-mix(in oklab, var(--dasc-sanity), transparent 40%); }
+.dasc-ai-context > i { color: var(--dasc-sanity); }
+.dasc-ai-context input { flex: 1; height: 28px; }
+.dasc-ai-context .status { width: 10px; height: 10px; border-radius: 50%; background: var(--dasc-sanity); flex: none; }
+.dasc-ai-context.is-off { opacity: .6; }
+.dasc-ai-context.is-off .status { background: #888; }
+.dasc-trauma-row .row-actions button.dasc-ai { color: var(--dasc-sanity); }
+.dasc-trauma-row .row-actions button.dasc-ai:disabled { color: inherit; opacity: .4; }
+.dasc-trauma-row .result.waiting { opacity: .8; }

@@ -185,5 +185,18 @@
   "DASC.Settings.FxHallucinationVolume.Name": "Hallucination — volume",
   "DASC.Settings.FxHallucinationVolume.Hint": "Volume of that sound.",
   "DASC.Settings.FxHallucinationShake.Name": "Hallucination — shake",
-  "DASC.Settings.FxHallucinationShake.Hint": "The player's screen shakes as the card opens."
+  "DASC.Settings.FxHallucinationShake.Hint": "The player's screen shakes as the card opens.",
+  "DASC.Ai.Ask": "AI context: ask Claude for three proposals for this character",
+  "DASC.Ai.ContextPlaceholder": "AI context (optional): what just happened, the mood you want…",
+  "DASC.Ai.Waiting": "Claude is preparing three proposals…",
+  "DASC.Ai.Source": "AI context",
+  "DASC.Ai.Timeout": "Claude did not answer in time for {name}.",
+  "DASC.Ai.Failed": "Claude could not propose a consequence ({reason}).",
+  "DASC.Ai.Status.waiting": "Claude is listening.",
+  "DASC.Ai.Status.busy": "Claude is busy: the request will wait its turn.",
+  "DASC.Ai.Status.absent": "No Claude session is listening: start « listen to the Companion » in Claude Code.",
+  "DASC.Ai.Status.offline": "The Foundry connector is not linked to its server.",
+  "DASC.Ai.Status.missing": "The Foundry connector module is not active.",
+  "DASC.Ai.Status.not-gm": "Only the Keeper can ask Claude.",
+  "DASC.Ai.Status.bridge-closed": "The Foundry connector is not linked to its server."
 }

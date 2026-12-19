@@ -5,6 +5,7 @@
 // Draws use `RollTable#roll()` (no result is marked drawn) and nothing is written on a sheet.
 import { escape, setting, t } from "../constants.mjs";
 import { connectedPlayers, sendReveal } from "./reveal.mjs";
+import { canAsk, emitTrauma, listenerStatus, onListenersChange, traumaPayload } from "./ai-context.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 const WINDOW_ID = "dasc-trauma";
@@ -12,6 +13,8 @@ const WINDOW_ID = "dasc-trauma";
 const MADNESS = /madness|folie|crise|bout|phobi|mania|manie/i;
 /** World folder whose tables are always offered (sub-folders included), as in the GM Companion. */
 const SAN_FOLDER = "SAN";
+/** How long the window waits for Claude's three proposals before giving up, in ms. */
+const AI_TIMEOUT = 120000;
 
 /** Today's loss of an investigator, read on CoC7: { loss, limit, near, over }. */
 export function dailyOf(actor) {
@@ -110,17 +113,26 @@ export class TraumaWindow extends ApplicationV2 {
   /** Hallucinations offered to each player: three choices, the Keeper's pick (index or -1). */
   /** @type {Record<string, {options: string[], chosen: number, tableName: string}>} */
   #visions = {};
+  /** Keeper's free context for Claude, per tab. */
+  #context = { crisis: "", hallucination: "" };
+  /** Requests sent to Claude and not answered yet, by user id: { requestId, kind, timer }. */
+  #pending = {};
+
+  /** One window for the session: its draws and pending requests survive closing it. */
+  static instance = null;
 
   static open() {
     if ( !game.user.isGM ) return;
-    const app = foundry.applications.instances.get(WINDOW_ID) ?? new TraumaWindow();
+    const app = TraumaWindow.instance ??= new TraumaWindow();
     return app.render({ force: true });
   }
 
   /** Read-only state, for tests and the Keeper's console. */
   get state() {
     return { tab: this.#tab, tableUuid: this.#tableUuid, duration: this.#duration, draws: foundry.utils.deepClone(this.#draws),
-      visions: foundry.utils.deepClone(this.#visions), unchecked: [...this.#unchecked] };
+      visions: foundry.utils.deepClone(this.#visions), unchecked: [...this.#unchecked],
+      pending: Object.fromEntries(Object.entries(this.#pending).map(([id, p]) => [id, { requestId: p.requestId, kind: p.kind }])),
+      context: { ...this.#context } };
   }
 
   #durationOf(tableName) {
@@ -152,22 +164,28 @@ export class TraumaWindow extends ApplicationV2 {
 
     const TextEditor = foundry.applications.ux.TextEditor.implementation;
     const rows = [];
+    const ai = this.#aiState();
     for ( const p of players ) {
       const draw = this.#draws[p.id];
-      const result = draw
-        ? `<div class="result">${await TextEditor.enrichHTML(draw.html + durationHtml(draw.duration), { secrets: false })}
-            <em class="from">${escape(draw.tableName)}${draw.total != null ? ` · ${draw.total}` : ""}</em></div>`
-        : `<div class="result empty">${escape(t("Trauma.NoDraw"))}</div>`;
-      rows.push(`<li class="dasc-trauma-row ${draw ? "has-draw" : ""}" data-user="${p.id}">
+      let result;
+      if ( this.#pending[p.id]?.kind === "crisis" ) result = this.#waitingHtml();
+      else if ( draw?.options ) result = `<div class="result visions">${await this.#choicesHtml(`c-${p.id}`, draw.options, draw.chosen)}
+            <em class="from">${escape(draw.tableName)}</em></div>`;
+      else if ( draw ) result = `<div class="result">${await TextEditor.enrichHTML(draw.html + durationHtml(draw.duration), { secrets: false })}
+            <em class="from">${escape(draw.tableName)}${draw.total != null ? ` · ${draw.total}` : ""}</em></div>`;
+      else result = `<div class="result empty">${escape(t("Trauma.NoDraw"))}</div>`;
+      const ready = draw && (!draw.options || draw.chosen >= 0);
+      rows.push(`<li class="dasc-trauma-row ${ready ? "has-draw" : ""}" data-user="${p.id}">
         <label class="pick"><input type="checkbox" name="u" value="${p.id}" ${this.#unchecked.has(p.id) ? "" : "checked"}>
           <img src="${escape(p.img)}" alt=""><strong>${escape(p.label)}</strong></label>
         ${result}
         <div class="row-actions">
           <button type="button" data-action="redraw" data-tooltip="${escape(t(draw ? "Trauma.Redraw" : "Trauma.DrawOne"))}"><i class="fa-solid fa-dice"></i></button>
           <button type="button" data-action="drop" ${draw ? "" : "disabled"} data-tooltip="${escape(t("Trauma.Drop"))}"><i class="fa-solid fa-xmark"></i></button>
+          ${this.#aiButton(ai, p, "crisis")}
         </div></li>`);
     }
-    const pending = Object.keys(this.#draws).length;
+    const pending = Object.values(this.#draws).filter(d => !d.options || d.chosen >= 0).length;
 
     const tabs = ["crisis", "hallucination"].map(id => `<a data-tab="${id}" class="${id === this.#tab ? "active" : ""}">
       <i class="fa-solid ${id === "crisis" ? "fa-bolt" : "fa-eye"}"></i> ${escape(t(id === "crisis" ? "Trauma.Crisis" : "Trauma.Hallucinations"))}</a>`).join("");
@@ -182,6 +200,7 @@ export class TraumaWindow extends ApplicationV2 {
           <label>${escape(t("Trauma.Table"))}<select name="table" ${all.length ? "" : "disabled"}>${options || `<option>${escape(t("Trauma.NoTable"))}</option>`}</select></label>
           <label>${escape(t("Trauma.DurationLabel"))}<select name="duration">${durations}</select></label>
         </div>
+        ${this.#contextHtml(ai, "crisis")}
         <ul class="rows">${rows.join("")}</ul>
         <footer class="form-footer">
           <button type="button" data-action="drawAll" ${all.length && players.length ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${escape(t("Trauma.DrawAll"))}</button>
@@ -191,23 +210,17 @@ export class TraumaWindow extends ApplicationV2 {
 
   /** The Hallucinations tab: three choices from each player's own table, the Keeper picks one per player. */
   async #hallucinationHtml(players) {
-    const TextEditor = foundry.applications.ux.TextEditor.implementation;
+    const ai = this.#aiState();
     const rows = [];
     for ( const p of players ) {
       const table = await hallucinationTable(p.actor);
       const vision = this.#visions[p.id];
       let body;
       if ( !p.actor ) body = `<div class="result empty">${escape(t("Trauma.NoCharacter"))}</div>`;
-      else if ( !table ) body = `<div class="result empty missing">${escape(t("Trauma.NoHallucinationTable", { name: p.actor.name }))}</div>`;
+      else if ( this.#pending[p.id]?.kind === "hallucination" ) body = this.#waitingHtml();
+      else if ( !vision && !table ) body = `<div class="result empty missing">${escape(t("Trauma.NoHallucinationTable", { name: p.actor.name }))}</div>`;
       else if ( !vision ) body = `<div class="result empty">${escape(t("Trauma.NoDraw"))} <em class="from">${escape(table.name)} · ${table.results.size}</em></div>`;
-      else {
-        const choices = [];
-        for ( const [i, html] of vision.options.entries() ) {
-          choices.push(`<label class="vision ${i === vision.chosen ? "chosen" : ""}"><input type="radio" name="v-${p.id}" value="${i}" ${i === vision.chosen ? "checked" : ""}>
-            <span>${await TextEditor.enrichHTML(html, { secrets: false })}</span></label>`);
-        }
-        body = `<div class="result visions">${choices.join("")}<em class="from">${escape(vision.tableName)}</em></div>`;
-      }
+      else body = `<div class="result visions">${await this.#choicesHtml(`v-${p.id}`, vision.options, vision.chosen)}<em class="from">${escape(vision.tableName)}</em></div>`;
       rows.push(`<li class="dasc-trauma-row ${vision?.chosen >= 0 ? "has-draw" : ""}" data-user="${p.id}">
         <label class="pick"><input type="checkbox" name="u" value="${p.id}" ${this.#unchecked.has(p.id) ? "" : "checked"}>
           <img src="${escape(p.img)}" alt=""><strong>${escape(p.label)}</strong></label>
@@ -215,16 +228,53 @@ export class TraumaWindow extends ApplicationV2 {
         <div class="row-actions">
           <button type="button" data-action="visions" ${table ? "" : "disabled"} data-tooltip="${escape(t(vision ? "Trauma.Redraw" : "Trauma.DrawOne"))}"><i class="fa-solid fa-dice"></i></button>
           <button type="button" data-action="dropVision" ${vision ? "" : "disabled"} data-tooltip="${escape(t("Trauma.Drop"))}"><i class="fa-solid fa-xmark"></i></button>
+          ${this.#aiButton(ai, p, "hallucination")}
         </div></li>`);
     }
     const ready = Object.values(this.#visions).filter(v => v.chosen >= 0).length;
     return `<section class="dasc-trauma-hallucination">
         <p class="hint">${escape(t("Trauma.HallucinationHint"))}</p>
+        ${this.#contextHtml(ai, "hallucination")}
         <ul class="rows">${rows.join("")}</ul>
         <footer class="form-footer">
           <button type="button" data-action="visionsAll" ${players.length ? "" : "disabled"}><i class="fa-solid fa-dice"></i> ${escape(t("Trauma.DrawAll"))}</button>
           <button type="button" data-action="sendVisions" ${ready ? "" : "disabled"}><i class="fa-solid fa-paper-plane"></i> ${escape(t("Trauma.Send", { n: ready }))}</button>
         </footer></section>`;
+  }
+
+  /** Whether Claude can be asked now, and why not. */
+  #aiState() {
+    const status = listenerStatus();
+    return { status, shown: status !== "missing", can: canAsk(status) };
+  }
+
+  #aiButton(ai, p, kind) {
+    if ( !ai.shown ) return "";
+    const off = !ai.can || !p.actor || this.#pending[p.id];
+    const tip = !ai.can ? t(`Ai.Status.${ai.status}`) : !p.actor ? t("Trauma.NoCharacter") : t("Ai.Ask");
+    return `<button type="button" class="dasc-ai" data-action="ai" data-kind="${kind}" ${off ? "disabled" : ""} data-tooltip="${escape(tip)}"><i class="fa-solid fa-wand-magic-sparkles"></i></button>`;
+  }
+
+  #contextHtml(ai, kind) {
+    if ( !ai.shown ) return "";
+    return `<div class="dasc-ai-context ${ai.can ? "" : "is-off"}">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <input type="text" name="aiContext" data-kind="${kind}" value="${escape(this.#context[kind])}" placeholder="${escape(t("Ai.ContextPlaceholder"))}">
+        <span class="status" data-tooltip="${escape(t(`Ai.Status.${ai.status}`))}"></span></div>`;
+  }
+
+  #waitingHtml() {
+    return `<div class="result empty waiting"><i class="fa-solid fa-spinner fa-spin"></i> ${escape(t("Ai.Waiting"))}</div>`;
+  }
+
+  async #choicesHtml(name, options, chosen) {
+    const TextEditor = foundry.applications.ux.TextEditor.implementation;
+    const out = [];
+    for ( const [i, html] of options.entries() ) {
+      out.push(`<label class="vision ${i === chosen ? "chosen" : ""}"><input type="radio" name="${name}" value="${i}" ${i === chosen ? "checked" : ""}>
+            <span>${await TextEditor.enrichHTML(html, { secrets: false })}</span></label>`);
+    }
+    return out.join("");
   }
 
   _replaceHTML(result, content) {
@@ -237,17 +287,23 @@ export class TraumaWindow extends ApplicationV2 {
       this.#tab = tab.dataset.tab;
       this.render();
     });
+    content.addEventListener("input", event => {
+      if ( event.target.name === "aiContext" ) this.#context[event.target.dataset.kind] = event.target.value;
+    });
     content.addEventListener("change", event => {
       const el = event.target;
-      if ( el.name?.startsWith("v-") ) {
-        const vision = this.#visions[el.name.slice(2)];
-        if ( vision ) vision.chosen = Number(el.value);
+      if ( el.name?.startsWith("v-") || el.name?.startsWith("c-") ) {
+        const crisis = el.name.startsWith("c-");
+        const entry = (crisis ? this.#draws : this.#visions)[el.name.slice(2)];
+        if ( entry ) entry.chosen = Number(el.value);
         for ( const label of el.closest(".visions")?.querySelectorAll(".vision") ?? [] ) label.classList.toggle("chosen", label.contains(el));
         el.closest(".dasc-trauma-row")?.classList.add("has-draw");
-        const ready = Object.values(this.#visions).filter(v => v.chosen >= 0).length;
-        const send = content.querySelector("button[data-action=sendVisions]");
+        const ready = crisis ? Object.values(this.#draws).filter(d => !d.options || d.chosen >= 0).length
+          : Object.values(this.#visions).filter(v => v.chosen >= 0).length;
+        const send = content.querySelector(`button[data-action=${crisis ? "send" : "sendVisions"}]`);
         if ( send ) { send.disabled = !ready; send.lastChild.textContent = ` ${t("Trauma.Send", { n: ready })}`; }
       }
+      else if ( el.name === "aiContext" ) this.#context[el.dataset.kind] = el.value;
       else if ( el.name === "table" ) this.#tableUuid = el.value;
       else if ( el.name === "duration" ) { this.#duration = el.value; this.render(); }
       else if ( el.name === "u" ) el.checked ? this.#unchecked.delete(el.value) : this.#unchecked.add(el.value);
@@ -267,6 +323,7 @@ export class TraumaWindow extends ApplicationV2 {
           case "dropVision": delete this.#visions[userId]; break;
           case "visionsAll": await this.drawVisions(); break;
           case "sendVisions": await this.sendVisions(); break;
+          case "ai": await this.askAi([userId], button.dataset.kind); break;
         }
       }
       finally { this.render(); }
@@ -342,8 +399,8 @@ export class TraumaWindow extends ApplicationV2 {
     const sent = [];
     for ( const [userId, draw] of Object.entries(this.#draws) ) {
       const p = players.find(x => x.id === userId);
-      if ( !p ) continue;
-      const html = draw.html + durationHtml(draw.duration);
+      if ( !p || (draw.options && !(draw.chosen >= 0)) ) continue;
+      const html = draw.options ? draw.options[draw.chosen] : draw.html + durationHtml(draw.duration);
       await ChatMessage.create({
         speaker: { alias },
         content: `<h3>${escape(t("Trauma.CrisisFor", { name: p.label }))}</h3>${html}`,
@@ -354,6 +411,60 @@ export class TraumaWindow extends ApplicationV2 {
       delete this.#draws[userId];
     }
     if ( sent.length ) ui.notifications.info(t("Trauma.Sent", { names: sent.join(", ") }));
+  }
+
+  /**
+   * Ask the listening Claude session for three consequences for each of these players (one event per player).
+   * Only ever called from the Keeper's click.
+   */
+  async askAi(userIds, kind) {
+    if ( !canAsk(listenerStatus()) ) return ui.notifications.warn(t(`Ai.Status.${listenerStatus()}`));
+    const players = connectedPlayers();
+    for ( const userId of userIds ) {
+      const player = players.find(p => p.id === userId);
+      if ( !player?.actor || this.#pending[userId] ) continue;
+      let tableName = "", examples = [];
+      if ( kind === "hallucination" ) {
+        const table = await hallucinationTable(player.actor);
+        if ( table ) { tableName = table.name; examples = table.results.contents.slice(0, 6).map(r => (r.description || r.name || "").replace(/<[^>]+>/g, " ").trim()).filter(Boolean); }
+      }
+      else {
+        const table = this.#tableUuid ? await fromUuid(this.#tableUuid).catch(() => null) : null;
+        if ( table ) { tableName = table.name; examples = table.results.contents.slice(0, 4).map(r => (r.name || r.description || "").replace(/<[^>]+>/g, " ").trim()).filter(Boolean); }
+      }
+      const requestId = foundry.utils.randomID();
+      const payload = await traumaPayload({ requestId, kind, player, context: this.#context[kind], tableName, examples });
+      const result = emitTrauma(payload);
+      if ( !result?.sent ) { ui.notifications.warn(t(`Ai.Status.${result?.reason ?? "absent"}`)); continue; }
+      const timer = setTimeout(() => {
+        if ( this.#pending[userId]?.requestId !== requestId ) return;
+        delete this.#pending[userId];
+        ui.notifications.warn(t("Ai.Timeout", { name: player.label }));
+        this.render();
+      }, AI_TIMEOUT);
+      this.#pending[userId] = { requestId, kind, timer };
+    }
+  }
+
+  /** Claude's answer: three proposals (HTML) for one pending request, shown as choices in the right tab. */
+  receiveIdeas({ requestId, options, error } = {}) {
+    const entry = Object.entries(this.#pending).find(([, p]) => p.requestId === requestId);
+    if ( !entry ) return { ok: false, reason: "unknown-request" };
+    const [userId, pending] = entry;
+    clearTimeout(pending.timer);
+    delete this.#pending[userId];
+    const list = (Array.isArray(options) ? options : []).map(o => String(o ?? "").trim()).filter(Boolean).slice(0, 5);
+    if ( error || !list.length ) {
+      ui.notifications.warn(t("Ai.Failed", { reason: error || "—" }));
+      this.render();
+      return { ok: false, reason: error || "no-options" };
+    }
+    const source = t("Ai.Source");
+    if ( pending.kind === "crisis" ) this.#draws[userId] = { html: "", options: list, chosen: -1, total: null, tableName: source, duration: "none" };
+    else this.#visions[userId] = { options: list, chosen: -1, tableName: source };
+    this.#tab = pending.kind;
+    this.render({ force: true });
+    return { ok: true, userId, kind: pending.kind, options: list.length };
   }
 }
 
@@ -382,7 +493,11 @@ export async function distinctDraws(table, count = 3) {
 
 /** Redraw the open window when what it shows changes (players, sanity). */
 export function registerTrauma() {
-  const refresh = () => foundry.applications.instances.get(WINDOW_ID)?.render();
+  const refresh = () => {
+    const app = TraumaWindow.instance;
+    if ( app?.rendered ) app.render();
+  };
+  onListenersChange(refresh);
   for ( const hook of ["userConnected", "updateUser"] ) Hooks.on(hook, refresh);
   Hooks.on("updateActor", (actor, changes) => {
     if ( foundry.utils.hasProperty(changes, "system.attribs.san") ) refresh();

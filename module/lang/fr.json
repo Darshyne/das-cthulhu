@@ -185,5 +185,18 @@
   "DASC.Settings.FxHallucinationVolume.Name": "Hallucination — volume",
   "DASC.Settings.FxHallucinationVolume.Hint": "Volume de ce son.",
   "DASC.Settings.FxHallucinationShake.Name": "Hallucination — secousse",
-  "DASC.Settings.FxHallucinationShake.Hint": "L'écran du joueur tremble à l'ouverture de la carte."
+  "DASC.Settings.FxHallucinationShake.Hint": "L'écran du joueur tremble à l'ouverture de la carte.",
+  "DASC.Ai.Ask": "Contexte IA : demander à Claude trois propositions pour ce personnage",
+  "DASC.Ai.ContextPlaceholder": "Contexte IA (facultatif) : ce qui vient de se passer, l'ambiance voulue…",
+  "DASC.Ai.Waiting": "Claude prépare trois propositions…",
+  "DASC.Ai.Source": "Contexte IA",
+  "DASC.Ai.Timeout": "Claude n'a pas répondu à temps pour {name}.",
+  "DASC.Ai.Failed": "Claude n'a pas pu proposer de conséquence ({reason}).",
+  "DASC.Ai.Status.waiting": "Claude est à l'écoute.",
+  "DASC.Ai.Status.busy": "Claude est occupé : la demande attendra son tour.",
+  "DASC.Ai.Status.absent": "Aucune session Claude n'écoute : lancez « écoute le Compagnon » dans Claude Code.",
+  "DASC.Ai.Status.offline": "Le connecteur Foundry n'est pas relié à son serveur.",
+  "DASC.Ai.Status.missing": "Le module du connecteur Foundry n'est pas actif.",
+  "DASC.Ai.Status.not-gm": "Seul le Gardien peut interroger Claude.",
+  "DASC.Ai.Status.bridge-closed": "Le connecteur Foundry n'est pas relié à son serveur."
 }

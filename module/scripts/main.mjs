@@ -13,7 +13,7 @@ import { registerCombatHooks } from "./data/combat.mjs";
 import { installMotion } from "./move/motion.mjs";
 import { registerRevealSocket } from "./sanity/reveal.mjs";
 import { registerSanControls, registerSanRoll } from "./sanity/san-roll.mjs";
-import { registerTrauma } from "./sanity/trauma.mjs";
+import { registerTrauma, TraumaWindow } from "./sanity/trauma.mjs";
 
 let pending = null;
 
@@ -51,6 +51,17 @@ Hooks.once("ready", () => {
   registerRevealSocket();
   registerSanRoll();
   registerTrauma();
+
+  // Handlers called by Claude through the universal connector (tool call-module-handler).
+  const module = game.modules.get(MODULE_ID);
+  module.api = { ...(module.api ?? {}), connector: {
+    /** Claude's three proposals for a « Contexte IA » request. */
+    traumaIdeas: payload => {
+      if ( !game.user.isGM ) return { ok: false, reason: "not-gm" };
+      const app = TraumaWindow.instance ??= new TraumaWindow();
+      return app.receiveIdeas(payload);
+    }
+  } };
 
   // Anything that can change what the HUDs show. Rendering is cheap: the DOM is only touched when the markup differs.
   const hooks = [
