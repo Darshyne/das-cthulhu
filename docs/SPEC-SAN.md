@@ -145,3 +145,20 @@ attaches its own click handlers there) and clicks those three steps in turn, so 
 writes the sheet. Not automated: the player's own rolls (sanity, INT), bout of madness, Cthulhu Mythos, creature data.
 Gotcha: a player's click on a `@coc7.sanloss` link creates the card and rolls at once; « Sanity check » shows only for a
 moment. Bench: scenario `das-cthulhu.perte-auto` (dice loss taken off, setting off = card left alone).
+
+## Bout duration and Temporary insanity state (2026-12-19, user's request)
+
+- Sending a bout from the « Crises de folie » tab rolls its duration on the Keeper's client: 1D10, a roll message shown
+  to the Keepers only. The player has nothing to roll.
+- The tables are not edited: in the drawn text, a 1D10 duration (inline roll `[[/r 1d10]]` or « 1D10 rounds/heures »)
+  becomes the rolled figure; when the text has none, a « Durée : N rounds » line is added. The Keeper's preview says
+  « 1D10 (jetée à l'envoi) ». Claude's proposals (Contexte IA) no longer contain a duration: the module adds it.
+- Duration mode: « Selon la table » = hours for a summary table (name with « summary / résumé »), rounds otherwise;
+  « Aucune » = no roll, no state.
+- The investigator gets CoC7's own state through `actor.conditionsSet(["tempoInsane"], {realTime, duration})`: the
+  status effect on the sheet and the token, `duration.rounds = N` in real time, N hours in summary.
+- In combat Foundry counts the rounds down. Out of combat the rounds pass only if a round has a length in world time
+  (Calendaria sets `CONFIG.time.roundTime` to 6 s; core's default is 0, then the state stays). The « Pertes du jour »
+  head shows the investigator in a bout, the rounds left and a **« Fin de crise »** button that lifts the state.
+- When the duration runs out, Foundry only marks the effect expired: the active Keeper's client then lifts the state.
+- Bench: `das-cthulhu.crise-duree` (bench 3, real player client).

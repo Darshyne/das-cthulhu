@@ -290,6 +290,9 @@ body.dasc-shake #board, body.dasc-shake .dasc-reveal-card { animation: dasc-shak
 .dasc-trauma-daily li .loss { font-family: var(--dasc-title); font-size: 16px; }
 .dasc-trauma-daily li small { grid-column: 2 / 4; opacity: .65; font-size: 11px; }
 .dasc-trauma-daily li.is-near { border-color: #c9a227; background: rgba(201, 162, 39, .14); }
+.dasc-trauma-daily li .bout { grid-column: 1 / 4; display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--dasc-sanity); }
+.dasc-trauma-daily li .bout button { margin-left: auto; width: auto; height: 22px; padding: 0 8px; font-size: 11px; line-height: 20px; }
+.dasc-trauma-daily li.in-bout { border-color: var(--dasc-sanity); }
 .dasc-trauma-daily li.is-over { border-color: var(--dasc-hp); background: color-mix(in oklab, var(--dasc-hp), transparent 75%); }
 .dasc-trauma-crisis .controls { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
 .dasc-trauma-crisis .controls label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }

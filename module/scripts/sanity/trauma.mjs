@@ -2,10 +2,12 @@
 // (figures for the Keeper only). Below: bouts of madness, drawn on the usual CoC7 tables, one draw per player,
 // each redrawn or dropped on its own line, then sent to that player as a signed whisper and a full-screen card.
 // Second tab, hallucinations: three choices from each investigator's own table, the Keeper picks one, then sends it.
-// Draws use `RollTable#roll()` (no result is marked drawn) and nothing is written on a sheet.
+// Draws use `RollTable#roll()` (no result is marked drawn). Sending a timed bout rolls its duration on the Keeper's client
+// and puts CoC7's « Temporary insanity » state on the investigator (bout.mjs); the head shows it, with « End of bout ».
 import { escape, setting, t } from "../constants.mjs";
 import { connectedPlayers, sendReveal } from "./reveal.mjs";
 import { canAsk, emitTrauma, listenerStatus, onListenersChange, traumaPayload } from "./ai-context.mjs";
+import { boutOf, endBout, rollBoutDuration, startBout, withDuration } from "./bout.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
 const WINDOW_ID = "dasc-trauma";
@@ -25,11 +27,10 @@ export function dailyOf(actor) {
     near: limit > 0 && loss >= limit * 0.6 && loss < limit, over: limit > 0 && loss >= limit };
 }
 
-/** Duration of a bout read from the table's name: real time = 1D10 rounds, summary = 1D10 hours. */
+/** Duration of a bout read from the table's name: summary = 1D10 hours, otherwise real time = 1D10 rounds. */
 export function durationFor(tableName = "") {
-  if ( /real ?time|temps r[ée]el/i.test(tableName) ) return "rounds";
   if ( /summary|r[ée]sum[ée]/i.test(tableName) ) return "hours";
-  return "none";
+  return "rounds";
 }
 
 /** Every table that can serve for a bout of madness, grouped: CoC7 settings, compendiums, world. */
@@ -85,13 +86,6 @@ function drawText(draw) {
     if ( name && desc && !desc.includes(name) ) return `<p><strong>${escape(name)}</strong></p>${desc}`;
     return desc || (name ? `<p>${escape(name)}</p>` : "");
   }).filter(Boolean).join("");
-}
-
-/** The clickable duration line, rolled by the player on their own card. */
-function durationHtml(kind) {
-  if ( kind === "rounds" ) return `<p class="dasc-duration">${t("Trauma.DurationRounds", { roll: "[[/r 1d10]]" })}</p>`;
-  if ( kind === "hours" ) return `<p class="dasc-duration">${t("Trauma.DurationHours", { roll: "[[/r 1d10]]" })}</p>`;
-  return "";
 }
 
 export class TraumaWindow extends ApplicationV2 {
@@ -153,8 +147,11 @@ export class TraumaWindow extends ApplicationV2 {
       const cls = d.over ? "is-over" : d.near ? "is-near" : "";
       const figures = p.actor ? `<b>−${d.loss}</b> / ${d.limit || "–"}` : "–";
       const san = (d.value != null) ? `<small>${t("Trauma.San", { value: d.value, max: d.max ?? 99 })}</small>` : "";
-      return `<li class="${cls}" data-tooltip="${escape(d.over ? t("Trauma.Over") : d.near ? t("Trauma.Near") : t("Trauma.Daily"))}">
-        <img src="${escape(p.img)}" alt=""><span class="who">${escape(p.label)}</span><span class="loss">${figures}</span>${san}</li>`;
+      const bout = boutOf(p.actor);
+      const boutHtml = bout ? `<span class="bout"><i class="fa-solid fa-bolt"></i> ${escape(bout.left || t("Trauma.InBout"))}
+          <button type="button" data-action="endBout" data-tooltip="${escape(t("Trauma.EndBoutHint"))}">${escape(t("Trauma.EndBout"))}</button></span>` : "";
+      return `<li class="${cls} ${bout ? "in-bout" : ""}" data-user="${p.id}" data-tooltip="${escape(d.over ? t("Trauma.Over") : d.near ? t("Trauma.Near") : t("Trauma.Daily"))}">
+        <img src="${escape(p.img)}" alt=""><span class="who">${escape(p.label)}</span><span class="loss">${figures}</span>${san}${boutHtml}</li>`;
     }).join("");
 
     const options = groups.map(g => `<optgroup label="${escape(g.label)}">${g.tables.map(e =>
@@ -171,7 +168,7 @@ export class TraumaWindow extends ApplicationV2 {
       if ( this.#pending[p.id]?.kind === "crisis" ) result = this.#waitingHtml();
       else if ( draw?.options ) result = `<div class="result visions">${await this.#choicesHtml(`c-${p.id}`, draw.options, draw.chosen)}
             <em class="from">${escape(draw.tableName)}</em></div>`;
-      else if ( draw ) result = `<div class="result">${await TextEditor.enrichHTML(draw.html + durationHtml(draw.duration), { secrets: false })}
+      else if ( draw ) result = `<div class="result">${await TextEditor.enrichHTML(withDuration(draw.html, draw.duration, null), { secrets: false })}
             <em class="from">${escape(draw.tableName)}${draw.total != null ? ` · ${draw.total}` : ""}</em></div>`;
       else result = `<div class="result empty">${escape(t("Trauma.NoDraw"))}</div>`;
       const ready = draw && (!draw.options || draw.chosen >= 0);
@@ -324,6 +321,7 @@ export class TraumaWindow extends ApplicationV2 {
           case "visionsAll": await this.drawVisions(); break;
           case "sendVisions": await this.sendVisions(); break;
           case "ai": await this.askAi([userId], button.dataset.kind); break;
+          case "endBout": await this.endBout(userId); break;
         }
       }
       finally { this.render(); }
@@ -373,6 +371,14 @@ export class TraumaWindow extends ApplicationV2 {
     if ( sent.length ) ui.notifications.info(t("Trauma.VisionSent", { names: sent.join(", ") }));
   }
 
+  /** « End of bout »: lift the investigator's Temporary insanity state (out of combat, rounds never run out). */
+  async endBout(userId) {
+    const p = connectedPlayers().find(x => x.id === userId);
+    if ( !p?.actor ) return;
+    await endBout(p.actor);
+    ui.notifications.info(t("Trauma.BoutEnded", { name: p.label }));
+  }
+
   /** Draw for every checked player who has no pending draw yet. */
   async drawAll() {
     const ids = connectedPlayers().map(p => p.id).filter(id => !this.#unchecked.has(id) && !this.#draws[id]);
@@ -400,7 +406,13 @@ export class TraumaWindow extends ApplicationV2 {
     for ( const [userId, draw] of Object.entries(this.#draws) ) {
       const p = players.find(x => x.id === userId);
       if ( !p || (draw.options && !(draw.chosen >= 0)) ) continue;
-      const html = draw.options ? draw.options[draw.chosen] : draw.html + durationHtml(draw.duration);
+      // The Keeper's client rolls the duration (the player has none to roll) and CoC7 puts its « Temporary insanity »
+      // state on the investigator for that long.
+      const kind = draw.duration;
+      const timed = ["rounds", "hours"].includes(kind);
+      const value = timed ? await rollBoutDuration(kind, p.label) : null;
+      const html = withDuration(draw.options ? draw.options[draw.chosen] : draw.html, kind, value);
+      if ( timed && p.actor ) await startBout(p.actor, kind, value);
       await ChatMessage.create({
         speaker: { alias },
         content: `<h3>${escape(t("Trauma.CrisisFor", { name: p.label }))}</h3>${html}`,
@@ -460,7 +472,7 @@ export class TraumaWindow extends ApplicationV2 {
       return { ok: false, reason: error || "no-options" };
     }
     const source = t("Ai.Source");
-    if ( pending.kind === "crisis" ) this.#draws[userId] = { html: "", options: list, chosen: -1, total: null, tableName: source, duration: "none" };
+    if ( pending.kind === "crisis" ) this.#draws[userId] = { html: "", options: list, chosen: -1, total: null, tableName: source, duration: this.#durationOf("") };
     else this.#visions[userId] = { options: list, chosen: -1, tableName: source };
     this.#tab = pending.kind;
     this.render({ force: true });
@@ -500,6 +512,8 @@ export function registerTrauma() {
   onListenersChange(refresh);
   for ( const hook of ["userConnected", "updateUser"] ) Hooks.on(hook, refresh);
   Hooks.on("updateActor", (actor, changes) => {
-    if ( foundry.utils.hasProperty(changes, "system.attribs.san") ) refresh();
+    if ( foundry.utils.hasProperty(changes, "system.attribs.san") || foundry.utils.hasProperty(changes, "system.conditions") ) refresh();
   });
+  // A bout starting, counting down or ending redraws its line.
+  for ( const hook of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"] ) Hooks.on(hook, refresh);
 }

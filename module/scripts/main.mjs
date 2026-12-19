@@ -15,6 +15,7 @@ import { registerRevealSocket } from "./sanity/reveal.mjs";
 import { registerSanControls, registerSanRoll } from "./sanity/san-roll.mjs";
 import { registerTrauma, TraumaWindow } from "./sanity/trauma.mjs";
 import { registerAutoLoss } from "./sanity/auto-loss.mjs";
+import { registerBoutExpiry } from "./sanity/bout.mjs";
 
 let pending = null;
 
@@ -52,7 +53,7 @@ Hooks.once("ready", () => {
   registerRevealSocket();
   registerSanRoll();
   registerTrauma();
-  if ( isCoC7() ) registerAutoLoss();
+  if ( isCoC7() ) { registerAutoLoss(); registerBoutExpiry(); }
 
   // Handlers called by Claude through the universal connector (tool call-module-handler).
   const module = game.modules.get(MODULE_ID);
