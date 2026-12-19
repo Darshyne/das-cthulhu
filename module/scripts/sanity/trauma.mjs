@@ -334,7 +334,7 @@ export class TraumaWindow extends ApplicationV2 {
     }
   }
 
-  /** Send every pending draw to its player: signed whisper (player + Keepers) and full-screen card with a shake. */
+  /** Send every pending draw to its player: signed whisper (player + Keepers) and full-screen card (effects set per kind). */
   async send() {
     const players = connectedPlayers();
     const keepers = game.users.filter(u => u.isGM).map(u => u.id);
@@ -349,7 +349,7 @@ export class TraumaWindow extends ApplicationV2 {
         content: `<h3>${escape(t("Trauma.CrisisFor", { name: p.label }))}</h3>${html}`,
         whisper: [...new Set([userId, ...keepers])]
       });
-      sendReveal({ userIds: [userId], title: t("Trauma.CrisisTitle"), html, kind: "crisis", shake: true });
+      sendReveal({ userIds: [userId], title: t("Trauma.CrisisTitle"), html, kind: "crisis" });
       sent.push(p.label);
       delete this.#draws[userId];
     }

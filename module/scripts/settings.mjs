@@ -10,6 +10,15 @@ export const FRAMES = ["step", "cut", "arch", "tower", "sun", "chev", "oval", "b
 const choice = (key, scope, fallback, ids, group) => ({ key, scope, type: String, default: fallback,
   choices: Object.fromEntries(ids.map(id => [id, `DASC.${group}.${id}`])) });
 
+/** Kinds of full-screen card; each has its own visual (looping video, e.g. Winemancer), sound, volume and shake. */
+export const FX_KINDS = ["San", "Crisis", "Hallucination"];
+const fxSettings = kind => [
+  { key: `fx${kind}Overlay`, scope: "world", type: String, default: "", file: "video" },
+  { key: `fx${kind}Sound`, scope: "world", type: String, default: "", file: "audio" },
+  range(`fx${kind}Volume`, "world", 0.8, 0, 1, 0.05),
+  bool(`fx${kind}Shake`, "world", kind === "Crisis")
+];
+
 /** @type {Array<{id: string, icon: string, settings: object[]}>} */
 export const TABS = [
   { id: "Interface", icon: "fa-solid fa-user-circle", settings: [
@@ -34,7 +43,8 @@ export const TABS = [
     range("shadowStrength", "world", 1, 0.4, 1.6, 0.1)
   ] },
   { id: "Sanity", icon: "fa-solid fa-brain", settings: [
-    { key: "sanSignature", scope: "world", type: String, default: "Gardien · Darshyne" }
+    { key: "sanSignature", scope: "world", type: String, default: "Gardien · Darshyne" },
+    ...FX_KINDS.flatMap(kind => fxSettings(kind))
   ] },
   { id: "Map", icon: "fa-solid fa-map-location-dot", settings: [
     bool("smoothMovement", "world"),

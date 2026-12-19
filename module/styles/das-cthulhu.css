@@ -315,3 +315,6 @@ body.dasc-shake #board, body.dasc-shake .dasc-reveal-card { animation: dasc-shak
 .dasc-trauma-row .vision.chosen { border-color: var(--dasc-sanity); background: color-mix(in oklab, var(--dasc-sanity), transparent 85%); }
 .dasc-trauma-row .vision input { margin-top: 3px; flex: none; }
 .dasc-trauma-row .result.missing { color: #c0392b; opacity: .9; }
+/* Keeper's looping video (e.g. Winemancer) over the blurred table, under the card; it never takes the clicks. */
+.dasc-reveal-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }
+.dasc-reveal-card { z-index: 1; }

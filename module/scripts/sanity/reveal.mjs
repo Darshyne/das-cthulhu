@@ -69,15 +69,30 @@ function hideReveal() {
   setTimeout(() => el.remove(), 250);
 }
 
+/**
+ * The Keeper's effects for a kind of card (world settings, readable on every client): looping video behind the
+ * card, sound played once, its volume, screen shake.
+ * @param {string} kind  "san", "crisis" or "hallucination"
+ */
+export function effectsFor(kind) {
+  const key = { san: "San", crisis: "Crisis", hallucination: "Hallucination" }[kind];
+  if ( !key ) return { overlay: "", sound: "", volume: 0.8, shake: false };
+  const read = (name, fallback) => { try { return game.settings.get(MODULE_ID, `fx${key}${name}`); } catch { return fallback; } };
+  return { overlay: read("Overlay", ""), sound: read("Sound", ""), volume: Number(read("Volume", 0.8)), shake: !!read("Shake", false) };
+}
+
 /** Build and show the card on this client. */
 export async function showReveal({ title = "", html = "", kind = "", shake = false } = {}) {
   document.getElementById(ROOT_ID)?.remove();
+  const fx = effectsFor(kind);
+  shake = shake || fx.shake;
   const TextEditor = foundry.applications.ux.TextEditor.implementation;
   const text = html ? await TextEditor.enrichHTML(html, { secrets: false }) : "";
   const el = document.createElement("div");
   el.id = ROOT_ID;
   el.className = `dasc-reveal${kind ? ` dasc-reveal--${kind}` : ""}`;
   el.innerHTML = `
+    ${fx.overlay ? `<video class="dasc-reveal-overlay" src="${escape(fx.overlay)}" autoplay loop muted playsinline></video>` : ""}
     <div class="dasc-reveal-card" role="dialog" aria-modal="true">
       <button type="button" class="dasc-reveal-close" aria-label="${escape(t("Reveal.Close"))}"><i class="fa-solid fa-xmark"></i></button>
       ${title ? `<h2 class="dasc-reveal-title">${escape(title)}</h2>` : ""}
@@ -104,6 +119,10 @@ export async function showReveal({ title = "", html = "", kind = "", shake = fal
   document.addEventListener("keydown", escHandler, true);
   document.body.append(el);
   requestAnimationFrame(() => el.classList.add("is-open"));
+  if ( fx.sound ) {
+    try { foundry.audio.AudioHelper.play({ src: fx.sound, volume: fx.volume, loop: false }, false); }
+    catch (error) { console.warn(`${MODULE_ID} | sound not played`, error); }
+  }
   if ( shake ) {
     document.body.classList.remove("dasc-shake");
     void document.body.offsetWidth;
