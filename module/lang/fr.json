@@ -284,7 +284,7 @@
   "DASC.Maneuver.Anyway": "Tenter quand même",
   "DASC.Config.Tab.Shots": "Tirs",
   "DASC.Settings.PeriodIcons.Name": "Icônes d'époque",
-  "DASC.Settings.PeriodIcons.Hint": "Une arme ou une source de lumière qui porte encore une icône d'origine prend une image à elle, partout où elle s'affiche. L'objet garde sa propre image : rien n'est écrit dans le monde.",
+  "DASC.Settings.PeriodIcons.Hint": "Une arme, une lumière, un livre ou un objet d'enquête qui porte encore une icône d'origine prend une image à elle, partout où elle s'affiche. L'objet garde sa propre image : rien n'est écrit dans le monde.",
   "DASC.Settings.ShotAnimations.Name": "Voir les attaques à distance",
   "DASC.Settings.ShotAnimations.Hint": "Éclair du canon, balle et impact sur la carte, une fois les dés arrêtés. Nécessite les modules Sequencer et JB2A (gratuit ou Patreon).",
   "DASC.Settings.ShotSounds.Name": "Entendre les attaques à distance",

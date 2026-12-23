@@ -104,6 +104,26 @@ export const OTHER_ICONS = {
   "bar": "Browning automatic rifle M1918"
 };
 
+/** Investigation gear and documents. */
+export const GEAR_ICONS = {
+  "book": "ordinary book",
+  "tome": "occult tome",
+  "journal": "notebook, diary",
+  "letter": "letter, telegram, documents",
+  "newspaper": "newspaper, clipping",
+  "map": "folded map",
+  "first-aid": "doctor's bag, first aid",
+  "keys": "bunch of keys",
+  "camera": "folding camera",
+  "lockpicks": "lock picks",
+  "rope": "coil of rope",
+  "crowbar": "crowbar",
+  "magnifier": "magnifying glass",
+  "binoculars": "binoculars",
+  "watch": "pocket watch",
+  "handcuffs": "handcuffs"
+};
+
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const named = (list, text) => list.find(([, test]) => test.test(text))?.[0] ?? null;
 
@@ -247,6 +267,40 @@ export function otherKeys(name, id = "") {
   return key ? [key] : [];
 }
 
+// By name, the first that matches: a newspaper before a diary ("journal").
+const GEAR = [
+  ["newspaper", /newspaper|coupure|gazette|clipping|journal (local|de presse)/],
+  ["journal", /diary|notebook|carnet|\bjournal\b|calepin/],
+  ["letter", /\bletters?\b|\blettres?\b|courrier|telegram|telegramme|\bdocuments?\b/],
+  ["map", /\bmaps?\b|^cartes?$|^carte (de la|du|des|routiere|d.arkham)|^plan (de|du|d.)/],
+  ["tome", /\btome\b|grimoire|necronomicon/],
+  ["book", /\bbooks?\b|\blivres?\b|manuel|dictionnaire|dictionary/],
+  ["first-aid", /first[- ]aid|doctor.?s bag|medical (bag|kit)|trousse (de )?(secours|medecin|medicale|premiers)/],
+  ["lockpicks", /lock ?picks?|crochets? (de )?serrur|rossignols?\b|passe-partout/],
+  ["keys", /\bkeys?\b|\bcles?\b|\bclefs?\b|trousseau/],
+  ["camera", /\bcamera\b|appareil[- ]photo/],
+  ["rope", /\brope\b|\bcorde\b/],
+  ["crowbar", /crow ?bar|pied[- ]de[- ]biche/],
+  ["magnifier", /magnifying|\bloupe\b/],
+  ["binoculars", /binocular|\bjumelles\b|field glasses/],
+  ["watch", /\bwatch\b|\bmontre\b|gousset/],
+  ["handcuffs", /hand ?cuffs|menottes/]
+];
+const DOCUMENTS = ["book", "tome", "journal", "letter", "newspaper", "map"];
+
+/**
+ * The picture of a piece of gear or of a book, or none.
+ * A book is a tome when reading it teaches the Mythos or the occult; else its name may say it is a diary, a letter…
+ */
+export function gearKeys(name, type = "item", system = {}) {
+  const key = named(GEAR, plain(name).trim());
+  if ( type !== "book" ) return key ? [key] : [];
+  const gains = system.gains ?? {};
+  const occult = (gains.cthulhuMythos?.final > 0) || (gains.cthulhuMythos?.initial > 0) || (gains.occult > 0) || (system.mythosRating > 0);
+  if ( DOCUMENTS.includes(key) && (key !== "book") ) return [key];
+  return [occult ? "tome" : "book"];
+}
+
 /** A stock icon: none, Foundry's own library, the system's, or a pictogram. A picture the Keeper chose is left alone. */
 export const isStock = src => !src || /^\/?(icons|systems)\//.test(src) || /\.svg(\?|$)/i.test(src);
 
@@ -277,19 +331,24 @@ function pictureKeys(item) {
 
 /**
  * The picture shown for an item, or null to leave its own.
- * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS, OTHER_ICONS or LIGHT_ICONS, or the path of any picture.
+ * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS, OTHER_ICONS, LIGHT_ICONS or GEAR_ICONS, or the path of any picture.
  * @param {Item} item
- * @param {{weapons: string[], lights?: string[]}} [files]
+ * @param {{weapons: string[], lights?: string[], gear?: string[]}} [files]
  * @returns {string|null}
  */
 export function iconFor(item, files = ICON_FILES) {
-  const family = { weapon: "weapons", item: "lights" }[item?.type];
+  let family = { weapon: "weapons", item: "lights", book: "gear" }[item?.type];
   if ( !family ) return null;
   const own = item.flags?.[MODULE_ID]?.icon;
   if ( own === "none" ) return null;
   if ( own && /[/.]/.test(own) ) return own;
   if ( !own && !isStock(item._source?.img) ) return null;
-  const keys = own ? [own] : (family === "lights" ? lightKeys(item) : pictureKeys(item));
+  let keys = own ? [own] : (family === "weapons" ? pictureKeys(item) : (family === "lights" ? lightKeys(item) : []));
+  // An object that is no light, or a book: gear.
+  if ( (family !== "weapons") && !keys.some(k => files.lights?.includes(k)) ) {
+    family = "gear";
+    if ( !own ) keys = gearKeys(item._source?.name ?? item.name, item.type, item._source?.system ?? item.system);
+  }
   const key = keys.find(k => files[family]?.includes(k));
   return key ? `${ICON_FOLDER}/${family}/${key}.webp` : null;
 }
