@@ -63,7 +63,9 @@
 #dasc-character .hand { position: relative; width: 62px; height: 62px; border-radius: 50%; padding: 0; font-size: 22px;
   background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center;
   transition: box-shadow .3s, color .3s, border-color .3s; }
-#dasc-character .hand img { width: 40px; height: 40px; border: 0; border-radius: 50%; object-fit: cover; pointer-events: none; }
+#dasc-character .hand img { width: 54px; height: 54px; border: 0; border-radius: 50%; object-fit: cover; pointer-events: none; }
+/* A stock pictogram fills its square: smaller, it keeps some air around it. */
+#dasc-character .hand img[src$=".svg"] { width: 38px; height: 38px; }
 #dasc-character .hand.empty { font-size: 16px; color: rgba(217, 212, 193, .35); border-style: dashed; }
 #dasc-character .hand.on { color: var(--dasc-lit); border-color: var(--dasc-lit);
   box-shadow: 0 0 22px rgba(233, 196, 106, .45), inset 0 0 14px rgba(233, 196, 106, .25); }
