@@ -11,6 +11,7 @@ export const HANDGUN_ICONS = {
   "derringer": ".25 Derringer, one or two barrels",
   "auto-22": ".22 short automatic, a small pocket pistol",
   "auto-25": ".25 (6.35 mm) vest pocket automatic",
+  "cz-duo": "CZ Duo, the Czech 6.35 mm vest pocket pistol: nickel-plated, pearl grips",
   "auto-32": ".32 or 7.65 mm automatic",
   "auto-38": ".38 automatic",
   "auto-45": ".45 automatic",
@@ -35,6 +36,7 @@ const HANDGUN_SKILL = /firearms-handgun|armes? de poing|hand ?guns?|pistol/;
 // In this order: a "Colt revolver" is a revolver, a "Colt" alone an automatic.
 const FAMILIES = [
   ["derringer", /derringer/],
+  ["duo", /\b(cz|z|dusek)[ -]?duo\b|\bduo[ -]?cz\b/],
   ["luger", /luger|parabellum|\bp-?08\b/],
   ["mauser", /mauser|\bc-?96\b/],
   ["flintlock", /silex|flintlock/],
@@ -48,6 +50,7 @@ const CALIBRES = [
 /** What a family shows when the exact model has no picture yet. */
 const FALLBACKS = {
   derringer: ["derringer", "auto-22", "auto-25"],
+  duo: ["cz-duo", "auto-25", "auto-22", "auto-32"],
   luger: ["luger-p08", "auto-32", "auto-45"],
   mauser: ["mauser-c96", "auto-32", "auto-45"],
   flintlock: ["flintlock"],
