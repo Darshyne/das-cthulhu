@@ -3,6 +3,7 @@
 // The first half has no Foundry global (tools/build-icons.mjs and the node checks read it).
 import { MODULE_ID } from "../constants.mjs";
 import { weaponKind } from "../fx/weapon-kind.mjs";
+import { isFists } from "./fists.mjs";
 import { ICON_FILES } from "./icon-files.mjs";
 
 export const ICON_FOLDER = `modules/${MODULE_ID}/assets/icons`;
@@ -59,7 +60,8 @@ export const MELEE_ICONS = {
   "brass-knuckles": "brass knuckles",
   "sword-light": "sword cane, foil",
   "sword-heavy": "cavalry sabre",
-  "whip": "bullwhip"
+  "whip": "bullwhip",
+  "fist": "bare hands: punch, brawl"
 };
 
 /** The long ones are framed on their telling end (business end upper left, grip lower right). */
@@ -204,6 +206,8 @@ function pictureKeys(item) {
   const name = item._source?.name ?? item.name;
   const id = item.flags?.CoC7?.cocidFlag?.id;
   const skill = mainSkill(item);
+  const system = item._source?.system ?? item.system;
+  if ( isFists({ type: item.type, name, system, flags: item.flags }) ) return ["fist"];
   const hint = skill ? `${skill.name} ${skill.flags?.CoC7?.cocidFlag?.id ?? ""}` : "";
   const hand = handgunKeys(name, id, hint);
   if ( hand.length ) return hand;
