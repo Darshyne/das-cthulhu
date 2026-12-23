@@ -42,6 +42,9 @@ export const LONGGUN_ICONS = {
  * `zoom`: side of the square kept, as a share of the whole gun's; `at`: its centre, as shares of the gun's box.
  */
 export const LONGGUN_CROPS = Object.fromEntries(Object.keys(LONGGUN_ICONS).map(key => [key, { zoom: 0.5, at: [0.5, 0.5] }]));
+// Where the telling part is off the middle: the pump's forend, the Thompson's drum.
+LONGGUN_CROPS["pump-shotgun"].at = [0.45, 0.45];
+LONGGUN_CROPS["thompson"].at = [0.42, 0.47];
 
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const named = (list, text) => list.find(([, test]) => test.test(text))?.[0] ?? null;
