@@ -31,6 +31,7 @@ export const TABS = [
     choice("partyFrame", "world", "step", FRAMES, "Frame"),
     bool("combat", "client"),
     bool("aim", "client"),
+    bool("releaseTarget", "client"),
     bool("periodIcons", "world")
   ] },
   { id: "Lights", icon: "fa-solid fa-lightbulb", settings: [

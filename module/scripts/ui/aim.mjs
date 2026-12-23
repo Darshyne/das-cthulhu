@@ -1,11 +1,11 @@
 // Aiming reticle: a weapon used from the hands HUD without a target first asks for one on the map. One click picks the
-// token; with a firearm that can shoot several times, each further click on it is one more bullet. The attack leaves a
-// moment after the last click (at once on Enter, or when no more bullet can be added). Right-click or Escape gives up.
+// token and the attack leaves. With a firearm that can shoot several times, each further click on it is one more bullet and
+// Enter fires: no time limit. Right-click or Escape gives up.
 import { escape, setting, t } from "../constants.mjs";
 import { tokenOf } from "../data/actor.mjs";
 import { attack, bulletChoices, firingModes } from "../data/combat.mjs";
 
-const PAUSE = 900;   // ms left for one more click (the ring closes in that time: styles, .dasc-aim.counting)
+const DOUBLE_CLICK = 500;   // ms
 const MAX_DOTS = 10;
 
 let current = null;
@@ -50,7 +50,6 @@ function close(shoot = false) {
   const aim = current;
   if ( !aim ) return;
   current = null;
-  clearTimeout(aim.timer);
   aim.element.remove();
   aim.listeners.abort();
   document.body.classList.remove("dasc-aiming");
@@ -71,26 +70,22 @@ function fire({ actor, item, target, bullets, fast }) {
 function onPick(token) {
   const aim = current;
   // Another token: start again on that one.
-  aim.bullets = (aim.target === token) ? aim.bullets + 1 : 1;
+  aim.bullets = (aim.target === token) ? Math.min(aim.bullets + 1, aim.most) : 1;
   aim.target = token;
   token.setTarget(true, { releaseOthers: true });
-  clearTimeout(aim.timer);
-  draw();
-  if ( aim.bullets >= aim.most ) { holdClicks(); return close(true); }
-  aim.element.classList.remove("counting");
-  void aim.element.offsetWidth;   // restart the closing ring
-  aim.element.classList.add("counting");
-  aim.timer = setTimeout(() => close(true), PAUSE);
+  if ( aim.most > 1 ) return draw();
+  holdClicks();
+  close(true);
 }
 
 const swallow = event => { event.preventDefault(); event.stopImmediatePropagation(); };
 
-/** One click too many, right after the last bullet, must not reach Foundry: it would select the target. */
+/** The second half of a double-click, once the attack has left, must not reach Foundry: it would select the target. */
 function holdClicks() {
   const listeners = new AbortController();
   window.addEventListener("pointerdown", event => { if ( (event.button === 0) && (event.target?.id === "board") ) swallow(event); },
     { capture: true, signal: listeners.signal });
-  setTimeout(() => listeners.abort(), PAUSE);
+  setTimeout(() => listeners.abort(), DOUBLE_CLICK);
 }
 
 /**
@@ -104,13 +99,15 @@ export function aimWith(actor, item, fast = false) {
   const element = document.createElement("div");
   element.className = "dasc-aim";
   const most = mostBullets(item);
-  element.innerHTML = `<div class="ring"></div><div class="closing"></div><div class="cross"></div>
+  element.innerHTML = `<div class="ring"></div><div class="cross"></div>
     <div class="label">${escape(t("Aim.Target", { name: item.name }))}<div class="bullets"></div>${(most > 1) ? `<small>${escape(t("Aim.Bullets"))}</small>` : ""}</div>`;
   document.body.append(element);
+  // Enter must reach the reticle, not a chat message left unfinished.
+  document.activeElement?.blur();
   document.body.classList.add("dasc-aiming");
   const listeners = new AbortController();
   const token = tokenOf(actor);
-  current = { actor, item, token, fast, element, listeners, most, bullets: 0, target: null, over: null, timer: null };
+  current = { actor, item, token, fast, element, listeners, most, bullets: 0, target: null, over: null };
   const on = (type, handler) => window.addEventListener(type, handler, { capture: true, signal: listeners.signal });
   on("pointermove", event => {
     pointer = { x: event.clientX, y: event.clientY };
@@ -129,7 +126,10 @@ export function aimWith(actor, item, fast = false) {
   });
   on("keydown", event => {
     if ( event.key === "Escape" ) { swallow(event); close(); }
-    else if ( (event.key === "Enter") && current.target ) { swallow(event); close(true); }
+    else if ( (event.key === "Enter") && current.target && !event.target.closest?.("input, textarea, [contenteditable='true']") ) {
+      swallow(event);
+      close(true);
+    }
   });
   draw();
 }

@@ -25,8 +25,10 @@ No figures on screen: this is a game of mood first.
   target is set. The punch is always offered, whatever the hands hold; an investigator or NPC without one on their sheet
   gets it at the first blow, tied to their own Brawl skill.
 - **Aiming reticle** — a weapon used from the HUD without a target asks for one: click a token on the map. With a firearm
-  that can shoot several times, each further click on the target is one more bullet; the card opens a moment after the
-  last click (Enter: at once), shots loaded. Right-click or Escape gives up; a setting turns the reticle off.
+  that can shoot several times, each further click on the target is one more bullet and Enter validates: the card opens,
+  shots loaded. Right-click or Escape gives up; a setting turns the reticle off.
+- **Target released** — once an attack is rolled (firearm, melee or maneuver, wherever it was opened from), its target is no
+  longer targeted. Each player can turn this off.
 - **Shots seen and heard** (optional modules below) — when the shots of the system's ranged card are rolled, and once the
   3D dice have settled: muzzle flash, bullet, impact and gunshot, one bullet after the other, on the target when it
   hits and beside it when it misses. Bursts and full auto fire at the pace of an automatic weapon; a jammed weapon only

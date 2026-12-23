@@ -293,7 +293,9 @@
   "DASC.Settings.ShotVolume.Hint": "Sur ce poste seulement ; il s'ajoute au volume « Interface » de Foundry.",
   "DASC.Weapon.Punch": "Coup de poing",
   "DASC.Settings.Aim.Name": "Réticule de visée",
-  "DASC.Settings.Aim.Hint": "Une arme utilisée depuis le HUD sans cible demande d'abord de cliquer sur un pion. Avec une arme à feu, chaque clic sur la cible ajoute une balle. Clic droit ou Échap pour renoncer.",
+  "DASC.Settings.Aim.Hint": "Une arme utilisée depuis le HUD sans cible demande d'abord de cliquer sur un pion. Avec une arme à feu, chaque clic sur la cible ajoute une balle et Entrée valide le tir. Clic droit ou Échap pour renoncer.",
   "DASC.Aim.Target": "{name} : choisir une cible",
-  "DASC.Aim.Bullets": "Un clic par balle"
+  "DASC.Aim.Bullets": "Un clic par balle, Entrée pour tirer",
+  "DASC.Settings.ReleaseTarget.Name": "Relâcher la cible après l'attaque",
+  "DASC.Settings.ReleaseTarget.Hint": "Une fois votre attaque lancée, la cible n'est plus visée : l'attaque suivante demandera une nouvelle cible."
 }

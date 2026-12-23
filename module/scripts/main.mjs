@@ -11,6 +11,7 @@ import { registerSettingsMenu } from "./ui/settings-window.mjs";
 import { registerLightHooks } from "./data/lights.mjs";
 import { registerCombatHooks } from "./data/combat.mjs";
 import { registerManeuverSocket } from "./data/maneuver.mjs";
+import { registerReleaseTarget } from "./data/release-target.mjs";
 import { installMotion } from "./move/motion.mjs";
 import { registerRevealSocket } from "./sanity/reveal.mjs";
 import { registerSanControls, registerSanRoll } from "./sanity/san-roll.mjs";
@@ -66,6 +67,7 @@ Hooks.once("ready", () => {
   registerTokenMenu();
   registerShots();
   registerAim();
+  registerReleaseTarget();
   if ( isCoC7() ) { registerAutoLoss(); registerBoutExpiry(); }
 
   // Handlers called by Claude through the universal connector (tool call-module-handler).

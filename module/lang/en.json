@@ -293,7 +293,9 @@
   "DASC.Settings.ShotVolume.Hint": "On this machine only, on top of Foundry's Interface volume.",
   "DASC.Weapon.Punch": "Punch",
   "DASC.Settings.Aim.Name": "Aiming reticle",
-  "DASC.Settings.Aim.Hint": "A weapon used from the HUD without a target first asks for one on the map. With a firearm, each click on the target is one more bullet. Right-click or Escape gives up.",
+  "DASC.Settings.Aim.Hint": "A weapon used from the HUD without a target first asks for one on the map. With a firearm, each click on the target is one more bullet, and Enter fires. Right-click or Escape gives up.",
   "DASC.Aim.Target": "{name}: pick a target",
-  "DASC.Aim.Bullets": "One click per bullet"
+  "DASC.Aim.Bullets": "One click per bullet, Enter to fire",
+  "DASC.Settings.ReleaseTarget.Name": "Release the target after the attack",
+  "DASC.Settings.ReleaseTarget.Hint": "Once your attack is rolled, its target is no longer targeted: the next attack asks for a new one."
 }

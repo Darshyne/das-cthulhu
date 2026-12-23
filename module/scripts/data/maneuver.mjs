@@ -2,6 +2,7 @@
 // needs its two rolls from the start, so the defender is asked first (Dodge or Fight back), on their player's screen, or
 // on the Keeper's when no player is connected for them. The system keeps the rolls, the ties and the result.
 import { MODULE_ID, SYSTEM_ID, escape, t } from "../constants.mjs";
+import { expectManeuver } from "./release-target.mjs";
 
 const SOCKET = `module.${MODULE_ID}`;
 const DODGE = "i.skill.dodge";
@@ -44,6 +45,7 @@ export async function startManeuver(actor, target, skill) {
     });
     if ( !go ) return;
   }
+  expectManeuver(actor, target);
   const request = { attacker: actor.uuid, target: target.uuid, skill: skill.uuid };
   const responder = responderFor(target);
   if ( responder.isSelf ) return askDefender(request);
