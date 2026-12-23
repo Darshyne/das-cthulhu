@@ -4,6 +4,7 @@ import { MODULE_ID, SPOT_HIDDEN, escape, setting, t } from "../constants.mjs";
 import { hudActor, sanityLeftOf, woundsOf } from "../data/actor.mjs";
 import { HANDS, ammoOf, handsOf, hold, holdable, kindOf, stow } from "../data/hands.mjs";
 import { lightOf, litItemId, toggleLight } from "../data/lights.mjs";
+import { isStock } from "../data/icons.mjs";
 import { gunReadyOf, pendingAttack, respond, setGunReady } from "../data/combat.mjs";
 import { aimWith, needsAim } from "./aim.mjs";
 import { weaponEntries } from "./attack-entries.mjs";
@@ -39,7 +40,8 @@ function handHtml(actor, hand, item, lit) {
     pips = `<span class="pips bar"><b style="width:${Math.round((ammo.loaded / ammo.size) * 100)}%"></b></span>`;
   }
   const light = lightOf(item);
-  const face = light ? `<i class="fa-solid ${light.icon}"></i>` : `<img src="${escape(item.img)}" alt="">`;
+  // A light shows its own picture; a stock one says less than the pictogram of its kind.
+  const face = (light && isStock(item.img)) ? `<i class="fa-solid ${light.icon}"></i>` : `<img src="${escape(item.img)}" alt="">`;
   // A firearm that is not out is shown greyed: the system's initiative only counts a gun that is ready.
   const lowered = (kind === "weapon") && item.system?.properties?.rngd && !gunReadyOf(actor);
   return `<button type="button" class="hand ${kind}${on ? " on" : ""}${lowered ? " lowered" : ""}" data-hand="${hand}" data-tooltip="${escape(tip)}">${face}${pips}</button>`;
