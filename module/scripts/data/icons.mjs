@@ -79,7 +79,9 @@ export const LIGHT_ICONS = {
   "lamp": "oil table lamp",
   "candle": "candle in its holder",
   "match": "matchbox",
-  "torch": "flaming torch"
+  "torch": "flaming torch",
+  "dark-lantern": "shuttered bull's-eye lantern",
+  "miner-lamp": "carbide miner's lamp"
 };
 
 /** The picture of a light source, or none. A lighter is lit like a match but is not one. */
@@ -87,6 +89,13 @@ export function lightKeys(item) {
   const id = lightOf(item)?.id;
   if ( !(id in LIGHT_ICONS) || ((id === "match") && /briquet|lighter/.test(plain(item.name)))
     || ((id === "candle") && /rituel|ritual|noire|black/.test(plain(item.name))) ) return [];
+  // Some lamps have a picture of their own; the light they give stays that of their preset.
+  if ( (id === "lantern") || (id === "lamp") ) {
+    const name = plain(item.name);
+    if ( /sourde|bull.?s.?eye|dark lantern|shutter/.test(name) ) return ["dark-lantern", id];
+    if ( /mineur|\bminer|carbure|carbide/.test(name) ) return ["miner-lamp", id];
+    if ( /lampe a huile|oil lamp/.test(name) ) return ["lamp"];
+  }
   return [id];
 }
 
