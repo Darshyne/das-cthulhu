@@ -452,13 +452,23 @@ export function indexItem(entry) {
 
 /** Beyond name, type and picture: what the choice of a picture looks at. */
 const INDEX_FIELDS = ["system.properties", "system.skill", "system.gains", "system.mythosRating", "system.range.normal.damage",
-  `flags.${MODULE_ID}`, "flags.CoC7.cocidFlag.id"];
+  `flags.${MODULE_ID}`, "flags.CoC7.cocidFlag"];
+
+/**
+ * The fields still to ask for. The server refuses a field together with one of its parents ("a.b" then "a.b.c"),
+ * and the system or another module may already index a parent.
+ * @param {Iterable<string>} indexed  Fields the compendium asks for anyway.
+ */
+export function missingFields(indexed, wanted = INDEX_FIELDS) {
+  const known = [...indexed];
+  return wanted.filter(field => !known.some(other => (field === other) || field.startsWith(`${other}.`)));
+}
 
 /** A compendium lists its index, not prepared items: the same pictures are put on its rows. */
 async function dressCompendium(app, element) {
   const pack = app.collection;
   if ( !enabled || (pack?.documentName !== "Item") ) return;
-  const index = await pack.getIndex({ fields: INDEX_FIELDS });
+  const index = await pack.getIndex({ fields: missingFields(pack.indexFields) });
   for ( const row of element.querySelectorAll("[data-entry-id]") ) {
     const entry = index.get(row.dataset.entryId);
     const picture = row.querySelector("img.thumbnail");
