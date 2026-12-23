@@ -5,6 +5,7 @@ import { hudActor, sanityLeftOf, woundsOf } from "../data/actor.mjs";
 import { HANDS, ammoOf, handsOf, hold, holdable, kindOf, stow } from "../data/hands.mjs";
 import { lightOf, litItemId, toggleLight } from "../data/lights.mjs";
 import { gunReadyOf, pendingAttack, respond, setGunReady } from "../data/combat.mjs";
+import { aimWith, needsAim } from "./aim.mjs";
 import { weaponEntries } from "./attack-entries.mjs";
 import { closeOrphanMenu, openMenu } from "./menu.mjs";
 import { adjustVitals } from "./keeper-adjust.mjs";
@@ -106,7 +107,11 @@ function pickObject(actor, hand, anchor) {
   openMenu(anchor, entries, { title: t("Hand.Pick"), search: entries.length > 8 });
 }
 
-const attackWith = (actor, item, event) => actor.weaponCheck({ id: item.id }, !!event?.shiftKey);
+/** Without a target, the reticle asks for one on the map first (aim.mjs). */
+function attackWith(actor, item, event) {
+  if ( needsAim(actor) ) return aimWith(actor, item, !!event?.shiftKey);
+  return actor.weaponCheck({ id: item.id }, !!event?.shiftKey);
+}
 
 function useHand(actor, hand, anchor, event) {
   const item = handsOf(actor)[hand];

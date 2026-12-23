@@ -289,5 +289,9 @@
   "DASC.Settings.ShotSounds.Hint": "Coups de feu, arc, et un déclic à vide quand l'arme s'enraye. Nécessite les modules Sequencer et PSFX.",
   "DASC.Settings.ShotVolume.Name": "Volume des tirs",
   "DASC.Settings.ShotVolume.Hint": "Sur ce poste seulement ; il s'ajoute au volume « Interface » de Foundry.",
-  "DASC.Weapon.Punch": "Coup de poing"
+  "DASC.Weapon.Punch": "Coup de poing",
+  "DASC.Settings.Aim.Name": "Réticule de visée",
+  "DASC.Settings.Aim.Hint": "Une arme utilisée depuis le HUD sans cible demande d'abord de cliquer sur un pion. Avec une arme à feu, chaque clic sur la cible ajoute une balle. Clic droit ou Échap pour renoncer.",
+  "DASC.Aim.Target": "{name} : choisir une cible",
+  "DASC.Aim.Bullets": "Un clic par balle"
 }

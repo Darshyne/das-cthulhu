@@ -289,5 +289,9 @@
   "DASC.Settings.ShotSounds.Hint": "Gunshots, bow, and a dry click when the weapon jams. Needs the Sequencer and PSFX modules.",
   "DASC.Settings.ShotVolume.Name": "Volume of the shots",
   "DASC.Settings.ShotVolume.Hint": "On this machine only, on top of Foundry's Interface volume.",
-  "DASC.Weapon.Punch": "Punch"
+  "DASC.Weapon.Punch": "Punch",
+  "DASC.Settings.Aim.Name": "Aiming reticle",
+  "DASC.Settings.Aim.Hint": "A weapon used from the HUD without a target first asks for one on the map. With a firearm, each click on the target is one more bullet. Right-click or Escape gives up.",
+  "DASC.Aim.Target": "{name}: pick a target",
+  "DASC.Aim.Bullets": "One click per bullet"
 }

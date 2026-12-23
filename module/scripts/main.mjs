@@ -21,6 +21,7 @@ import { clearHallucination, disguise, registerIllusions, removeDisguise, showOn
 import { registerTokenMenu } from "./ui/token-menu.mjs";
 import { registerMapZoom } from "./zoom/map-zoom.mjs";
 import { registerShots } from "./fx/shots.mjs";
+import { registerAim } from "./ui/aim.mjs";
 
 let pending = null;
 
@@ -61,6 +62,7 @@ Hooks.once("ready", () => {
   registerTrauma();
   registerTokenMenu();
   registerShots();
+  registerAim();
   if ( isCoC7() ) { registerAutoLoss(); registerBoutExpiry(); }
 
   // Handlers called by Claude through the universal connector (tool call-module-handler).
