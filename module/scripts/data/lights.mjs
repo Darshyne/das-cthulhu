@@ -14,11 +14,11 @@ const PRESETS = [
     light: { bright: 4, dim: 9, angle: 360, color: WARM, alpha: 0.28, animation: { type: "torch", speed: 1, intensity: 1 } } },
   { id: "candle", match: /bougie|chandelle|chandelier|candle/i,
     light: { bright: 1, dim: 3.5, angle: 360, color: FLAME, alpha: 0.3, animation: { type: "torch", speed: 2, intensity: 3 } } },
-  { id: "match", match: /allumette|briquet|\bmatch(es)?\b|lighter/i,
+  { id: "match", match: /allumette|briquet|(?<!(pour|de|du|un) )\bmatch(es)?\b(?! de )|lighter/i,
     light: { bright: 0.5, dim: 2, angle: 360, color: FLAME, alpha: 0.3, animation: { type: "torch", speed: 3, intensity: 4 } } },
   { id: "torch", match: /torche|flambeau|\btorch\b/i,
     light: { bright: 5, dim: 10, angle: 360, color: FLAME, alpha: 0.32, animation: { type: "flame", speed: 2, intensity: 3 } } },
-  { id: "lamp", match: /\blampe\b|\blamp\b/i,
+  { id: "lamp", match: /\blampe\b(?! à souder)|\blamp\b/i,
     light: { bright: 4, dim: 9, angle: 360, color: WARM, alpha: 0.28, animation: { type: null } } }
 ];
 

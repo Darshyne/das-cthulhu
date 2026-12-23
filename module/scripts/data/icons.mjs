@@ -174,6 +174,41 @@ export const GEAR_ICONS = {
   "strange-vial": "strange vial"
 };
 
+/** Clothes, after the women's fashion of the 1920s equipment list. */
+export const CLOTHES_ICONS = {
+  "velvet-coat": "velvet coat with a fur collar",
+  "fur-coat": "black fox fur coat",
+  "raincoat": "raincoat",
+  "pumps": "plain pumps",
+  "high-heels": "high-heeled shoes",
+  "mules": "leather mules",
+  "slip": "embroidered slip",
+  "pleated-skirt": "pleated silk skirt",
+  "wool-skirt": "wool or linen skirt",
+  "khaki-skirt": "khaki canvas skirt",
+  "swimsuit": "bathing suit",
+  "bathing-cap": "bathing cap",
+  "bathing-shoes": "canvas bathing shoes",
+  "cloche-hat": "velvet cloche hat",
+  "turban": "satin turban",
+  "handbag": "silk handbag",
+  "wool-sweater": "worsted sweater",
+  "gingham-dress": "gingham dress",
+  "couture-gown": "haute couture gown",
+  "french-dress": "straight French day dress",
+  "taffeta-dress": "taffeta dress",
+  "crepe-dress": "silk crepe dress",
+  "bloomers": "silk bloomers",
+  "satin-robe": "satin dressing gown",
+  "nightgown": "cotton nightgown",
+  "stockings": "silk stockings",
+  "corset": "corset",
+  "ladies-boots": "ladies' boots",
+  "gaiters": "khaki gaiters",
+  "tweed-jacket": "tweed jacket",
+  "blouse": "cotton blouse"
+};
+
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const named = (list, text) => list.find(([, test]) => test.test(text))?.[0] ?? null;
 
@@ -343,20 +378,20 @@ const GEAR = [
   ["magazine", /\bchargeurs?\b|(pistol|rifle|spare|ammo) magazine|\bclips? of\b|stripper clip/],
   ["shotgun-shells", /shotgun (shells?|cartridges?|ammo)|cartouches? (de chasse|de fusil de chasse|calibre)|chevrotines?/],
   ["rifle-ammo", /rifle (rounds?|cartridges?|ammo)|cartouches? de (fusil|carabine)/],
-  ["arrows", /\barrows?\b|\bfleches?\b|crossbow bolts?|carreaux? d.arbalete/],
-  ["pistol-ammo", /\bammo\b|ammunition|munitions?\b|cartridges?\b|cartouches?\b|\bbullets?\b|\bballes?\b(?! de (tennis|golf|baseball|football))/],
+  ["arrows", /(?<!-)\barrows?\b|\bfleches?\b|crossbow bolts?|carreaux? d.arbalete/],
+  ["pistol-ammo", /\bammo\b|ammunition|munitions?\b|cartridges?\b|cartouches?\b|\bbullets?\b|\bballes?\b(?!.*(tennis|golf|base-?ball|football))/],
   ["cigarettes", /cigarettes?\b|cigars?\b|cigares?\b|\btabac\b|tobacco/],
-  ["flask", /\bflasks?\b|flasque|whisk(e)?y|bourbon|\bbrandy\b|\brh?um\b|\balcool\b|liquor|cognac/],
+  ["flask", /\bflasks?\b|flasque|whisk(e)?y|bourbon|\bbrandy\b|\brh?um\b|\balcool\b(?! a \d)|liquor|cognac/],
   ["food", /\bfood\b|\brations?\b|nourriture|\bvivres\b|provisions|sandwich|conserves?\b/],
   ["wallet", /\bwallet\b|portefeuille|billets? de banque|liasse|\bcash\b/],
-  ["jewel", /jewel|bijou|necklace|\bcollier\b|\brings?\b|\bbague\b|pendant\b|pendentif|\bbroche\b|brooch/],
+  ["jewel", /\bjewel(s|ry|lery)?\b|\bbijoux?\b|necklace|\bcollier\b|\brings?\b|\bbague\b|pendant\b|pendentif|\bbroche\b|brooch/],
   ["toolkit", /tool ?(kit|box|bag)\b|\btools\b|\boutils\b/],
   ["newspaper", /newspaper|coupure|gazette|clipping|journal (local|de presse)/],
   ["journal", /diary|notebook|carnet|\bjournal\b|calepin/],
   ["letter", /\bletters?\b|\blettres?\b|courrier|telegram|telegramme|\bdocuments?\b/],
   ["map", /\bmaps?\b|^cartes?$|^carte (de la|du|des|routiere|d.arkham)|^plan (de|du|d.)/],
   ["tome", /\btome\b|grimoire|necronomicon/],
-  ["book", /\bbooks?\b|\blivres?\b|manuel|dictionnaire|dictionary/],
+  ["book", /\bbooks?\b|(?<!\d )\blivres?\b|\bmanuels?\b|\bmanual\b|dictionnaire|dictionary/],
   ["first-aid", /first[- ]aid|doctor.?s bag|medical (bag|kit)|trousse (de )?(secours|medecin|medicale|premiers)/],
   ["surgical-kit", /surgical|chirurgi|scalpel|bistouri/],
   ["bandages", /bandages?\b|pansements?\b|\bgauze\b|compresses?\b/],
@@ -377,6 +412,46 @@ const GEAR = [
   ["handcuffs", /hand ?cuffs|menottes/]
 ];
 const DOCUMENTS = ["book", "tome", "journal", "letter", "newspaper", "map"];
+
+const CLOTHES = [
+  ["velvet-coat", /manteau (en|de) velours|velvet coat/],
+  ["fur-coat", /manteau (de|en) (fourrure|renard|vison)|fur coat/],
+  ["raincoat", /^impermeable|rain ?coat|mackintosh/],
+  ["high-heels", /talons? hauts?|high[- ]heel/],
+  ["pumps", /escarpins?|\bpumps\b/],
+  ["mules", /\bmules (en|de)\b|leather mules|slippers|pantoufles?/],
+  ["slip", /combinaison brodee|embroidered (slip|costume)|petticoat/],
+  ["pleated-skirt", /jupe plissee|pleated (silk )?skirt/],
+  ["khaki-skirt", /jupe en toile|khaki skirt/],
+  ["wool-skirt", /jupe en (laine|lin)|(wool|linen) skirt/],
+  ["bathing-cap", /bonnet de bain|bathing cap/],
+  ["bathing-shoes", /chaussures? de bain|bathing shoes?/],
+  ["swimsuit", /(tenue|maillot|costume) de bain|bathing (suit|dress)|swimsuit/],
+  ["cloche-hat", /chapeau (en|de) velours|chapeau cloche|velvet hat|cloche hat/],
+  ["turban", /\bturban\b/],
+  ["handbag", /sac a main|hand ?bag/],
+  ["wool-sweater", /chandail en laine|worsted (wool )?sweater/],
+  ["gingham-dress", /robe (en|de) vichy|gingham/],
+  ["couture-gown", /haute couture|robe de (soiree|bal)|evening (gown|dress)|designer dress/],
+  ["french-dress", /robe a la francaise|french (repp )?dress/],
+  ["taffeta-dress", /taffeta/],
+  ["crepe-dress", /robe en crepe|crepe dress/],
+  ["bloomers", /culottes? en soie|bloomers|knickers/],
+  ["satin-robe", /deshabille|robe de chambre|peignoir|dressing gown/],
+  ["nightgown", /\bneglige\b|chemise de nuit|night ?gown|negligee/],
+  ["stockings", /\bbas de soie|stockings/],
+  ["corset", /\bcorset|girdle/],
+  ["gaiters", /jambieres|guetres|gaiters/],
+  ["ladies-boots", /^bottes?$|^boots$|bottines?|(ladies|women).{0,3} boots/],
+  ["tweed-jacket", /(veste|veston) en tweed|tweed jacket/],
+  ["blouse", /\bblouse\b(?! blanche)/]
+];
+
+/** The picture of a piece of clothing, by its name. */
+export function clothesKeys(name) {
+  const key = named(CLOTHES, plain(name).trim());
+  return key ? [key] : [];
+}
 
 /**
  * The picture of a piece of gear or of a book, or none.
@@ -421,9 +496,9 @@ function pictureKeys(item) {
 
 /**
  * The picture shown for an item, or null to leave its own.
- * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS, OTHER_ICONS, LIGHT_ICONS or GEAR_ICONS, or the path of any picture.
+ * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS, OTHER_ICONS, LIGHT_ICONS, CLOTHES_ICONS or GEAR_ICONS, or the path of any picture.
  * @param {Item} item
- * @param {{weapons: string[], lights?: string[], gear?: string[]}} [files]
+ * @param {{weapons: string[], lights?: string[], clothes?: string[], gear?: string[]}} [files]
  * @returns {string|null}
  */
 export function iconFor(item, files = ICON_FILES) {
@@ -434,10 +509,12 @@ export function iconFor(item, files = ICON_FILES) {
   if ( own && /[/.]/.test(own) ) return own;
   if ( !own && !isStock(item._source?.img) ) return null;
   let keys = own ? [own] : (family === "weapons" ? pictureKeys(item) : (family === "lights" ? lightKeys(item) : []));
-  // An object that is no light, or a book: gear.
+  // An object that is no light, or a book: clothes, else gear.
   if ( (family !== "weapons") && !keys.some(k => files.lights?.includes(k)) ) {
-    family = "gear";
-    if ( !own ) keys = gearKeys(item._source?.name ?? item.name, item.type, item._source?.system ?? item.system);
+    const name = item._source?.name ?? item.name;
+    if ( !own ) keys = (item.type === "item") ? clothesKeys(name) : [];
+    family = keys.some(k => files.clothes?.includes(k)) ? "clothes" : "gear";
+    if ( !own && (family === "gear") ) keys = gearKeys(name, item.type, item._source?.system ?? item.system);
   }
   const key = keys.find(k => files[family]?.includes(k));
   return key ? `${ICON_FOLDER}/${family}/${key}.webp` : null;
