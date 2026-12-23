@@ -18,7 +18,9 @@ export function closeOrphanMenu() {
 
 /**
  * @param {HTMLElement} anchor
- * @param {Array<{label: string, icon?: string, img?: string, heading?: boolean, callback?: Function}>} entries
+ * @param {Array<{label: string, icon?: string, img?: string, heading?: boolean, callback?: Function,
+ *   counts?: Array<{value: *, label: string, hint?: string}>, start?: number}>} entries
+ *   A row with `counts` carries a − number + stepper; its callback receives the chosen value.
  * @param {{title?: string, search?: boolean, side?: "top"|"right", onClose?: Function}} [options]
  */
 export function openMenu(anchor, entries, { title = "", search = false, side = "top", onClose = null } = {}) {
@@ -28,14 +30,27 @@ export function openMenu(anchor, entries, { title = "", search = false, side = "
 
   const element = document.createElement("div");
   element.className = "dasc dasc-menu";
-  const row = (entry, index) => entry.heading
-    ? `<div class="heading">${escape(entry.label)}</div>`
-    : `<button type="button" data-index="${index}">${
-      entry.img ? `<img src="${escape(entry.img)}" alt="">` : `<i class="fa-solid ${entry.icon ?? "fa-circle-small"}"></i>`
-    }<span>${escape(entry.label)}</span></button>`;
+  const button = (entry, index) => `<button type="button" data-index="${index}">${
+    entry.img ? `<img src="${escape(entry.img)}" alt="">` : `<i class="fa-solid ${entry.icon ?? "fa-circle-small"}"></i>`
+  }<span>${escape(entry.label)}</span></button>`;
+  const chosen = entries.map(entry => entry.start ?? 0);
+  const row = (entry, index) => entry.heading ? `<div class="heading">${escape(entry.label)}</div>`
+    : !entry.counts?.length ? button(entry, index)
+    : `<div class="counted">${button(entry, index)}<div class="stepper" data-stepper="${index}">
+        <button type="button" data-step="-1" aria-label="${escape(t("Menu.Fewer"))}"><i class="fa-solid fa-minus"></i></button>
+        <b></b><button type="button" data-step="1" aria-label="${escape(t("Menu.More"))}"><i class="fa-solid fa-plus"></i></button></div></div>`;
   element.innerHTML = `${title ? `<header>${escape(title)}</header>` : ""}${
     search ? `<input type="search" placeholder="${escape(t("Menu.Search"))}">` : ""
   }<div class="rows">${entries.map(row).join("")}</div>`;
+  const showCount = stepper => {
+    const index = Number(stepper.dataset.stepper), { counts } = entries[index], count = counts[chosen[index]];
+    stepper.querySelector("b").textContent = count.label;
+    stepper.dataset.tooltip = count.hint ?? "";
+    const [fewer, more] = stepper.querySelectorAll("button");
+    fewer.disabled = chosen[index] <= 0;
+    more.disabled = chosen[index] >= (counts.length - 1);
+  };
+  element.querySelectorAll(".stepper").forEach(showCount);
   document.body.append(element);
 
   // Placement, kept inside the window.
@@ -51,12 +66,18 @@ export function openMenu(anchor, entries, { title = "", search = false, side = "
   open = { element, anchor, abort, onClose };
 
   element.addEventListener("click", event => {
+    const step = event.target.closest("button[data-step]");
+    if ( step ) {
+      const stepper = step.closest(".stepper");
+      chosen[Number(stepper.dataset.stepper)] += Number(step.dataset.step);
+      return showCount(stepper);
+    }
     const button = event.target.closest("button[data-index]");
     if ( !button ) return;
     const entry = entries[Number(button.dataset.index)];
     // Close first: the callback may open another menu on the same anchor.
     closeMenu();
-    entry.callback?.(event);
+    entry.callback?.(event, entry.counts?.[chosen[Number(button.dataset.index)]]?.value);
   });
   const input = element.querySelector("input");
   if ( input ) {

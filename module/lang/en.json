@@ -271,5 +271,15 @@
   "DASC.Zoom.LeavesHint": "Fades out between these two closer zooms. Empty: stays down to the closest zoom.",
   "DASC.Zoom.Fixed": "Fixed size on screen",
   "DASC.Zoom.FixedHint": "The pin keeps the same size on screen at every zoom; its icon size then counts in pixels of the screen.",
-  "DASC.Zoom.ClosedHint": "Place closed to the players: hide this tile with the eye (right-click the tile). They can still zoom, but the map gains no detail here, and the pins within that come up close stay away. Open the eye again to activate the place."
+  "DASC.Zoom.ClosedHint": "Place closed to the players: hide this tile with the eye (right-click the tile). They can still zoom, but the map gains no detail here, and the pins within that come up close stay away. Open the eye again to activate the place.",
+  "DASC.Menu.Bullets": "{bullets} bullets",
+  "DASC.Menu.BulletsInVolleys": "Bullets: {bullets} · volleys: {volleys}",
+  "DASC.Menu.Fewer": "Fewer bullets",
+  "DASC.Menu.More": "More bullets",
+  "DASC.Warn.ShotsStopped": "Shots placed on the card: {done} of {wanted}. The card takes no more.",
+  "DASC.Maneuver.Ask": "{attacker} tries a maneuver against {target}.",
+  "DASC.Maneuver.FightBackWith": "Fight back: {name}",
+  "DASC.Maneuver.Waiting": "Maneuver announced: waiting for {name}'s answer.",
+  "DASC.Maneuver.TooBig": "{name} is far too big: by the rules, no maneuver is possible.",
+  "DASC.Maneuver.Anyway": "Try anyway"
 }

@@ -19,7 +19,13 @@ No figures on screen: this is a game of mood first.
 - **Token shadows** — a contact shadow, and shadows cast by the scene's and hand-held lights.
 - **Right-click on the map** — "Go here", with a path around walls; "Light this way" when a flashlight is lit.
 - **Right-click on another token** — attack it; a firearm lists its firing modes (single shot, multiple shots,
-  burst, full auto) and sets the chosen one on the system's card.
+  burst, full auto) and sets the chosen one on the system's card. For multiple shots and full auto, − and + choose how
+  many bullets leave, within the weapon's rate and what is left in the magazine: the shots are already loaded on the
+  card, only its last button remains to fire. The same rows are in a held firearm's right-click menu once a single
+  target is set.
+- **Maneuver** — on the same menu. The defender's player (or the Keeper) chooses Dodge or Fight back, then the
+  system's opposed card opens with both sides on it, one penalty die per point of Build the target has above the
+  attacker (two at most; from three points a warning says the target is too big). A Keeper must be connected.
 - **Flashlights light in a cone**, turned towards the walk; the token's picture stays upright.
 - **Gun out or lowered** — a firearm's right-click menu draws or lowers it, in or out of combat; a lowered gun is
   greyed, and a gun that is out gives the system's "gun ready" initiative when the combat starts.

@@ -5,6 +5,7 @@ import { hudActor, sanityLeftOf, woundsOf } from "../data/actor.mjs";
 import { HANDS, ammoOf, handsOf, hold, holdable, kindOf, stow } from "../data/hands.mjs";
 import { lightOf, litItemId, toggleLight } from "../data/lights.mjs";
 import { gunReadyOf, pendingAttack, respond, setGunReady } from "../data/combat.mjs";
+import { weaponEntries } from "./attack-entries.mjs";
 import { closeOrphanMenu, openMenu } from "./menu.mjs";
 import { adjustVitals } from "./keeper-adjust.mjs";
 
@@ -123,7 +124,10 @@ function handMenu(actor, hand, anchor) {
   if ( kind === "empty" ) return pickObject(actor, hand, anchor);
   const entries = [];
   if ( kind === "weapon" ) {
-    entries.push({ label: t("Menu.Attack"), icon: "fa-crosshairs", callback: event => attackWith(actor, item, event) });
+    // A firearm with a single target: the firing modes and the number of bullets, as on the map.
+    const target = (game.user.targets.size === 1) ? game.user.targets.first() : null;
+    if ( target && item.system.properties?.rngd ) entries.push(...weaponEntries(actor, item, target));
+    else entries.push({ label: t("Menu.Attack"), icon: "fa-crosshairs", callback: event => attackWith(actor, item, event) });
     if ( ammoOf(item) ) entries.push({ label: t("Menu.Reload"), icon: "fa-rotate", callback: () => item.system.reload() });
     // Always offered for a firearm: the system's initiative counts a gun that is out.
     if ( item.system.properties?.rngd ) {

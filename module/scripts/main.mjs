@@ -10,6 +10,7 @@ import { registerSettings } from "./settings.mjs";
 import { registerSettingsMenu } from "./ui/settings-window.mjs";
 import { registerLightHooks } from "./data/lights.mjs";
 import { registerCombatHooks } from "./data/combat.mjs";
+import { registerManeuverSocket } from "./data/maneuver.mjs";
 import { installMotion } from "./move/motion.mjs";
 import { registerRevealSocket } from "./sanity/reveal.mjs";
 import { registerSanControls, registerSanRoll } from "./sanity/san-roll.mjs";
@@ -53,6 +54,7 @@ Hooks.once("ready", () => {
   mountCombatHud();
   registerGroundMenu();
   registerCombatHooks();
+  registerManeuverSocket();
   registerRevealSocket();
   registerSanRoll();
   registerTrauma();

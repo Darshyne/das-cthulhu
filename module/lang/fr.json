@@ -271,5 +271,15 @@
   "DASC.Zoom.LeavesHint": "S'efface en fondu entre ces deux zooms, plus près. Vide : reste jusqu'au zoom le plus proche.",
   "DASC.Zoom.Fixed": "Taille fixe à l'écran",
   "DASC.Zoom.FixedHint": "L'épingle garde la même taille à l'écran à tous les zooms ; sa taille d'icône compte alors en pixels de l'écran.",
-  "DASC.Zoom.ClosedHint": "Zone fermée aux joueurs : cache cette tuile avec l'œil (clic droit sur la tuile). Ils peuvent toujours zoomer, mais la carte ne gagne aucun détail ici, et les épingles de la zone qui apparaissent de près restent absentes. Rouvre l'œil pour activer la zone."
+  "DASC.Zoom.ClosedHint": "Zone fermée aux joueurs : cache cette tuile avec l'œil (clic droit sur la tuile). Ils peuvent toujours zoomer, mais la carte ne gagne aucun détail ici, et les épingles de la zone qui apparaissent de près restent absentes. Rouvre l'œil pour activer la zone.",
+  "DASC.Menu.Bullets": "{bullets} balles",
+  "DASC.Menu.BulletsInVolleys": "Balles : {bullets} · volées : {volleys}",
+  "DASC.Menu.Fewer": "Moins de balles",
+  "DASC.Menu.More": "Plus de balles",
+  "DASC.Warn.ShotsStopped": "Tirs placés sur la carte : {done} sur {wanted}. La carte n'en accepte pas davantage.",
+  "DASC.Maneuver.Ask": "{attacker} tente une manœuvre contre {target}.",
+  "DASC.Maneuver.FightBackWith": "Riposte : {name}",
+  "DASC.Maneuver.Waiting": "Manœuvre annoncée : réponse de {name} attendue.",
+  "DASC.Maneuver.TooBig": "{name} est bien trop massif : d'après les règles, aucune manœuvre n'est possible.",
+  "DASC.Maneuver.Anyway": "Tenter quand même"
 }

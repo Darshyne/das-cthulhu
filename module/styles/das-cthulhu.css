@@ -191,6 +191,15 @@
 .dasc-menu .rows button i { width: 18px; text-align: center; font-size: 12px; opacity: .8; }
 .dasc-menu .rows button img { width: 20px; height: 20px; border: 0; border-radius: 50%; object-fit: cover; }
 .dasc-menu .rows button span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A row with a number to set (bullets): − n +, beside the row's own button. */
+.dasc-menu .counted { display: flex; align-items: center; gap: 4px; }
+.dasc-menu .rows .counted > button { flex: 1; min-width: 0; }
+.dasc-menu .stepper { display: flex; align-items: center; flex: none; padding-right: 4px; }
+.dasc-menu .stepper b { min-width: 20px; text-align: center; font-size: 13px; }
+.dasc-menu .rows .stepper button { width: 22px; padding: 5px 0; justify-content: center; }
+.dasc-menu .rows .stepper button i { width: auto; font-size: 10px; }
+.dasc-menu .rows .stepper button:disabled { opacity: .25; pointer-events: none; }
+.dasc-maneuver .form-footer { flex-direction: column; }
 
 /* ---------- Settings window: Foundry's own form styles, tabs on the left ---------- */
 /* The window never grows past the screen: the tab's settings scroll, the tab list and the buttons stay in view. */
