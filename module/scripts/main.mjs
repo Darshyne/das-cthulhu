@@ -18,6 +18,7 @@ import { registerAutoLoss } from "./sanity/auto-loss.mjs";
 import { registerBoutExpiry } from "./sanity/bout.mjs";
 import { clearHallucination, disguise, registerIllusions, removeDisguise, showOnlyTo } from "./illusion/illusion.mjs";
 import { registerTokenMenu } from "./ui/token-menu.mjs";
+import { registerMapZoom } from "./zoom/map-zoom.mjs";
 
 let pending = null;
 
@@ -42,7 +43,7 @@ Hooks.once("init", () => {
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows
   });
   registerSettingsMenu();
-  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); registerSanControls(); registerIllusions(); }
+  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); registerSanControls(); registerIllusions(); registerMapZoom(); }
 });
 
 Hooks.once("ready", () => {

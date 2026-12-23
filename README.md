@@ -34,6 +34,11 @@ No figures on screen: this is a game of mood first.
 - **Private message** — always from the Keeper (signed like the sanity rolls): a whisper card in the chat and a
   full-screen card, to the players of that investigator, or to the investigators the Keeper ticks for any other token.
 - **Keeper** — right-click a portrait (central or party frame) to set hit points and sanity through the system.
+- **Map that changes with the zoom** — a tile or a journal pin can fade in at one zoom and out at another, set in its
+  own window; a pin can also keep the same size on screen. Hide a detailed
+  tile with the core's eye and the place is closed to the players: they still zoom, the detail does not change. Lay a
+  detailed plan over a wide map and it appears as the view comes down. In the scene's settings, FXMaster's clouds part
+  and two ambient sounds (from afar, up close) cross-fade with the zoom. Each player's own camera drives what they see.
 - **Players' macro bar hidden** by default (Keeper's setting); a "DAS · Cthulhu" button sits in the sidebar's
   Settings tab.
 - **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Map; what the Keeper sets
