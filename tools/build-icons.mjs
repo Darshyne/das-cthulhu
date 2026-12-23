@@ -2,16 +2,17 @@
 // (module/scripts/data/icon-files.mjs). A picture is named after what it shows: art/icons/weapons/auto-45.png.
 // A picture painted on flat black is cut out (the black around the object becomes transparent); one that already has
 // transparency, or a real background, is kept as it is. Then: square around the object (long guns: around its middle,
-// see LONGGUN_CROPS; after changing a framing, run with --all), 256 px, WebP.
+// see LONGGUN_CROPS and MELEE_CROPS; after changing a framing, run with --all), 256 px, WebP.
 // Needs ffmpeg and ffprobe on the PATH. Usage: node tools/build-icons.mjs [--all]
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { HANDGUN_ICONS, LONGGUN_CROPS, LONGGUN_ICONS } from "../module/scripts/data/icons.mjs";
+import { HANDGUN_ICONS, LONGGUN_CROPS, LONGGUN_ICONS, MELEE_CROPS, MELEE_ICONS } from "../module/scripts/data/icons.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS } };
+const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS, ...MELEE_ICONS } };
+const CROPS = { ...LONGGUN_CROPS, ...MELEE_CROPS };
 const SIZE = 256;
 const all = process.argv.includes("--all");
 const BIG = { maxBuffer: 1 << 29 };
@@ -135,7 +136,7 @@ for ( const [family, known] of Object.entries(FAMILIES) ) {
     if ( !(key in known) ) { console.warn(`? ${family}/${name}: unknown name, left aside`); continue; }
     const source = join(from, name), target = join(to, `${key}.webp`);
     if ( !all && existsSync(target) && (statSync(target).mtimeMs >= statSync(source).mtimeMs) ) continue;
-    const cut = convert(source, target, LONGGUN_CROPS[key]);
+    const cut = convert(source, target, CROPS[key]);
     console.log(`+ ${family}/${key}.webp${cut ? " (black background cut out)" : ""}`);
     converted++;
   }

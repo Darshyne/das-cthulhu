@@ -1,5 +1,5 @@
 // Period pictures in place of the system's stock icons. The item keeps its own picture in its data: only what is shown
-// changes, and only while the item still wears a stock icon. Handguns, then long guns.
+// changes, and only while the item still wears a stock icon. Handguns, long guns, then melee weapons.
 // The first half has no Foundry global (tools/build-icons.mjs and the node checks read it).
 import { MODULE_ID } from "../constants.mjs";
 import { weaponKind } from "../fx/weapon-kind.mjs";
@@ -45,6 +45,30 @@ export const LONGGUN_CROPS = Object.fromEntries(Object.keys(LONGGUN_ICONS).map(k
 // Where the telling part is off the middle: the pump's forend, the Thompson's drum.
 LONGGUN_CROPS["pump-shotgun"].at = [0.45, 0.45];
 LONGGUN_CROPS["thompson"].at = [0.42, 0.47];
+
+/** Every melee weapon picture, after the weapon list of the system. */
+export const MELEE_ICONS = {
+  "knife-small": "switchblade, razor",
+  "knife-medium": "kitchen or hunting knife, dagger",
+  "knife-large": "machete",
+  "hatchet": "hatchet",
+  "wood-axe": "wood or fire axe",
+  "blackjack": "leather blackjack",
+  "club-small": "nightstick",
+  "club-large": "baseball bat, poker, crowbar",
+  "brass-knuckles": "brass knuckles",
+  "sword-light": "sword cane, foil",
+  "sword-heavy": "cavalry sabre",
+  "whip": "bullwhip"
+};
+
+/** The long ones are framed on their telling end (business end upper left, grip lower right). */
+export const MELEE_CROPS = {
+  "wood-axe": { zoom: 0.6, at: [0.32, 0.32] },
+  "club-large": { zoom: 0.65, at: [0.36, 0.36] },
+  "sword-light": { zoom: 0.55, at: [0.7, 0.7] },
+  "sword-heavy": { zoom: 0.55, at: [0.7, 0.7] }
+};
 
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const named = (list, text) => list.find(([, test]) => test.test(text))?.[0] ?? null;
@@ -138,6 +162,32 @@ export function longGunKeys(name, id = "", skill = null, properties = {}) {
   return family ? LONG_FALLBACKS[family] : [];
 }
 
+// Melee weapons, by name, the first that matches: "sword cane" before "sword", "small club" before "club".
+const NOT_MELEE = /taser|electri|tentac|neuro|enchant/;
+const GUN_SKILL = /firearm|armes? a feu|a distance|hand ?gun|rifle|shotgun|fusil|submachine|mitraill/;
+const MELEE = [
+  ["brass-knuckles", /brass knuckles|knuckle ?duster|poing americain/],
+  ["blackjack", /black ?jack|\bcosh\b|life-?preserver|matraque de poche|casse-?tete/],
+  ["club-small", /nightstick|small club|club, small|gourdin, petit|petit gourdin|matraque/],
+  ["club-large", /\bclub\b|gourdin|cudgel|baseball|cricket|\bbatte\b|\bpoker\b|tisonnier|crowbar|pied[- ]de[- ]biche/],
+  ["whip", /\b(bull)?whip\b|\bfouet\b/],
+  ["hatchet", /hatchet|hachette|sickle|faucille|tomahawk/],
+  ["wood-axe", /\baxe\b|\bhache\b/],
+  ["knife-large", /machete|machette|bowie|large knife|knife, large|grand couteau|couteau, grand/],
+  ["knife-small", /switch ?blade|cran d.arret|small knife|knife, small|petit couteau|couteau, petit|canif|razor|rasoir/],
+  ["knife-medium", /knife|couteau|dagger|\bdague\b|poignard|\bdirk\b|cleaver|hachoir/],
+  ["sword-light", /sword cane|canne[- ](a )?epee|\bfoil\b|fleuret|rapier|sword, light|epee, legere/],
+  ["sword-heavy", /sword|\bepee\b|sab(re|er)\b|katana/]
+];
+
+/** The pictures that suit a melee weapon: its own, or none. Same parameters as handgunKeys. */
+export function meleeKeys(name, id = "", skill = "") {
+  const text = `${plain(name)} ${plain(id)}`;
+  if ( NOT_MELEE.test(text) || GUN_SKILL.test(plain(skill)) ) return [];
+  const key = named(MELEE, text);
+  return key ? [key] : [];
+}
+
 /** A stock icon: none, Foundry's own library, the system's, or a pictogram. A picture the Keeper chose is left alone. */
 export const isStock = src => !src || /^\/?(icons|systems)\//.test(src) || /\.svg(\?|$)/i.test(src);
 
@@ -155,13 +205,16 @@ function pictureKeys(item) {
   const name = item._source?.name ?? item.name;
   const id = item.flags?.CoC7?.cocidFlag?.id;
   const skill = mainSkill(item);
-  const hand = handgunKeys(name, id, skill ? `${skill.name} ${skill.flags?.CoC7?.cocidFlag?.id ?? ""}` : "");
-  return hand.length ? hand : longGunKeys(name, id, skill, item._source?.system?.properties);
+  const hint = skill ? `${skill.name} ${skill.flags?.CoC7?.cocidFlag?.id ?? ""}` : "";
+  const hand = handgunKeys(name, id, hint);
+  if ( hand.length ) return hand;
+  const long = longGunKeys(name, id, skill, item._source?.system?.properties);
+  return long.length ? long : meleeKeys(name, id, hint);
 }
 
 /**
  * The picture shown for an item, or null to leave its own.
- * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS or LONGGUN_ICONS, or the path of any picture.
+ * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS or MELEE_ICONS, or the path of any picture.
  * @param {Item} item
  * @param {{weapons: string[]}} [files]
  * @returns {string|null}

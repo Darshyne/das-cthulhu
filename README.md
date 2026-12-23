@@ -61,7 +61,7 @@ No figures on screen: this is a game of mood first.
   Settings tab.
 - **Period icons** — a weapon still wearing a stock icon (Foundry's library, the system's, a pictogram) shows a picture
   of its own model wherever it appears: sheets, chat cards, hands, menus. Recognised by CoC ID, then by name in English or
-  French, and by its skill. Handguns and long guns (a long gun's icon shows its middle only). Nothing is written in the item, a picture chosen by the Keeper is
+  French, and by its skill. Handguns, long guns and melee weapons (a long one's icon shows its telling part only). Nothing is written in the item, a picture chosen by the Keeper is
   never replaced, and one setting turns it all off.
 - **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Shots, Map…; what the Keeper sets
   for the whole table, and what each player sets for their own machine.
@@ -90,7 +90,7 @@ What is missing is simply not played. No file of these packs is included here.
 - A weapon can choose its picture in `flags.das-cthulhu.icon`: `"none"` (never replaced), a name of the list in
   `scripts/data/icons.mjs` (`"luger-p08"`, `"lever-action"`, even over a picture of its own), or the path of any picture.
 - New pictures: drop them in `art/icons/weapons/` under the name of what they show (`auto-45.png`…), then run
-  `node tools/build-icons.mjs` (needs ffmpeg; `--all` after changing a long gun's framing in `LONGGUN_CROPS`): a picture painted on flat black is cut out, one that already has
+  `node tools/build-icons.mjs` (needs ffmpeg; `--all` after changing a long gun's or blade's framing in `LONGGUN_CROPS` / `MELEE_CROPS`): a picture painted on flat black is cut out, one that already has
   transparency is kept as it is; then square around the object, 256 px, WebP, and the list the module reads.
 - The hook `das-cthulhu.shot` is called on each client for every bullet or dry click it plays.
 - Hands are stored on the actor (`flags.das-cthulhu.hands`).
