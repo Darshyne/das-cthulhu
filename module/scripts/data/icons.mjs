@@ -85,7 +85,8 @@ export const LIGHT_ICONS = {
 /** The picture of a light source, or none. A lighter is lit like a match but is not one. */
 export function lightKeys(item) {
   const id = lightOf(item)?.id;
-  if ( !(id in LIGHT_ICONS) || ((id === "match") && /briquet|lighter/.test(plain(item.name))) ) return [];
+  if ( !(id in LIGHT_ICONS) || ((id === "match") && /briquet|lighter/.test(plain(item.name)))
+    || ((id === "candle") && /rituel|ritual|noire|black/.test(plain(item.name))) ) return [];
   return [id];
 }
 
@@ -102,6 +103,7 @@ export const OTHER_ICONS = {
   "lewis-gun": "Lewis light machine gun",
   "vickers": "Vickers heavy machine gun",
   "bar": "Browning automatic rifle M1918",
+  "ritual-dagger": "sacrificial dagger",
   "dynamite": "sticks of dynamite",
   "molotov": "petrol bomb",
   "grenade": "hand grenade",
@@ -138,7 +140,28 @@ export const GEAR_ICONS = {
   "dynamite": "sticks of dynamite",
   "molotov": "petrol bomb",
   "grenade": "hand grenade",
-  "fuel-can": "can of petrol"
+  "fuel-can": "can of petrol",
+  // Ammunition.
+  "pistol-ammo": "handgun cartridges",
+  "rifle-ammo": "rifle cartridges",
+  "shotgun-shells": "shotgun shells",
+  "magazine": "box magazine, clip",
+  "drum-magazine": "drum magazine",
+  "arrows": "arrows, bolts",
+  // Everyday things.
+  "cigarettes": "cigarette case",
+  "flask": "hip flask, liquor",
+  "food": "food, rations",
+  "wallet": "wallet, banknotes",
+  "jewel": "jewellery",
+  "toolkit": "tool kit",
+  // Occult things.
+  "idol": "stone idol",
+  "amulet": "amulet, talisman",
+  "ritual-candles": "black ritual candles",
+  "ritual-dagger": "sacrificial dagger",
+  "scroll": "scroll, parchment",
+  "strange-vial": "strange vial"
 };
 
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -267,9 +290,12 @@ const EXPLOSIVES = [
   ["fuel-can", /jerry ?can|(gas|gasoline|petrol|fuel) can|bidon d.essence|^essence$/]
 ];
 
+const RITUAL_DAGGER = ["ritual-dagger", /(ritual|sacrificial) (dagger|knife)|(dague|couteau|poignard) (rituel(le)?|sacrificiel(le)?|ceremoniel(le)?)|athame/];
+
 // By name alone: their skills ("ranged combat", "throw") say nothing of the picture.
 const OTHER = [
   ...EXPLOSIVES,
+  RITUAL_DAGGER,
   ["lewis-gun", /\blewis\b/],
   ["vickers", /vickers/],
   ["bar", /browning auto(matic)? rifle|\bm1918\b|fusil[- ]mitrailleur/],
@@ -296,6 +322,24 @@ export function otherKeys(name, id = "") {
 // By name, the first that matches: a newspaper before a diary ("journal").
 const GEAR = [
   ...EXPLOSIVES,
+  RITUAL_DAGGER,
+  ["ritual-candles", /(ritual|black) candles?|bougies? (rituelles?|noires?)/],
+  ["idol", /\bidols?\b|\bidoles?\b|statuette|figurine/],
+  ["amulet", /amulet|talisman|medaillon|elder sign|signe des anciens/],
+  ["scroll", /\bscrolls?\b|parchemin|parchment/],
+  ["strange-vial", /\bfioles?\b|\bpotions?\b|strange (vial|liquid)/],
+  ["drum-magazine", /drum magazine|chargeur (camembert|tambour|a tambour)/],
+  ["magazine", /\bchargeurs?\b|(pistol|rifle|spare|ammo) magazine|\bclips? of\b|stripper clip/],
+  ["shotgun-shells", /shotgun (shells?|cartridges?|ammo)|cartouches? (de chasse|de fusil de chasse|calibre)|chevrotines?/],
+  ["rifle-ammo", /rifle (rounds?|cartridges?|ammo)|cartouches? de (fusil|carabine)/],
+  ["arrows", /\barrows?\b|\bfleches?\b|crossbow bolts?|carreaux? d.arbalete/],
+  ["pistol-ammo", /\bammo\b|ammunition|munitions?\b|cartridges?\b|cartouches?\b|\bbullets?\b|\bballes?\b(?! de (tennis|golf|baseball|football))/],
+  ["cigarettes", /cigarettes?\b|cigars?\b|cigares?\b|\btabac\b|tobacco/],
+  ["flask", /\bflasks?\b|flasque|whisk(e)?y|bourbon|\bbrandy\b|\brh?um\b|\balcool\b|liquor|cognac/],
+  ["food", /\bfood\b|\brations?\b|nourriture|\bvivres\b|provisions|sandwich|conserves?\b/],
+  ["wallet", /\bwallet\b|portefeuille|billets? de banque|liasse|\bcash\b/],
+  ["jewel", /jewel|bijou|necklace|\bcollier\b|\brings?\b|\bbague\b|pendant\b|pendentif|\bbroche\b|brooch/],
+  ["toolkit", /tool ?(kit|box|bag)\b|\btools\b|\boutils\b/],
   ["newspaper", /newspaper|coupure|gazette|clipping|journal (local|de presse)/],
   ["journal", /diary|notebook|carnet|\bjournal\b|calepin/],
   ["letter", /\bletters?\b|\blettres?\b|courrier|telegram|telegramme|\bdocuments?\b/],
