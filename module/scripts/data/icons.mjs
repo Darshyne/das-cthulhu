@@ -16,7 +16,7 @@ export const HANDGUN_ICONS = {
   "auto-32": ".32 or 7.65 mm automatic",
   "auto-38": ".38 automatic",
   "auto-45": ".45 automatic",
-  "auto-9mm": "9 mm automatic of today",
+  "auto-9mm": "9 mm automatic (Steyr M1912)",
   "luger-p08": "Luger P08",
   "mauser-c96": "Mauser C96",
   "revolver-32": ".32 or 7.65 mm revolver",
@@ -24,7 +24,7 @@ export const HANDGUN_ICONS = {
   "revolver-41": ".41 revolver",
   "revolver-45": ".45 revolver",
   "revolver-357": ".357 Magnum revolver",
-  "revolver-44": ".44 Magnum revolver",
+  "revolver-44": ".44 revolver (S&W Triple Lock)",
   "flintlock": "flintlock pistol"
 };
 
