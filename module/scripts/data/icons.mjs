@@ -89,6 +89,21 @@ export function lightKeys(item) {
   return [id];
 }
 
+/** Thrown and odd weapons, and machine guns. */
+export const OTHER_ICONS = {
+  "bow": "hunting bow",
+  "crossbow": "crossbow",
+  "spear": "spear, held or thrown",
+  "rock": "stone to throw",
+  "garrote": "garrote",
+  "shuriken": "throwing star",
+  "nunchaku": "nunchaku",
+  "torch": "burning torch",
+  "lewis-gun": "Lewis light machine gun",
+  "vickers": "Vickers heavy machine gun",
+  "bar": "Browning automatic rifle M1918"
+};
+
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const named = (list, text) => list.find(([, test]) => test.test(text))?.[0] ?? null;
 
@@ -207,6 +222,31 @@ export function meleeKeys(name, id = "", skill = "") {
   return key ? [key] : [];
 }
 
+// By name alone: their skills ("ranged combat", "throw") say nothing of the picture.
+const OTHER = [
+  ["lewis-gun", /\blewis\b/],
+  ["vickers", /vickers/],
+  ["bar", /browning auto(matic)? rifle|\bm1918\b|fusil[- ]mitrailleur/],
+  ["vickers", /(?<!sub[- ]?)machine[- ]?guns?\b|mitrailleuse/],
+  ["crossbow", /crossbow|arbalete/],
+  ["bow", /\b(long)?bows?\b|\barc\b/],
+  ["spear", /\bspear|javelot|javelin|\blance\b(?!-)/],
+  ["rock", /\brocks?\b|(?<!lance-)\bpierre\b|caillou/],
+  ["garrote", /garrott?e|\bgarrot\b/],
+  ["shuriken", /shuriken/],
+  ["nunchaku", /nunchak/],
+  ["torch", /burning torch|torche enflammee|^torche\b|flambeau/]
+];
+const NOT_OTHER = /enchant|electri|lampe|electric/;
+
+/** The picture of a thrown or odd weapon, or of a machine gun; none otherwise. */
+export function otherKeys(name, id = "") {
+  const text = plain(name);
+  if ( NOT_OTHER.test(text) ) return [];
+  const key = named(OTHER, text) ?? named(OTHER, plain(id));
+  return key ? [key] : [];
+}
+
 /** A stock icon: none, Foundry's own library, the system's, or a pictogram. A picture the Keeper chose is left alone. */
 export const isStock = src => !src || /^\/?(icons|systems)\//.test(src) || /\.svg(\?|$)/i.test(src);
 
@@ -226,6 +266,8 @@ function pictureKeys(item) {
   const skill = mainSkill(item);
   const system = item._source?.system ?? item.system;
   if ( isFists({ type: item.type, name, system, flags: item.flags }) ) return ["fist"];
+  const other = otherKeys(name, id);
+  if ( other.length ) return other;
   const hint = skill ? `${skill.name} ${skill.flags?.CoC7?.cocidFlag?.id ?? ""}` : "";
   const hand = handgunKeys(name, id, hint);
   if ( hand.length ) return hand;
@@ -235,7 +277,7 @@ function pictureKeys(item) {
 
 /**
  * The picture shown for an item, or null to leave its own.
- * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS or LIGHT_ICONS, or the path of any picture.
+ * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS, OTHER_ICONS or LIGHT_ICONS, or the path of any picture.
  * @param {Item} item
  * @param {{weapons: string[], lights?: string[]}} [files]
  * @returns {string|null}
