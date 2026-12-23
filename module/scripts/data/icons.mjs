@@ -101,7 +101,11 @@ export const OTHER_ICONS = {
   "torch": "burning torch",
   "lewis-gun": "Lewis light machine gun",
   "vickers": "Vickers heavy machine gun",
-  "bar": "Browning automatic rifle M1918"
+  "bar": "Browning automatic rifle M1918",
+  "dynamite": "sticks of dynamite",
+  "molotov": "petrol bomb",
+  "grenade": "hand grenade",
+  "fuel-can": "can of petrol"
 };
 
 /** Investigation gear and documents. */
@@ -129,7 +133,12 @@ export const GEAR_ICONS = {
   "pills": "medicine, pills",
   "vial": "chloroform, ether, laudanum",
   "thermometer": "medical thermometer",
-  "crutch": "crutch"
+  "crutch": "crutch",
+  // The explosives again: on a sheet they are often plain objects.
+  "dynamite": "sticks of dynamite",
+  "molotov": "petrol bomb",
+  "grenade": "hand grenade",
+  "fuel-can": "can of petrol"
 };
 
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -250,8 +259,17 @@ export function meleeKeys(name, id = "", skill = "") {
   return key ? [key] : [];
 }
 
+// Explosives, shared by weapons and objects.
+const EXPLOSIVES = [
+  ["molotov", /molotov/],
+  ["dynamite", /dynamite|\btnt\b/],
+  ["grenade", /(?<!lance-)\bgrenades?\b(?! launcher)/],
+  ["fuel-can", /jerry ?can|(gas|gasoline|petrol|fuel) can|bidon d.essence|^essence$/]
+];
+
 // By name alone: their skills ("ranged combat", "throw") say nothing of the picture.
 const OTHER = [
+  ...EXPLOSIVES,
   ["lewis-gun", /\blewis\b/],
   ["vickers", /vickers/],
   ["bar", /browning auto(matic)? rifle|\bm1918\b|fusil[- ]mitrailleur/],
@@ -277,6 +295,7 @@ export function otherKeys(name, id = "") {
 
 // By name, the first that matches: a newspaper before a diary ("journal").
 const GEAR = [
+  ...EXPLOSIVES,
   ["newspaper", /newspaper|coupure|gazette|clipping|journal (local|de presse)/],
   ["journal", /diary|notebook|carnet|\bjournal\b|calepin/],
   ["letter", /\bletters?\b|\blettres?\b|courrier|telegram|telegramme|\bdocuments?\b/],
