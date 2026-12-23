@@ -20,6 +20,7 @@ import { registerBoutExpiry } from "./sanity/bout.mjs";
 import { clearHallucination, disguise, registerIllusions, removeDisguise, showOnlyTo } from "./illusion/illusion.mjs";
 import { registerTokenMenu } from "./ui/token-menu.mjs";
 import { registerMapZoom } from "./zoom/map-zoom.mjs";
+import { registerShots } from "./fx/shots.mjs";
 
 let pending = null;
 
@@ -59,6 +60,7 @@ Hooks.once("ready", () => {
   registerSanRoll();
   registerTrauma();
   registerTokenMenu();
+  registerShots();
   if ( isCoC7() ) { registerAutoLoss(); registerBoutExpiry(); }
 
   // Handlers called by Claude through the universal connector (tool call-module-handler).

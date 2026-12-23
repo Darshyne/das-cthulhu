@@ -47,6 +47,11 @@ export const TABS = [
     bool("sanAutoLoss", "world"),
     ...FX_KINDS.flatMap(kind => fxSettings(kind))
   ] },
+  { id: "Shots", icon: "fa-solid fa-gun", settings: [
+    bool("shotAnimations", "client"),
+    bool("shotSounds", "client"),
+    range("shotVolume", "client", 0.8, 0, 1, 0.05)
+  ] },
   { id: "Map", icon: "fa-solid fa-map-location-dot", settings: [
     bool("smoothMovement", "world"),
     bool("groundMenu", "client"),

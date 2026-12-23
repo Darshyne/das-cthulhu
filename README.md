@@ -23,6 +23,12 @@ No figures on screen: this is a game of mood first.
   many bullets leave, within the weapon's rate and what is left in the magazine: the shots are already loaded on the
   card, only its last button remains to fire. The same rows are in a held firearm's right-click menu once a single
   target is set.
+- **Shots seen and heard** (optional modules below) — when the shots of the system's ranged card are rolled, and once the
+  3D dice have settled: muzzle flash, bullet, impact and gunshot, one bullet after the other, on the target when it
+  hits and beside it when it misses. Bursts and full auto fire at the pace of an automatic weapon; a jammed weapon only
+  clicks. The kind of weapon (handgun, rifle, shotgun, submachine gun, machine gun, bow, thrown knife, spear or rock) is
+  read from its skill, then from its name in English or French. Everyone looking at the scene sees the same shot; each
+  player sets sounds, animations and volume for their own machine.
 - **Maneuver** — on the same menu. The defender's player (or the Keeper) chooses Dodge or Fight back, then the
   system's opposed card opens with both sides on it, one penalty die per point of Build the target has above the
   attacker (two at most; from three points a warning says the target is too big). A Keeper must be connected.
@@ -47,7 +53,7 @@ No figures on screen: this is a game of mood first.
   and two ambient sounds (from afar, up close) cross-fade with the zoom. Each player's own camera drives what they see.
 - **Players' macro bar hidden** by default (Keeper's setting); a "DAS · Cthulhu" button sits in the sidebar's
   Settings tab.
-- **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Map; what the Keeper sets
+- **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Shots, Map…; what the Keeper sets
   for the whole table, and what each player sets for their own machine.
 
 ## Install
@@ -55,8 +61,23 @@ No figures on screen: this is a game of mood first.
 Copy or link the `module/` folder into `Data/modules/das-cthulhu`, then enable **DAS · Cthulhu** in a CoC7 world.
 Or install it from this manifest: `https://github.com/Darshyne/das-cthulhu/releases/latest/download/module.json`.
 
+### Optional modules
+
+Nothing is required. For the ranged attacks, install and enable:
+
+- [Sequencer](https://foundryvtt.com/packages/sequencer), which plays the effects: without it nothing is shown or heard;
+- **JB2A**, free or Patreon, for the images (a thrown spear or rock is only drawn with the Patreon version);
+- **PSFX** for the sounds.
+
+What is missing is simply not played. No file of these packs is included here.
+
 ## For authors
 
+- A weapon can choose what it plays in `flags.das-cthulhu.shot`: a kind (`handgun`, `rifle`, `shotgun`, `smg`,
+  `machinegun`, `bow`, `knife`, `spear`, `rock`), `"none"` for silence, or `{ kind, sound, projectile }` where
+  `sound` and `projectile` are Sequencer database names or file paths. From a macro:
+  `item.setFlag("das-cthulhu", "shot", { kind: "rifle", sound: "sounds/my-rifle.ogg" })`.
+- The hook `das-cthulhu.shot` is called on each client for every bullet or dry click it plays.
 - Hands are stored on the actor (`flags.das-cthulhu.hands`).
 - Hallucinations are token flags: `flags.das-cthulhu.seenBy` (actor ids; the token is `hidden`) and
   `flags.das-cthulhu.disguise` (`{ name, img, for }`). From a macro: `game.modules.get("das-cthulhu").api.illusion`

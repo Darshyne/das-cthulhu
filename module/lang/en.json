@@ -281,5 +281,12 @@
   "DASC.Maneuver.FightBackWith": "Fight back: {name}",
   "DASC.Maneuver.Waiting": "Maneuver announced: waiting for {name}'s answer.",
   "DASC.Maneuver.TooBig": "{name} is far too big: by the rules, no maneuver is possible.",
-  "DASC.Maneuver.Anyway": "Try anyway"
+  "DASC.Maneuver.Anyway": "Try anyway",
+  "DASC.Config.Tab.Shots": "Shots",
+  "DASC.Settings.ShotAnimations.Name": "See ranged attacks",
+  "DASC.Settings.ShotAnimations.Hint": "Muzzle flash, bullet and impact on the map, once the dice have settled. Needs the Sequencer and JB2A modules (free or Patreon).",
+  "DASC.Settings.ShotSounds.Name": "Hear ranged attacks",
+  "DASC.Settings.ShotSounds.Hint": "Gunshots, bow, and a dry click when the weapon jams. Needs the Sequencer and PSFX modules.",
+  "DASC.Settings.ShotVolume.Name": "Volume of the shots",
+  "DASC.Settings.ShotVolume.Hint": "On this machine only, on top of Foundry's Interface volume."
 }
