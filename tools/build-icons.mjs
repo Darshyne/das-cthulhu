@@ -1,16 +1,17 @@
 // Turn the pictures of art/icons/<family>/ into the module's icons, then write the list the module reads
 // (module/scripts/data/icon-files.mjs). A picture is named after what it shows: art/icons/weapons/auto-45.png.
 // A picture painted on flat black is cut out (the black around the object becomes transparent); one that already has
-// transparency, or a real background, is kept as it is. Then: square around the object, 256 px, WebP.
+// transparency, or a real background, is kept as it is. Then: square around the object (long guns: around its middle,
+// see LONGGUN_CROPS; after changing a framing, run with --all), 256 px, WebP.
 // Needs ffmpeg and ffprobe on the PATH. Usage: node tools/build-icons.mjs [--all]
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { HANDGUN_ICONS } from "../module/scripts/data/icons.mjs";
+import { HANDGUN_ICONS, LONGGUN_CROPS, LONGGUN_ICONS } from "../module/scripts/data/icons.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FAMILIES = { weapons: HANDGUN_ICONS };
+const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS } };
 const SIZE = 256;
 const all = process.argv.includes("--all");
 const BIG = { maxBuffer: 1 << 29 };
@@ -102,16 +103,21 @@ function cutOut(d, w, h) {
   return { box: boxOf(i => d[i * 4 + 3] > 60), cut: true };
 }
 
-function convert(source, target) {
+function convert(source, target, crop) {
   const [w, h] = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", source])
     .toString().trim().split(",").map(Number);
   const pixels = execFileSync("ffmpeg", ["-loglevel", "error", "-i", source, "-f", "rawvideo", "-pix_fmt", "rgba", "-"], BIG);
   const { box: [x, y, bw, bh], cut } = cutOut(pixels, w, h);
   // A cut-out object gets a square of its own, with a hair of margin; a full picture is cropped to its centre.
   const side = cut || (bw < w) || (bh < h) ? Math.round(Math.max(bw, bh) * 1.03) : Math.min(w, h);
-  const filter = (side >= Math.max(bw, bh))
+  let filter = (side >= Math.max(bw, bh))
     ? `crop=${bw}:${bh}:${x}:${y},pad=${side}:${side}:(ow-iw)/2:(oh-ih)/2:color=0x00000000`
     : `crop=${side}:${side}`;
+  if ( crop ) {
+    const part = Math.min(w, h, Math.round(Math.max(bw, bh) * crop.zoom));
+    const start = (from, length, at, limit) => Math.min(limit - part, Math.max(0, Math.round(from + (length * at) - (part / 2))));
+    filter = `crop=${part}:${part}:${start(x, bw, crop.at[0], w)}:${start(y, bh, crop.at[1], h)}`;
+  }
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${w}x${h}`, "-i", "-",
     "-vf", `${filter},scale=${SIZE}:${SIZE}:flags=lanczos`, "-frames:v", "1", "-c:v", "libwebp", "-quality", "92", "-pix_fmt", "yuva420p", target],
     { ...BIG, input: pixels });
@@ -129,7 +135,7 @@ for ( const [family, known] of Object.entries(FAMILIES) ) {
     if ( !(key in known) ) { console.warn(`? ${family}/${name}: unknown name, left aside`); continue; }
     const source = join(from, name), target = join(to, `${key}.webp`);
     if ( !all && existsSync(target) && (statSync(target).mtimeMs >= statSync(source).mtimeMs) ) continue;
-    const cut = convert(source, target);
+    const cut = convert(source, target, LONGGUN_CROPS[key]);
     console.log(`+ ${family}/${key}.webp${cut ? " (black background cut out)" : ""}`);
     converted++;
   }

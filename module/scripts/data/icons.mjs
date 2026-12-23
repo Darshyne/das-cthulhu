@@ -1,7 +1,8 @@
 // Period pictures in place of the system's stock icons. The item keeps its own picture in its data: only what is shown
-// changes, and only while the item still wears a stock icon. First family: handguns.
+// changes, and only while the item still wears a stock icon. Handguns, then long guns.
 // The first half has no Foundry global (tools/build-icons.mjs and the node checks read it).
 import { MODULE_ID } from "../constants.mjs";
+import { weaponKind } from "../fx/weapon-kind.mjs";
 import { ICON_FILES } from "./icon-files.mjs";
 
 export const ICON_FOLDER = `modules/${MODULE_ID}/assets/icons`;
@@ -26,6 +27,21 @@ export const HANDGUN_ICONS = {
   "revolver-44": ".44 Magnum revolver",
   "flintlock": "flintlock pistol"
 };
+
+/** Every long gun picture, same rules. */
+export const LONGGUN_ICONS = {
+  "lever-action": "lever-action carbine (Winchester 1894)",
+  "bolt-action": "bolt-action rifle",
+  "double-barrel": "double-barrelled shotgun",
+  "pump-shotgun": "pump-action shotgun",
+  "thompson": "Thompson submachine gun"
+};
+
+/**
+ * A long gun whole is a thin line in a small icon: its icon shows the middle of the picture only.
+ * `zoom`: side of the square kept, as a share of the whole gun's; `at`: its centre, as shares of the gun's box.
+ */
+export const LONGGUN_CROPS = Object.fromEntries(Object.keys(LONGGUN_ICONS).map(key => [key, { zoom: 0.5, at: [0.5, 0.5] }]));
 
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const named = (list, text) => list.find(([, test]) => test.test(text))?.[0] ?? null;
@@ -87,21 +103,62 @@ export function handgunKeys(name, id = "", skill = "") {
   return [...new Set([...keys, ...FALLBACKS[family]])];
 }
 
+// Long guns: the kind comes from the rules of the shots (skill, then name), the picture from the name.
+const MODERN = /\bak-?(47|74)\b|\bm-?16\b|\bm4a?1?\b|\bar-?15\b|\bsks\b|galil|\baug\b|assault|assaut|\buzi\b|\bmp ?5\b|ingram|\bmac-?1[01]\b|skorpion/;
+const PUMP = /pompe|pump/;
+const DOUBLE = /elephant|\b2b\b|deux coups|double|juxtapos/;
+const LEVER = /levier|lever|winchester|marlin/;
+const LONG_FALLBACKS = {
+  smg: ["thompson"],
+  pump: ["pump-shotgun", "double-barrel"],
+  double: ["double-barrel", "pump-shotgun"],
+  lever: ["lever-action", "bolt-action"],
+  bolt: ["bolt-action", "lever-action"]
+};
+
+/**
+ * The pictures that suit a long gun, best first; none when the weapon is not one.
+ * @param {string} name              The weapon's name, in French or English.
+ * @param {string} [id]              Its CoC ID.
+ * @param {object|null} [skill]      Its main skill, as far as known: `{ name, flags }`.
+ * @param {object} [properties]      The weapon's properties (shotgun, burn…).
+ * @returns {string[]}
+ */
+export function longGunKeys(name, id = "", skill = null, properties = {}) {
+  const text = `${plain(name)} ${plain(id)}`;
+  if ( MODERN.test(text) ) return [];
+  const kind = weaponKind({ name, system: { properties, skillMain: skill } });
+  let family = null;
+  if ( kind === "smg" ) family = "smg";
+  else if ( kind === "shotgun" ) family = PUMP.test(text) ? "pump" : "double";
+  else if ( kind === "rifle" ) family = DOUBLE.test(text) ? "double" : (LEVER.test(text) ? "lever" : "bolt");
+  return family ? LONG_FALLBACKS[family] : [];
+}
+
 /** A stock icon: none, Foundry's own library, the system's, or a pictogram. A picture the Keeper chose is left alone. */
 export const isStock = src => !src || /^\/?(icons|systems)\//.test(src) || /\.svg(\?|$)/i.test(src);
 
 /* ---------------------------------------- In Foundry ---------------------------------------- */
 
 /** What is known of a weapon's main skill, read from the stored data (ready before the items are prepared). */
-function skillHint(item) {
+function mainSkill(item) {
   const main = item._source?.system?.skill?.main ?? {};
   const skill = main.id ? item.parent?.items?.get(main.id)?._source : null;
-  return skill ? `${skill.name} ${skill.flags?.CoC7?.cocidFlag?.id ?? ""}` : (main.name ?? "");
+  return skill ?? (main.name ? { name: main.name } : null);
+}
+
+/** The pictures that suit an item: a handgun's, else a long gun's. */
+function pictureKeys(item) {
+  const name = item._source?.name ?? item.name;
+  const id = item.flags?.CoC7?.cocidFlag?.id;
+  const skill = mainSkill(item);
+  const hand = handgunKeys(name, id, skill ? `${skill.name} ${skill.flags?.CoC7?.cocidFlag?.id ?? ""}` : "");
+  return hand.length ? hand : longGunKeys(name, id, skill, item._source?.system?.properties);
 }
 
 /**
  * The picture shown for an item, or null to leave its own.
- * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, or the path of any picture.
+ * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS or LONGGUN_ICONS, or the path of any picture.
  * @param {Item} item
  * @param {{weapons: string[]}} [files]
  * @returns {string|null}
@@ -112,7 +169,7 @@ export function iconFor(item, files = ICON_FILES) {
   if ( own === "none" ) return null;
   if ( own && /[/.]/.test(own) ) return own;
   if ( !own && !isStock(item._source?.img) ) return null;
-  const keys = own ? [own] : handgunKeys(item._source?.name ?? item.name, item.flags?.CoC7?.cocidFlag?.id, skillHint(item));
+  const keys = own ? [own] : pictureKeys(item);
   const key = keys.find(k => files.weapons.includes(k));
   return key ? `${ICON_FOLDER}/weapons/${key}.webp` : null;
 }
