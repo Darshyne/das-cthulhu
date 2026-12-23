@@ -1,2 +1,2 @@
 // Written by tools/build-icons.mjs: the pictures present under module/assets/icons, by family. Do not edit by hand.
-export const ICON_FILES = {"weapons":["auto-25","auto-32","auto-45","bolt-action","cz-duo","derringer","double-barrel","lever-action","luger-p08","mauser-c96","pump-shotgun","revolver-32","revolver-38","revolver-45","thompson"]};
+export const ICON_FILES = {"weapons":["auto-25","auto-32","auto-45","blackjack","bolt-action","brass-knuckles","club-large","club-small","cz-duo","derringer","double-barrel","hatchet","knife-large","knife-medium","knife-small","lever-action","luger-p08","mauser-c96","pump-shotgun","revolver-32","revolver-38","revolver-45","sword-heavy","sword-light","thompson","whip","wood-axe"]};

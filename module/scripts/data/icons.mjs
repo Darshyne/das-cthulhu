@@ -65,7 +65,6 @@ export const MELEE_ICONS = {
 /** The long ones are framed on their telling end (business end upper left, grip lower right). */
 export const MELEE_CROPS = {
   "wood-axe": { zoom: 0.6, at: [0.32, 0.32] },
-  "club-large": { zoom: 0.65, at: [0.36, 0.36] },
   "sword-light": { zoom: 0.55, at: [0.7, 0.7] },
   "sword-heavy": { zoom: 0.55, at: [0.7, 0.7] }
 };
