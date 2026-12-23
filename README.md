@@ -22,7 +22,8 @@ No figures on screen: this is a game of mood first.
   burst, full auto) and sets the chosen one on the system's card. For multiple shots and full auto, − and + choose how
   many bullets leave, within the weapon's rate and what is left in the magazine: the shots are already loaded on the
   card, only its last button remains to fire. The same rows are in a held firearm's right-click menu once a single
-  target is set.
+  target is set. The punch is always offered, whatever the hands hold; an investigator or NPC without one on their sheet
+  gets it at the first blow, tied to their own Brawl skill.
 - **Shots seen and heard** (optional modules below) — when the shots of the system's ranged card are rolled, and once the
   3D dice have settled: muzzle flash, bullet, impact and gunshot, one bullet after the other, on the target when it
   hits and beside it when it misses. Bursts and full auto fire at the pace of an automatic weapon; a jammed weapon only

@@ -288,5 +288,6 @@
   "DASC.Settings.ShotSounds.Name": "Entendre les attaques à distance",
   "DASC.Settings.ShotSounds.Hint": "Coups de feu, arc, et un déclic à vide quand l'arme s'enraye. Nécessite les modules Sequencer et PSFX.",
   "DASC.Settings.ShotVolume.Name": "Volume des tirs",
-  "DASC.Settings.ShotVolume.Hint": "Sur ce poste seulement ; il s'ajoute au volume « Interface » de Foundry."
+  "DASC.Settings.ShotVolume.Hint": "Sur ce poste seulement ; il s'ajoute au volume « Interface » de Foundry.",
+  "DASC.Weapon.Punch": "Coup de poing"
 }

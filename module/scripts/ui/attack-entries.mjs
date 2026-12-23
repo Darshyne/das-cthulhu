@@ -2,6 +2,7 @@
 import { t } from "../constants.mjs";
 import { handsOf, kindOf } from "../data/hands.mjs";
 import { attack, bulletChoices, firingModes } from "../data/combat.mjs";
+import { canPunch, fistsOf, isFists, punch } from "../data/fists.mjs";
 import { maneuverSkills, startManeuver } from "../data/maneuver.mjs";
 
 /** One row per firing mode; a mode that takes several bullets lets the player set how many, and the card is filled in. */
@@ -24,11 +25,16 @@ export function weaponEntries(actor, item, target) {
   return alone ? rows : [{ heading: true, label: item.name }, ...rows];
 }
 
-/** Everything the actor can do to this token. Weapons held come first; with empty hands, every weapon of the sheet. */
+/** Everything the actor can do to this token. Weapons held (or every weapon of the sheet), then bare hands. */
 export function attackEntries(actor, target) {
   const held = Object.values(handsOf(actor)).filter(item => kindOf(item) === "weapon");
   const weapons = held.length ? held : actor.items.filter(item => item.type === "weapon").slice(0, 8);
+  const fists = fistsOf(actor);
+  if ( fists && !weapons.some(isFists) ) weapons.push(fists);
   const entries = weapons.flatMap(item => weaponEntries(actor, item, target));
+  if ( !fists && canPunch(actor) ) {
+    entries.push({ label: t("Menu.AttackWith", { name: t("Weapon.Punch") }), icon: "fa-hand-fist", callback: () => punch(actor, target) });
+  }
   const skills = target.actor ? maneuverSkills(actor, held) : [];
   if ( !skills.length ) return entries;
   const row = (skill, label) => ({ label, icon: "fa-people-pulling", callback: () => startManeuver(actor, target.actor, skill) });

@@ -288,5 +288,6 @@
   "DASC.Settings.ShotSounds.Name": "Hear ranged attacks",
   "DASC.Settings.ShotSounds.Hint": "Gunshots, bow, and a dry click when the weapon jams. Needs the Sequencer and PSFX modules.",
   "DASC.Settings.ShotVolume.Name": "Volume of the shots",
-  "DASC.Settings.ShotVolume.Hint": "On this machine only, on top of Foundry's Interface volume."
+  "DASC.Settings.ShotVolume.Hint": "On this machine only, on top of Foundry's Interface volume.",
+  "DASC.Weapon.Punch": "Punch"
 }
