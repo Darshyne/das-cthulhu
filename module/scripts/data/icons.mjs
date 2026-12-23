@@ -4,6 +4,7 @@
 import { MODULE_ID } from "../constants.mjs";
 import { weaponKind } from "../fx/weapon-kind.mjs";
 import { isFists } from "./fists.mjs";
+import { lightOf } from "./lights.mjs";
 import { ICON_FILES } from "./icon-files.mjs";
 
 export const ICON_FOLDER = `modules/${MODULE_ID}/assets/icons`;
@@ -70,6 +71,23 @@ export const MELEE_CROPS = {
   "sword-light": { zoom: 0.55, at: [0.7, 0.7] },
   "sword-heavy": { zoom: 0.55, at: [0.7, 0.7] }
 };
+
+/** Light sources, named after the presets of lights.mjs. */
+export const LIGHT_ICONS = {
+  "flashlight": "electric torch",
+  "lantern": "kerosene storm lantern",
+  "lamp": "oil table lamp",
+  "candle": "candle in its holder",
+  "match": "matchbox",
+  "torch": "flaming torch"
+};
+
+/** The picture of a light source, or none. A lighter is lit like a match but is not one. */
+export function lightKeys(item) {
+  const id = lightOf(item)?.id;
+  if ( !(id in LIGHT_ICONS) || ((id === "match") && /briquet|lighter/.test(plain(item.name))) ) return [];
+  return [id];
+}
 
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const named = (list, text) => list.find(([, test]) => test.test(text))?.[0] ?? null;
@@ -217,20 +235,21 @@ function pictureKeys(item) {
 
 /**
  * The picture shown for an item, or null to leave its own.
- * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS or MELEE_ICONS, or the path of any picture.
+ * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS or LIGHT_ICONS, or the path of any picture.
  * @param {Item} item
- * @param {{weapons: string[]}} [files]
+ * @param {{weapons: string[], lights?: string[]}} [files]
  * @returns {string|null}
  */
 export function iconFor(item, files = ICON_FILES) {
-  if ( item?.type !== "weapon" ) return null;
+  const family = { weapon: "weapons", item: "lights" }[item?.type];
+  if ( !family ) return null;
   const own = item.flags?.[MODULE_ID]?.icon;
   if ( own === "none" ) return null;
   if ( own && /[/.]/.test(own) ) return own;
   if ( !own && !isStock(item._source?.img) ) return null;
-  const keys = own ? [own] : pictureKeys(item);
-  const key = keys.find(k => files.weapons.includes(k));
-  return key ? `${ICON_FOLDER}/weapons/${key}.webp` : null;
+  const keys = own ? [own] : (family === "lights" ? lightKeys(item) : pictureKeys(item));
+  const key = keys.find(k => files[family]?.includes(k));
+  return key ? `${ICON_FOLDER}/${family}/${key}.webp` : null;
 }
 
 let enabled = true;

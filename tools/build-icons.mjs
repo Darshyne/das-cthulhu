@@ -8,10 +8,10 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { HANDGUN_ICONS, LONGGUN_CROPS, LONGGUN_ICONS, MELEE_CROPS, MELEE_ICONS } from "../module/scripts/data/icons.mjs";
+import { HANDGUN_ICONS, LIGHT_ICONS, LONGGUN_CROPS, LONGGUN_ICONS, MELEE_CROPS, MELEE_ICONS } from "../module/scripts/data/icons.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS, ...MELEE_ICONS } };
+const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS, ...MELEE_ICONS }, lights: LIGHT_ICONS };
 const CROPS = { ...LONGGUN_CROPS, ...MELEE_CROPS };
 const SIZE = 256;
 const all = process.argv.includes("--all");
