@@ -50,7 +50,8 @@ LONGGUN_CROPS["thompson"].at = [0.42, 0.47];
 
 /** Every melee weapon picture, after the weapon list of the system. */
 export const MELEE_ICONS = {
-  "knife-small": "switchblade, razor",
+  "knife-small": "switchblade",
+  "straight-razor": "barber's straight razor",
   "knife-medium": "kitchen or hunting knife, dagger",
   "knife-large": "machete",
   "hatchet": "hatchet",
@@ -277,7 +278,8 @@ const MELEE = [
   ["hatchet", /hatchet|hachette|sickle|faucille|tomahawk/],
   ["wood-axe", /\baxe\b|\bhache\b/],
   ["knife-large", /machete|machette|bowie|large knife|knife, large|grand couteau|couteau, grand/],
-  ["knife-small", /switch ?blade|cran d.arret|small knife|knife, small|petit couteau|couteau, petit|canif|razor|rasoir/],
+  ["knife-small", /switch ?blade|cran d.arret|small knife|knife, small|petit couteau|couteau, petit|canif/],
+  ["straight-razor", /razor|rasoir|coupe-?choux?/],
   ["knife-medium", /knife|couteau|dagger|\bdague\b|poignard|\bdirk\b|cleaver|hachoir/],
   ["sword-light", /sword cane|canne[- ](a )?epee|\bfoil\b|fleuret|rapier|sword, light|epee, legere/],
   ["sword-heavy", /sword|\bepee\b|sab(re|er)\b|katana/]
