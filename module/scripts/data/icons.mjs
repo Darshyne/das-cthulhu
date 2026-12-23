@@ -444,12 +444,37 @@ export function iconFor(item, files = ICON_FILES) {
 let enabled = true;
 const readSetting = () => { try { enabled = game.settings.get(MODULE_ID, "periodIcons"); } catch { enabled = true; } };
 
+/** What `iconFor` reads of an item, taken from a compendium index entry. */
+export function indexItem(entry) {
+  const { type, name, img, system = {}, flags = {} } = entry;
+  return { type, name, img, system, flags, _source: { name, img, system }, getFlag: (scope, key) => flags[scope]?.[key] };
+}
+
+/** Beyond name, type and picture: what the choice of a picture looks at. */
+const INDEX_FIELDS = ["system.properties", "system.skill", "system.gains", "system.mythosRating", "system.range.normal.damage",
+  `flags.${MODULE_ID}`, "flags.CoC7.cocidFlag.id"];
+
+/** A compendium lists its index, not prepared items: the same pictures are put on its rows. */
+async function dressCompendium(app, element) {
+  const pack = app.collection;
+  if ( !enabled || (pack?.documentName !== "Item") ) return;
+  const index = await pack.getIndex({ fields: INDEX_FIELDS });
+  for ( const row of element.querySelectorAll("[data-entry-id]") ) {
+    const entry = index.get(row.dataset.entryId);
+    const picture = row.querySelector("img.thumbnail");
+    if ( !entry || !picture ) continue;
+    try { const img = iconFor(indexItem(entry)); if ( img ) picture.src = img; }
+    catch (error) { console.error(`${MODULE_ID} | icon of ${entry.name}`, error); }
+  }
+}
+
 /** Prepare every item again after the setting changed. */
 export function refreshIcons() {
   readSetting();
   for ( const item of game.items ) item.reset();
   for ( const actor of game.actors ) actor.reset();
   for ( const token of canvas?.tokens?.placeables ?? [] ) if ( !token.document.actorLink ) token.actor?.reset();
+  for ( const app of foundry.applications.instances.values() ) if ( app.collection?.documentName === "Item" ) app.render();
 }
 
 /** Call at init, once the settings are registered: items are prepared right after. */
@@ -463,6 +488,9 @@ export function registerIcons() {
     try { const img = iconFor(this); if ( img ) this.img = img; }
     catch (error) { console.error(`${MODULE_ID} | icon of ${this.name}`, error); }
   };
+  Hooks.on("renderCompendium", (app, element) => {
+    dressCompendium(app, element).catch(error => console.error(`${MODULE_ID} | compendium icons`, error));
+  });
   // A sheet saves the picture it shows along with the rest: the shown picture must never be written as the item's own.
   Hooks.on("preUpdateItem", (item, changes) => {
     if ( (changes.img !== undefined) && (changes.img === item.img) && (changes.img !== item._source.img) ) delete changes.img;
