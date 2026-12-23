@@ -121,7 +121,15 @@ export const GEAR_ICONS = {
   "magnifier": "magnifying glass",
   "binoculars": "binoculars",
   "watch": "pocket watch",
-  "handcuffs": "handcuffs"
+  "handcuffs": "handcuffs",
+  "bandages": "bandages",
+  "syringe": "syringe, morphine",
+  "stethoscope": "stethoscope",
+  "surgical-kit": "surgical instruments, scalpel",
+  "pills": "medicine, pills",
+  "vial": "chloroform, ether, laudanum",
+  "thermometer": "medical thermometer",
+  "crutch": "crutch"
 };
 
 const plain = text => String(text ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -276,6 +284,14 @@ const GEAR = [
   ["tome", /\btome\b|grimoire|necronomicon/],
   ["book", /\bbooks?\b|\blivres?\b|manuel|dictionnaire|dictionary/],
   ["first-aid", /first[- ]aid|doctor.?s bag|medical (bag|kit)|trousse (de )?(secours|medecin|medicale|premiers)/],
+  ["surgical-kit", /surgical|chirurgi|scalpel|bistouri/],
+  ["bandages", /bandages?\b|pansements?\b|\bgauze\b|compresses?\b/],
+  ["syringe", /syringe|seringue|morphine/],
+  ["stethoscope", /stethoscope/],
+  ["vial", /chloroform|\bether\b|laudanum/],
+  ["pills", /\bpills?\b|pilules?\b|medicament|\bmedicine\b|comprimes?\b|aspirin/],
+  ["thermometer", /thermometer|thermometre/],
+  ["crutch", /\bcrutch(es)?\b|bequilles?\b/],
   ["lockpicks", /lock ?picks?|crochets? (de )?serrur|rossignols?\b|passe-partout/],
   ["keys", /\bkeys?\b|\bcles?\b|\bclefs?\b|trousseau/],
   ["camera", /\bcamera\b|appareil[- ]photo/],
