@@ -390,3 +390,7 @@ body.dasc-aiming #board { cursor: crosshair !important; }
 @keyframes dasc-aim { 50% { transform: scale(1.12); } }
 @keyframes dasc-aim-closing { from { opacity: .9; transform: scale(1.5); } to { opacity: .9; transform: scale(.2); } }
 @media (prefers-reduced-motion: reduce) { .dasc-aim .ring { animation: none; } }
+
+/* Period icons are cut-out objects: shown whole, resting on the hand's disc or beside a menu row, never cropped round. */
+#dasc-character .hand img[src*="das-cthulhu/assets/icons/"] { width: 54px; height: 54px; border-radius: 0; object-fit: contain; }
+.dasc-menu .rows button img[src*="das-cthulhu/assets/icons/"] { width: 24px; height: 24px; margin: -2px; border-radius: 0; object-fit: contain; }

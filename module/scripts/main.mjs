@@ -22,6 +22,7 @@ import { registerTokenMenu } from "./ui/token-menu.mjs";
 import { registerMapZoom } from "./zoom/map-zoom.mjs";
 import { registerShots } from "./fx/shots.mjs";
 import { registerAim } from "./ui/aim.mjs";
+import { refreshIcons, registerIcons } from "./data/icons.mjs";
 
 let pending = null;
 
@@ -43,9 +44,11 @@ function refresh() {
 Hooks.once("init", () => {
   // Shadows are the Keeper's choice for the whole table; the rest redraws the HUDs.
   registerSettings({
-    "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows
+    "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows,
+    periodIcons: () => { refreshIcons(); refresh(); }
   });
   registerSettingsMenu();
+  if ( isCoC7() ) registerIcons();
   if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); registerSanControls(); registerIllusions(); registerMapZoom(); }
 });
 

@@ -30,7 +30,8 @@ export const TABS = [
     range("partyScale", "client", 1, 0.7, 1.8, 0.1),
     choice("partyFrame", "world", "step", FRAMES, "Frame"),
     bool("combat", "client"),
-    bool("aim", "client")
+    bool("aim", "client"),
+    bool("periodIcons", "world")
   ] },
   { id: "Lights", icon: "fa-solid fa-lightbulb", settings: [
     range("flashlightAngle", "world", 55, 30, 120, 5),

@@ -3,3 +3,5 @@ maquette/
 dist/
 node_modules/
 *.zip
+# Raw pictures the icons are made from (tools/build-icons.mjs): large files, kept out of the repository.
+art/
