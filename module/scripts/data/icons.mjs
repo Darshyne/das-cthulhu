@@ -701,6 +701,50 @@ const CLOTHES = [
 ];
 
 /** The picture of a piece of clothing, by its name. */
+/** Vehicles, by kind: several makes share a picture. */
+export const VEHICLE_ICONS = {
+  "ford-model-t": "Ford Model T",
+  "truck": "light truck",
+  "sedan": "ordinary closed car",
+  "touring-car": "old open touring car",
+  "roadster": "two-seat roadster",
+  "luxury-tourer": "large luxury tourer",
+  "luxury-car": "American prestige car",
+  "limousine": "chauffeur-driven limousine",
+  "motorcycle": "motorcycle",
+  "small-car": "small European car",
+  "european-luxury": "Rolls-Royce",
+  "sports-car": "European sports car",
+  "biplane": "biplane",
+  "balloon": "balloon"
+};
+
+// Tried last, on what the name starts with or on a make: "key of the Ford" and "tent for a car" are no cars.
+const VEHICLES = [
+  ["truck", /^(camion(nette)?|truck|lorry|pick-?up)\b|\b(pick-?up|truck)$|\bmodele? tt\b/],
+  ["motorcycle", /^(moto(cyclette)?|motor ?(cycle|bike))\b|\bmotorcycle$|\bnorton\b|harley[- ]davidson|\bindian (scout|chief)\b/],
+  ["limousine", /^limousine\b|\blimousine$/],
+  ["ford-model-t", /\bford (modele?|model) t\b|\bford t\b/],
+  ["touring-car", /\bbuick (modele? )?(d-?45|1917)|\bbuick\b.*\b191\d\b/],
+  ["luxury-tourer", /\bpackard\b|\bcadillac\b/],
+  ["luxury-car", /pierce-arrow|\bduesenberg\b/],
+  ["european-luxury", /rolls-royce/],
+  ["sports-car", /\bbentley\b|hispano-suiza|\blancia\b|mercedes|\bbugatti\b/],
+  ["small-car", /\bbmw dixi\b|\bcitroen\b|\brenault\b|\baustin (7|seven)\b/],
+  ["roadster", /\broadster\b/],
+  ["sedan", /^(voiture|automobile|auto|car|sedan|berline)$|\bsedan$|\b(chevrolet|pontiac|studebaker|hudson super|oldsmobile|chrysler|dodge|buick)\b|\bford (modele?|model) a\b/],
+  ["biplane", /^(biplan|biplane|avion|aeroplane|airplane)\b|\b(biplane|aeroplane|airplane)$/],
+  ["balloon", /montgolfiere|hot[- ]air balloon/]
+];
+// What belongs to a vehicle, or a ride in one.
+const NOT_VEHICLE = /^(cles?|clefs?|keys?|carte|photo\w*|plan|billet|ticket|roue|pneu|pieces?|permis|manuel|facture)\b|\b(keys?|tickets?|parts?|manual|photo(graph)?|tires?|tyres?)$/;
+
+export function vehicleKeys(name) {
+  const text = plain(name).trim().replace(/\s*\(.*\)$/, "");
+  const key = NOT_VEHICLE.test(text) ? null : named(VEHICLES, text);
+  return key ? [key] : [];
+}
+
 export function clothesKeys(name) {
   const key = named(CLOTHES, plain(name).trim());
   return key ? [key] : [];
@@ -749,9 +793,9 @@ function pictureKeys(item) {
 
 /**
  * The picture shown for an item, or null to leave its own.
- * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS, OTHER_ICONS, LIGHT_ICONS, CLOTHES_ICONS or GEAR_ICONS, or the path of any picture.
+ * `flags.das-cthulhu.icon`: "none" (never), a name of HANDGUN_ICONS, LONGGUN_ICONS, MELEE_ICONS, OTHER_ICONS, LIGHT_ICONS, CLOTHES_ICONS, GEAR_ICONS or VEHICLE_ICONS, or the path of any picture.
  * @param {Item} item
- * @param {{weapons: string[], lights?: string[], clothes?: string[], gear?: string[]}} [files]
+ * @param {{weapons: string[], lights?: string[], clothes?: string[], gear?: string[], vehicles?: string[]}} [files]
  * @returns {string|null}
  */
 export function iconFor(item, files = ICON_FILES) {
@@ -762,12 +806,14 @@ export function iconFor(item, files = ICON_FILES) {
   if ( own && /[/.]/.test(own) ) return own;
   if ( !own && !isStock(item._source?.img) ) return null;
   let keys = own ? [own] : (family === "weapons" ? pictureKeys(item) : (family === "lights" ? lightKeys(item) : []));
-  // An object that is no light, or a book: clothes, else gear.
+  // An object that is no light, or a book: clothes, else gear, else a vehicle.
   if ( (family !== "weapons") && !keys.some(k => files.lights?.includes(k)) ) {
     const name = item._source?.name ?? item.name;
     if ( !own ) keys = (item.type === "item") ? clothesKeys(name) : [];
     family = keys.some(k => files.clothes?.includes(k)) ? "clothes" : "gear";
     if ( !own && (family === "gear") ) keys = gearKeys(name, item.type, item._source?.system ?? item.system);
+    if ( !own && !keys.length && (item.type === "item") ) keys = vehicleKeys(name);
+    if ( (family === "gear") && keys.some(k => files.vehicles?.includes(k)) ) family = "vehicles";
   }
   const key = keys.find(k => files[family]?.includes(k));
   return key ? `${ICON_FOLDER}/${family}/${key}.webp` : null;

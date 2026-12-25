@@ -61,7 +61,7 @@ No figures on screen: this is a game of mood first.
   Settings tab.
 - **Period icons** — a weapon still wearing a stock icon (Foundry's library, the system's, a pictogram) shows a picture
   of its own model wherever it appears: sheets, chat cards, hands, menus. Recognised by CoC ID, then by name in English or
-  French, and by its skill. Handguns, long guns, melee weapons (a long one's icon shows its telling part only), light sources, clothes, books, investigation gear, camping, toilet and medical goods, tools, luggage. Nothing is written in the item, a picture chosen by the Keeper is
+  French, and by its skill. Handguns, long guns, melee weapons (a long one's icon shows its telling part only), light sources, clothes, books, investigation gear, camping, toilet and medical goods, tools, luggage, vehicles. Nothing is written in the item, a picture chosen by the Keeper is
   never replaced, and one setting turns it all off.
 - **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Shots, Map…; what the Keeper sets
   for the whole table, and what each player sets for their own machine.

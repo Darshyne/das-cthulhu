@@ -284,7 +284,7 @@
   "DASC.Maneuver.Anyway": "Try anyway",
   "DASC.Config.Tab.Shots": "Shots",
   "DASC.Settings.PeriodIcons.Name": "Period icons",
-  "DASC.Settings.PeriodIcons.Hint": "A weapon, a light source, a piece of clothing, a book or a piece of gear still wearing a stock icon shows a picture of its own, wherever it appears. The item keeps its own picture: nothing is written in the world.",
+  "DASC.Settings.PeriodIcons.Hint": "A weapon, a light source, a piece of clothing, a book, a piece of gear or a vehicle still wearing a stock icon shows a picture of its own, wherever it appears. The item keeps its own picture: nothing is written in the world.",
   "DASC.Settings.ShotAnimations.Name": "See ranged attacks",
   "DASC.Settings.ShotAnimations.Hint": "Muzzle flash, bullet and impact on the map, once the dice have settled. Needs the Sequencer and JB2A modules (free or Patreon).",
   "DASC.Settings.ShotSounds.Name": "Hear ranged attacks",
