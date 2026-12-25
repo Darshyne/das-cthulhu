@@ -36,7 +36,14 @@ export const LONGGUN_ICONS = {
   "bolt-action": "bolt-action rifle",
   "double-barrel": "double-barrelled shotgun",
   "pump-shotgun": "pump-action shotgun",
-  "thompson": "Thompson submachine gun"
+  "thompson": "Thompson submachine gun",
+  "musket": "flintlock musket",
+  "martini-henry": "Martini-Henry rifle",
+  "elephant-gun": "elephant gun, double rifle",
+  "rifle-22": "light .22 rifle",
+  "single-barrel": "single-barrelled shotgun, broken open",
+  "sawn-off": "sawn-off double-barrelled shotgun",
+  "auto-shotgun": "semi-automatic shotgun (Browning Auto-5)"
 };
 
 /**
@@ -47,6 +54,14 @@ export const LONGGUN_CROPS = Object.fromEntries(Object.keys(LONGGUN_ICONS).map(k
 // Where the telling part is off the middle: the pump's forend, the Thompson's drum.
 LONGGUN_CROPS["pump-shotgun"].at = [0.45, 0.45];
 LONGGUN_CROPS["thompson"].at = [0.42, 0.47];
+LONGGUN_CROPS["musket"].at = [0.4, 0.54];
+LONGGUN_CROPS["martini-henry"].at = [0.53, 0.48];
+LONGGUN_CROPS["elephant-gun"].at = [0.47, 0.46];
+LONGGUN_CROPS["rifle-22"].at = [0.47, 0.47];
+LONGGUN_CROPS["auto-shotgun"].at = [0.53, 0.47];
+// Short enough to be shown nearly whole, or whole.
+LONGGUN_CROPS["single-barrel"] = { zoom: 0.68, at: [0.52, 0.42] };
+delete LONGGUN_CROPS["sawn-off"];
 
 /** Every melee weapon picture, after the weapon list of the system. */
 export const MELEE_ICONS = {
@@ -401,6 +416,20 @@ const MODERN = /\bak-?(47|74)\b|\bm-?16\b|\bm4a?1?\b|\bar-?15\b|\bsks\b|galil|\b
 const PUMP = /pompe|pump/;
 const DOUBLE = /elephant|\b2b\b|deux coups|double|juxtapos/;
 const LEVER = /levier|lever|winchester|marlin/;
+// Long guns with a picture of their own, by kind; the rest take their family's.
+const OWN_LONG = {
+  shotgun: [
+    ["sawn-off", /\bscies?\b|sawed|sawn/],
+    ["single-barrel", /\b(1|un|one) (canon|coup|barrel)\b|\b1[bc]\b|single/],
+    ["auto-shotgun", /semi-?auto|\bauto-?5\b/]
+  ],
+  rifle: [
+    ["musket", /musket|mousquet|brown bess|\bsilex\b|flintlock|pennsylvani|kentucky|springfield \.?58/],
+    ["martini-henry", /martini/],
+    ["elephant-gun", /elephant/],
+    ["rifle-22", /^(?!.*(levier|lever|winchester|marlin)).*\b22\b/]
+  ]
+};
 const LONG_FALLBACKS = {
   smg: ["thompson"],
   pump: ["pump-shotgun", "double-barrel"],
@@ -425,7 +454,9 @@ export function longGunKeys(name, id = "", skill = null, properties = {}) {
   if ( kind === "smg" ) family = "smg";
   else if ( kind === "shotgun" ) family = PUMP.test(text) ? "pump" : "double";
   else if ( kind === "rifle" ) family = DOUBLE.test(text) ? "double" : (LEVER.test(text) ? "lever" : "bolt");
-  return family ? LONG_FALLBACKS[family] : [];
+  if ( !family ) return [];
+  const own = named(OWN_LONG[kind] ?? [], text);
+  return own ? [own, ...LONG_FALLBACKS[family]] : LONG_FALLBACKS[family];
 }
 
 // Melee weapons, by name, the first that matches: "sword cane" before "sword", "small club" before "club".
