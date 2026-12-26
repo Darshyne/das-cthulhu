@@ -291,6 +291,7 @@
   "DASC.Config.Tab.Shots": "Tirs",
   "DASC.Settings.PeriodIcons.Name": "Icônes d'époque",
   "DASC.Settings.PeriodIcons.Hint": "Une arme, une lumière, un vêtement, un livre, un objet d'enquête ou un véhicule qui porte encore une icône d'origine prend une image à elle, partout où elle s'affiche. L'objet garde sa propre image : rien n'est écrit dans le monde.",
+  "DASC.State.Prone": "À terre",
   "DASC.Settings.ConditionIcons.Name": "États gravés",
   "DASC.Settings.ConditionIcons.Hint": "À terre, mourant, folie… : une icône à plat, façon gravure sur bois, remplace celle du système sur les pions, les fiches et le suivi de combat. Un état sans dessin garde son icône d'origine, et rien n'est écrit dans le monde.",
   "DASC.Settings.ChatFonts.Name": "Polices de la fiche dans le chat",

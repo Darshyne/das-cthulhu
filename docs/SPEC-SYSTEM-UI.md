@@ -50,6 +50,8 @@ Les autres feuilles de style suivent la même règle, un fichier par élément :
 - **E6** — Style (décision du MJ, 2026-12-26) : **à plat, une seule couleur** (os, `#D9D4C1`), **taillé comme une gravure sur
   bois** — bords ébréchés, pointes effilées, quelques entailles en coin pour l'ombre. Des emblèmes, pas des scènes. Ni objet
   peint, ni dégradé, ni cercle autour, ni pictogramme moderne.
+- **E7** — En français, « Vulnérable » (*Prone*) se lit **« À terre »** (décision du MJ, 2026-12-26), sur les fiches comme dans la
+  palette du pion, même si un module de traduction remet l'ancien mot. Un effet déjà posé dans le monde garde le nom qu'il avait.
 
 ### Images à faire
 
@@ -60,7 +62,7 @@ Nom du fichier à déposer dans `art/icons/conditions/` : dessin clair sur fond 
 
 | État | Icône actuelle | Fichier | Idée d'image |
 |---|---|---|---|
-| Vulnérable (à terre) | silhouette qui tombe | `prone` | corps qui plonge, tête en bas |
+| À terre (« Vulnérable » dans le système) | silhouette qui tombe | `prone` | corps qui plonge, tête en bas |
 | Inconscient(e) | tête et étoiles | `unconscious` | œil clos sous trois étoiles |
 | Blessure grave | bras en écharpe | `major-wound` | os brisé, noué d'un bandage |
 | Mourant(e) | battement de cœur | `dying` | cœur anatomique fendu, une goutte |

@@ -86,8 +86,23 @@ export function refreshConditions() {
   for ( const app of foundry.applications.instances.values() ) if ( app.document instanceof Actor ) app.render();
 }
 
+/**
+ * The system's French calls a prone character "Vulnérable" on the sheets, and Foundry names the same state itself in the
+ * token's palette. Our word, present in fr.json only, takes both places.
+ */
+function renameStates() {
+  const key = "DASC.State.Prone";
+  if ( !game.i18n.has(key, false) ) return;
+  for ( const id of ["CoC7.Prone", "EFFECT.StatusProne"] ) {
+    foundry.utils.setProperty(game.i18n.translations, id, game.i18n.localize(key));
+  }
+}
+
 /** Call at init, once the settings are registered. */
 export function registerConditions() {
+  // Once every language file is read: a translation module loaded after this one would win over a plain entry of ours.
+  Hooks.once("i18nInit", renameStates);
+
   // The system fills its list of states in its own "setup" hook, registered before this one.
   Hooks.once("setup", dress);
 
