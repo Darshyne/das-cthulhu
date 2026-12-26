@@ -6,7 +6,7 @@ const bool = (key, scope, fallback = true) => ({ key, scope, type: Boolean, defa
 const range = (key, scope, fallback, min, max, step) => ({ key, scope, type: Number, default: fallback, range: { min, max, step } });
 
 /** The art deco frames of the party portraits (styles in das-cthulhu.css, `.f-<id>`). */
-export const FRAMES = ["step", "cut", "arch", "tower", "sun", "chev", "oval", "block"];
+export const FRAMES = ["step", "cut", "arch", "tower", "sun", "chev", "oval", "block", "brass", "tentacles"];
 const choice = (key, scope, fallback, ids, group) => ({ key, scope, type: String, default: fallback,
   choices: Object.fromEntries(ids.map(id => [id, `DASC.${group}.${id}`])) });
 

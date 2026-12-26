@@ -143,6 +143,13 @@
   linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 bottom 0 / 5px 5px no-repeat, linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 bottom 0 / 5px 5px no-repeat,
   var(--dark); }
 #dasc-party .f-block > .b { display: none; }
+/* Painted frames: one picture laid over the portrait, instead of the stacked layers */
+#dasc-party .f-brass > i, #dasc-party .f-tentacles > i { display: none; }
+#dasc-party .f-brass::after, #dasc-party .f-tentacles::after { content: ""; position: absolute; inset: 0; background: center / 100% 100% no-repeat; pointer-events: none; }
+#dasc-party .f-brass::after { background-image: url("../assets/hud/frame-brass.webp"); }
+#dasc-party .f-tentacles::after { background-image: url("../assets/hud/frame-tentacles.webp"); }
+#dasc-party .f-brass > .pic { inset: 6px 5.5px; }
+#dasc-party .f-tentacles > .pic { inset: 6px 7px; }
 /* Wounds rise as on the character HUD: the same sheet of blood, smaller (its surface 10px under the picture's top edge). */
 #dasc-party .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); opacity: min(.78, var(--wounds) * 1000); pointer-events: none; }
 #dasc-party .blood::before { content: ""; position: absolute; left: 50%; top: -10px; width: 102px; height: 83px; transform: translateX(-50%);
