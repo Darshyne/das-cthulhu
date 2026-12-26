@@ -24,9 +24,10 @@ No figures on screen: this is a game of mood first.
   card, only its last button remains to fire. The same rows are in a held firearm's right-click menu once a single
   target is set. The punch is always offered, whatever the hands hold; an investigator or NPC without one on their sheet
   gets it at the first blow, tied to their own Brawl skill; a punch that lost its skill is tied to it again.
-- **Aiming reticle** — a weapon used from the HUD without a target asks for one: click a token on the map. With a firearm
-  that can shoot several times, each further click on the target is one more bullet and Enter validates: the card opens,
-  shots loaded. A click on the empty map attacks without a target. Right-click or Escape gives up; a setting turns the reticle off.
+- **Aiming reticle** — a weapon used from the HUD without a target asks for one: hold the button on a token, a circle fills
+  around the reticle, then the attack leaves. With a firearm that can shoot several times, each short click on the target is
+  one bullet, each short right click takes one back; hold (or press Enter) to fire: the card opens, shots loaded. Held on the
+  empty map, it attacks without a target. Holding the right button or Escape gives up; a setting turns the reticle off.
 - **Weapon without a skill** — an imported weapon may have lost its link to a skill, and the system then opens a card that
   cannot be played. A clear warning names the weapon instead, wherever the attack comes from (HUD, token menu, link, macro).
 - **Target released** — once an attack is rolled (firearm, melee or maneuver, wherever it was opened from), its target is no

@@ -1,7 +1,8 @@
 # Spec — Attaquer depuis le HUD (2026-12-26)
 
 > Statut : **décidée par le MJ le 2026-12-26**.
-> Vérification : banc de test, `coc7/scenarios/das-cthulhu-arme-sans-competence.mjs` (§1) et `das-cthulhu-mains.mjs` (§2, §3).
+> Vérification : banc de test, `coc7/scenarios/das-cthulhu-arme-sans-competence.mjs` (§1), `das-cthulhu-mains.mjs` (§2, §3),
+> `das-cthulhu-reaction.mjs` (§4) et `das-cthulhu-visee.mjs` (§5).
 
 ## 1. Une arme sans compétence
 
@@ -34,7 +35,7 @@ Règles :
 
 ## 3. Attaquer sans cible
 
-- **C1** — Réticule ouvert, un clic sur la carte là où il n'y a aucun pion lance l'attaque sans cible : la carte du système
+- **C1** — Réticule ouvert, un clic maintenu (§5) sur la carte là où il n'y a aucun pion lance l'attaque sans cible : la carte du système
   s'ouvre tout de suite, sans sa question « Continuer sans cible ? », et plus personne n'est ciblé.
 - **C2** — Le réticule le dit, tant qu'aucune cible n'est prise.
 - **C3** — Une fois une première balle placée sur une cible, un clic à côté est ignoré : une main qui glisse ne doit pas
@@ -59,3 +60,23 @@ portrait. Leurs pictogrammes modernes laissent la place à des dessins.
 - **R2** — Le dessin prend la couleur du bouton : os d'ordinaire, celle du choix fait quand une réponse est choisie.
 - **R3** — Il se reconnaît à **24 pixels**, et l'infobulle garde le nom de la réponse.
 - **R4** — La fenêtre qui demande au défenseur sa réponse à une manœuvre porte les mêmes dessins (esquive, rendre les coups).
+
+## 5. Valider l'attaque : le clic maintenu
+
+> Demandé par le MJ, essayé et gardé le 2026-12-26.
+
+- **V1** — Réticule ouvert, garder le bouton gauche appuyé sur un pion remplit un cercle autour du réticule. Plein, l'attaque
+  part : arme à feu, arme de contact ou mains nues. Sur la carte vide, elle part sans cible (C1).
+- **V2** — Un clic bref ne fait jamais partir l'attaque. Sur un pion, il le prend pour cible ; avec une arme qui tire plusieurs
+  fois, chaque clic bref ajoute une balle. Sur la carte vide, il ne fait rien.
+- **V3** — Le tir part avec les balles déjà placées sur ce pion, ou une seule s'il n'y en a pas : maintenir n'en ajoute pas.
+- **V4** — Relâcher avant la fin, ou quitter le pion, vide le cercle : rien ne part, et les balles placées restent. Dès que le
+  cercle a commencé à se remplir, relâcher n'ajoute pas de balle non plus.
+- **V5** — Le cercle commence après 0,2 s, pour ne pas clignoter à chaque clic, et se remplit en 0,6 s.
+- **V6** — Entrée valide toujours, dès qu'une cible est prise. Échap annule tout de suite, même pendant le remplissage.
+- **V7** — Un clic droit bref, n'importe où sur la carte, retire une balle. À la dernière, la cible est relâchée et le réticule
+  reste ouvert. Sans balle ni cible, il ne fait rien.
+- **V8** — Le clic droit maintenu remplit le même cercle, à la même vitesse ; plein, l'attaque est annulée : le réticule se
+  ferme et la cible est relâchée. Relâché avant la fin, rien n'est annulé et aucune balle n'est retirée. Ce cercle garde la
+  couleur os et tourne à l'envers, pour ne pas le confondre avec celui du tir.
+- **V9** — Appuyer sur l'autre bouton pendant un remplissage vide le cercle, sans rien tirer, retirer ni annuler.

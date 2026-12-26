@@ -1,11 +1,14 @@
-// Aiming reticle: a weapon used from the hands HUD without a target first asks for one on the map. One click picks the
-// token and the attack leaves. With a firearm that can shoot several times, each further click on it is one more bullet and
-// Enter fires: no time limit. A click on the empty map attacks without a target. Right-click or Escape gives up.
+// Aiming reticle: a weapon used from the hands HUD without a target first asks for one on the map. A short
+// click picks the token; with a firearm that can shoot several times, each further one is one more bullet. Holding the button
+// fills a circle around the reticle, and the attack leaves once it is full: at the token, or without a target on the empty
+// map. Enter validates too. A short right click takes a bullet back; held, it fills the circle and gives up, as Escape does
+// at once. Rules: docs/SPEC-ARMES.md §3 and §5.
 import { escape, setting, t } from "../constants.mjs";
 import { tokenOf } from "../data/actor.mjs";
 import { attack, attackNobody, bulletChoices, firingModes } from "../data/combat.mjs";
 
-const DOUBLE_CLICK = 500;   // ms
+const CLICK = 200;   // ms: the button released sooner is a click; held longer, the circle starts to fill
+const FILL = 600;    // ms: from the empty circle to the full one
 const MAX_DOTS = 10;
 
 let current = null;
@@ -24,11 +27,15 @@ const hasTarget = token => [...game.user.targets].some(target => target !== toke
 
 const pointAt = event => canvas.canvasCoordinatesFromClient({ x: event.clientX, y: event.clientY });
 
-/** The token to shoot at under the pointer, the topmost first. */
-function tokenAt(event, token) {
-  const point = pointAt(event);
-  return others(token).filter(other => other.bounds.contains(point.x, point.y))
-    .sort((a, b) => (b.document.elevation - a.document.elevation) || (b.document.sort - a.document.sort))[0] ?? null;
+/**
+ * What the attack would aim at under the pointer: the topmost token, null for the empty map, undefined on the attacker.
+ * @param {{clientX: number, clientY: number}} event
+ */
+function aimedAt(event, token) {
+  const { x, y } = pointAt(event);
+  const [top] = others(token).filter(other => other.bounds.contains(x, y))
+    .sort((a, b) => (b.document.elevation - a.document.elevation) || (b.document.sort - a.document.sort));
+  return top ?? (token?.bounds.contains(x, y) ? undefined : null);
 }
 
 /** Should this weapon ask for its target on the map? Not without a map to click on, nor with a target already set. */
@@ -52,6 +59,7 @@ function draw() {
 function close(shoot = false) {
   const aim = current;
   if ( !aim ) return;
+  letGo();
   current = null;
   aim.element.remove();
   aim.listeners.abort();
@@ -76,29 +84,70 @@ function onPick(token) {
   aim.bullets = (aim.target === token) ? Math.min(aim.bullets + 1, aim.most) : 1;
   aim.target = token;
   token.setTarget(true, { releaseOthers: true });
-  if ( aim.most > 1 ) return draw();
-  holdClicks();
-  close(true);
+  draw();
 }
 
-/** The empty map: attack without a target. Once a bullet is aimed at someone, a slip of the hand must not lose it. */
-function onNowhere() {
-  const { actor, item, target } = current;
-  if ( target ) return;
-  holdClicks();
+/** A short right click: one bullet less. With the last one, the target is let go. */
+function takeBack() {
+  const aim = current;
+  if ( !aim.target ) return;
+  aim.bullets--;
+  if ( !aim.bullets ) {
+    aim.target.setTarget(false, { releaseOthers: false });
+    aim.target = null;
+  }
+  draw();
+}
+
+/**
+ * A button goes down: the circle fills around the reticle, and `done` is called once it is full.
+ * @param {Token|null} [at]  What the attack aims at, for the left button.
+ */
+function press(event, done, at) {
+  letGo();
+  const { button, timeStamp: since } = event;
+  current.press = { button, at, since, timer: setTimeout(done, CLICK + FILL) };
+  current.element.classList.add("holding");
+  current.element.classList.toggle("quitting", button === 2);
+}
+
+/** The left button goes down: the attack leaves once the circle is full. */
+function pressToAttack(event) {
+  const at = aimedAt(event, current.token);
+  // The attacker; or a slip of the hand beside the target, which must not lose the bullets already placed.
+  if ( (at === undefined) || (!at && current.target) ) return;
+  press(event, () => validate(at), at);
+}
+
+/** The circle empties: button released, pointer gone elsewhere, or second button pressed. */
+function letGo() {
+  clearTimeout(current?.press?.timer);
+  if ( current ) current.press = null;
+  current?.element.classList.remove("holding", "quitting");
+}
+
+/** The button goes up before the circle is full: only a short click counts, for one bullet more or less. */
+function release(event) {
+  const pressed = current.press;
+  letGo();
+  if ( !pressed || ((event.timeStamp - pressed.since) >= CLICK) ) return;
+  if ( pressed.button === 2 ) takeBack();
+  else if ( pressed.at ) onPick(pressed.at);
+}
+
+/** The circle is full. The token may have moved from under a still pointer meanwhile. */
+function validate(at) {
+  const aim = current, { actor, item } = aim;
+  if ( aimedAt({ clientX: pointer.x, clientY: pointer.y }, aim.token) !== at ) return letGo();
+  if ( at ) {
+    if ( aim.target !== at ) onPick(at);
+    return close(true);
+  }
   close();
   if ( actor.items.has(item.id) ) attackNobody(actor, item);
 }
 
 const swallow = event => { event.preventDefault(); event.stopImmediatePropagation(); };
-
-/** The second half of a double-click, once the attack has left, must not reach Foundry: it would select the target. */
-function holdClicks() {
-  const listeners = new AbortController();
-  window.addEventListener("pointerdown", event => { if ( (event.button === 0) && (event.target?.id === "board") ) swallow(event); },
-    { capture: true, signal: listeners.signal });
-  setTimeout(() => listeners.abort(), DOUBLE_CLICK);
-}
 
 /**
  * Open the reticle for a weapon; the same weapon again closes it.
@@ -111,33 +160,39 @@ export function aimWith(actor, item, fast = false) {
   const element = document.createElement("div");
   element.className = "dasc-aim";
   const most = mostBullets(item);
+  element.style.setProperty("--dasc-click", `${CLICK}ms`);
+  element.style.setProperty("--dasc-fill", `${FILL}ms`);
   element.innerHTML = `<div class="ring"></div><div class="cross"></div>
-    <div class="label">${escape(t("Aim.Target", { name: item.name }))}<div class="bullets"></div>${(most > 1) ? `<small>${escape(t("Aim.Bullets"))}</small>` : ""}<small class="free">${escape(t("Aim.Nobody"))}</small></div>`;
+    <svg class="hold" viewBox="-50 -50 100 100"><circle r="45"/><circle r="45" pathLength="1"/></svg>
+    <div class="label">${escape(t("Aim.Target", { name: item.name }))}<div class="bullets"></div><small>${escape(t((most > 1) ? "Aim.Bullets" : "Aim.Hold"))}</small><small class="free">${escape(t("Aim.Nobody"))}</small><small class="back">${escape(t((most > 1) ? "Aim.Less" : "Aim.Cancel"))}</small></div>`;
   document.body.append(element);
   // Enter must reach the reticle, not a chat message left unfinished.
   document.activeElement?.blur();
   document.body.classList.add("dasc-aiming");
   const listeners = new AbortController();
   const token = tokenOf(actor);
-  current = { actor, item, token, fast, element, listeners, most, bullets: 0, target: null, over: null };
+  current = { actor, item, token, fast, element, listeners, most, bullets: 0, target: null, over: null, press: null };
   const on = (type, handler) => window.addEventListener(type, handler, { capture: true, signal: listeners.signal });
   on("pointermove", event => {
     pointer = { x: event.clientX, y: event.clientY };
-    current.over = (event.target?.id === "board") ? tokenAt(event, token) : null;
+    // A second button pressed while the first is held comes as a move, not as a new press.
+    if ( current.press && (event.buttons !== ((current.press.button === 2) ? 2 : 1)) ) { swallow(event); letGo(); }
+    const at = (event.target?.id === "board") ? aimedAt(event, token) : undefined;
+    current.over = at ?? null;
+    if ( (current.press?.button === 0) && (current.press.at !== at) ) letGo();
     draw();
   });
   on("pointerdown", event => {
     if ( event.target?.id !== "board" ) return;
-    if ( event.button === 2 ) { swallow(event); return close(); }
+    if ( event.button === 2 ) { swallow(event); return press(event, () => close()); }
     if ( event.button !== 0 ) return;
     // Foundry must not select the token, nor release the attacker's.
     swallow(event);
     pointer = { x: event.clientX, y: event.clientY };
-    const picked = tokenAt(event, token);
-    const { x, y } = pointAt(event);
-    if ( picked ) onPick(picked);
-    else if ( !token?.bounds.contains(x, y) ) onNowhere();
+    pressToAttack(event);
   });
+  on("pointerup", release);
+  on("pointercancel", letGo);
   on("keydown", event => {
     if ( event.key === "Escape" ) { swallow(event); close(); }
     else if ( (event.key === "Enter") && current.target && !event.target.closest?.("input, textarea, [contenteditable='true']") ) {

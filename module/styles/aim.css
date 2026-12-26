@@ -9,13 +9,24 @@ body.dasc-aiming #board { cursor: crosshair !important; }
   background: linear-gradient(currentColor, currentColor) 50% 0 / 1.5px 14px, linear-gradient(currentColor, currentColor) 50% 100% / 1.5px 14px,
     linear-gradient(currentColor, currentColor) 0 50% / 14px 1.5px, linear-gradient(currentColor, currentColor) 100% 50% / 14px 1.5px;
   background-repeat: no-repeat; }
-.dasc-aim .label { position: absolute; top: 46px; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; color: #d9d4c1;
+/* Held button: the circle fills, then the attack leaves (--dasc-click, --dasc-fill: aim.mjs). Right button: it gives up. */
+.dasc-aim .hold { display: none; position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; transform: rotate(-90deg);
+  filter: drop-shadow(0 0 2px #000); fill: none; stroke: currentColor; stroke-width: 4px; }
+.dasc-aim .hold circle:first-child { opacity: .25; }
+.dasc-aim .hold circle:last-child { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dasc-aim-hold var(--dasc-fill) linear var(--dasc-click) forwards; }
+.dasc-aim.holding .hold { display: block; animation: dasc-aim-show 0s var(--dasc-click) backwards; }
+.dasc-aim.holding .ring { animation: none; }
+.dasc-aim.quitting { color: #d9d4c1; }
+.dasc-aim.quitting .hold { transform: rotate(-90deg) scaleY(-1); }
+.dasc-aim .label { position: absolute; top: 54px; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; color: #d9d4c1;
   font: italic 14px var(--coc7-font-serif, Lusitana), serif; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
 .dasc-aim .label small { display: block; font-size: 12px; opacity: .8; }
-.dasc-aim.picked .free { display: none; }
+.dasc-aim.picked .free, .dasc-aim:not(.picked) .back { display: none; }
 .dasc-aim .bullets { display: flex; justify-content: center; gap: 4px; margin: 5px 0 3px; }
 .dasc-aim .bullets:empty { display: none; }
 .dasc-aim .bullets i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #d9d4c1; box-shadow: 0 0 3px #000; }
 .dasc-aim .bullets i.on { background: #d9d4c1; }
 @keyframes dasc-aim { 50% { transform: scale(1.12); } }
+@keyframes dasc-aim-hold { to { stroke-dashoffset: 0; } }
+@keyframes dasc-aim-show { from { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .dasc-aim .ring { animation: none; } }

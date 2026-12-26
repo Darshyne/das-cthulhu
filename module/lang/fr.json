@@ -308,10 +308,13 @@
   "DASC.Settings.ShotVolume.Hint": "Sur ce poste seulement ; il s'ajoute au volume « Interface » de Foundry.",
   "DASC.Weapon.Punch": "Coup de poing",
   "DASC.Settings.Aim.Name": "Réticule de visée",
-  "DASC.Settings.Aim.Hint": "Une arme utilisée depuis le HUD sans cible demande d'abord de cliquer sur un pion. Avec une arme à feu, chaque clic sur la cible ajoute une balle et Entrée valide le tir. Un clic sur la carte vide attaque sans cible. Clic droit ou Échap pour renoncer.",
+  "DASC.Settings.Aim.Hint": "Une arme utilisée depuis le HUD sans cible demande d'abord de cliquer sur un pion. Maintenir le clic remplit un cercle autour du réticule, puis l'attaque part ; Entrée la valide aussi. Avec une arme à feu, chaque clic bref sur la cible ajoute une balle et chaque clic droit bref en retire une. Maintenir le clic sur la carte vide attaque sans cible. Maintenir le clic droit, ou Échap, annule.",
   "DASC.Aim.Target": "{name} : choisir une cible",
   "DASC.Aim.Nobody": "Carte vide : attaquer sans cible",
-  "DASC.Aim.Bullets": "Un clic par balle, Entrée pour tirer",
+  "DASC.Aim.Bullets": "Un clic par balle, maintenir pour tirer",
+  "DASC.Aim.Hold": "Maintenir le clic pour attaquer",
+  "DASC.Aim.Less": "Clic droit : une balle de moins, maintenir pour annuler",
+  "DASC.Aim.Cancel": "Maintenir le clic droit pour annuler",
   "DASC.Settings.ReleaseTarget.Name": "Relâcher la cible après l'attaque",
   "DASC.Settings.ReleaseTarget.Hint": "Une fois votre attaque lancée, la cible n'est plus visée : l'attaque suivante demandera une nouvelle cible."
 }
