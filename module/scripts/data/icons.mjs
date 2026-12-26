@@ -92,12 +92,15 @@ export const MELEE_ICONS = {
   "sword-light": "sword cane, foil",
   "sword-heavy": "cavalry sabre",
   "whip": "bullwhip",
+  "riding-crop": "riding crop",
+  "bayonet": "sword bayonet",
   "fist": "bare hands: punch, brawl"
 };
 
 /** The long ones are framed on their telling end (business end upper left, grip lower right). */
 export const MELEE_CROPS = {
   "wood-axe": { zoom: 0.6, at: [0.32, 0.32] },
+  "riding-crop": { zoom: 0.6, at: [0.3, 0.3] },
   "sword-light": { zoom: 0.55, at: [0.7, 0.7] },
   "sword-heavy": { zoom: 0.55, at: [0.7, 0.7] }
 };
@@ -144,6 +147,8 @@ export const OTHER_ICONS = {
   "bren": "Bren light machine gun",
   "mg42": "MG42 machine gun",
   "gatling": "Gatling gun on its carriage",
+  "mortar": "light infantry mortar",
+  "field-gun": "75 mm field gun",
   "flare-gun": "brass signal pistol",
   "air-rifle": "Victorian air rifle with a pressure sphere (Colonel Moran's)",
   "boomerang": "war boomerang",
@@ -504,6 +509,8 @@ export function longGunKeys(name, id = "", skill = null, properties = {}) {
 const NOT_MELEE = /taser|electri|tentac|neuro|enchant/;
 const GUN_SKILL = /firearm|armes? a feu|a distance|hand ?gun|rifle|shotgun|fusil|submachine|mitraill/;
 const MELEE = [
+  ["bayonet", /bayonet|baionnette/],
+  ["riding-crop", /riding crop|cravache/],
   ["brass-knuckles", /brass knuckles|knuckle ?duster|poing americain/],
   ["blackjack", /black ?jack|\bcosh\b|life-?preserver|matraque de poche|casse-?tete/],
   ["club-small", /nightstick|small club|club, small|gourdin, petit|petit gourdin|matraque/],
@@ -542,6 +549,8 @@ const OTHER = [
   ...EXPLOSIVES,
   RITUAL_DAGGER,
   ["gatling", /gatling/],
+  ["mortar", /\bmortiers?\b|\bmortars?\b/],
+  ["field-gun", /field gun|howitzer|obusier|\bcanon de (campagne|75)\b/],
   ["flare-gun", /flare (gun|pistol)|signal pistol|very pistol|pistolet (de signalisation|lance-?fusees?)|lance-?fusees?/],
   ["air-rifle", /^(?!.*(plomb|pellet|\bbb\b)).*(air comprime|\bair[- ](rifle|gun)\b)/],
   ["boomerang", /boomerang/],
