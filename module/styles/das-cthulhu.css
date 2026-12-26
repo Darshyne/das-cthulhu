@@ -150,6 +150,17 @@
 #dasc-party .f-tentacles::after { background-image: url("../assets/hud/frame-tentacles.webp"); }
 #dasc-party .f-brass > .pic { inset: 6px 5.5px; }
 #dasc-party .f-tentacles > .pic { inset: 6px 7px; }
+/* Brass overrun by the tentacles: they creep from the bottom corners, then from the top ones, with the share of today's
+   sanity margin lost (--lost, 0 to 1). At the daily limit nothing is left of the brass. */
+#dasc-party .f-corrupted > i { display: none; }
+#dasc-party .f-corrupted > .pic { inset: 6px 5.5px; }
+#dasc-party .f-corrupted::before, #dasc-party .f-corrupted::after { content: ""; position: absolute; inset: 0; z-index: 1; background: center / 100% 100% no-repeat; pointer-events: none; }
+#dasc-party .f-corrupted::before { background-image: url("../assets/hud/frame-brass.webp"); opacity: min(1, (1 - var(--lost)) * 6); }
+#dasc-party .f-corrupted::after { background-image: url("../assets/hud/frame-tentacles.webp");
+  --low: min(var(--lost) * 400px, var(--lost) * 34px + 14px); --high: calc((var(--lost) - .25) * 64px);
+  --creep: radial-gradient(circle at 0 100%, #000 calc(var(--low) - 9px), transparent var(--low)), radial-gradient(circle at 100% 100%, #000 calc(var(--low) - 9px), transparent var(--low)),
+    radial-gradient(circle at 0 0, #000 calc(var(--high) - 9px), transparent var(--high)), radial-gradient(circle at 100% 0, #000 calc(var(--high) - 9px), transparent var(--high));
+  -webkit-mask: var(--creep); mask: var(--creep); }
 /* Wounds rise as on the character HUD: the same sheet of blood, smaller (its surface 10px under the picture's top edge). */
 #dasc-party .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); opacity: min(.78, var(--wounds) * 1000); pointer-events: none; }
 #dasc-party .blood::before { content: ""; position: absolute; left: 50%; top: -10px; width: 102px; height: 83px; transform: translateX(-50%);

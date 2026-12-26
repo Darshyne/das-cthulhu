@@ -111,6 +111,7 @@
   "DASC.Frame.block": "Double line",
   "DASC.Frame.brass": "Painted brass",
   "DASC.Frame.tentacles": "Tentacles",
+  "DASC.Frame.corrupted": "Brass overrun by tentacles (today's SAN)",
   "DASC.Settings.SmoothMovement.Name": "Smooth movement",
   "DASC.Settings.SmoothMovement.Hint": "Tokens speed up as they leave and brake as they arrive, over the whole path, instead of sliding at constant speed.",
   "DASC.Config.Tab.Sanity": "Sanity",

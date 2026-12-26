@@ -1,7 +1,7 @@
 // Party HUD: one frame per investigator (portrait, wounds rising in red, name). Figures only appear on hover,
 // and only to the character's owner and the Keeper. A player can ask to speak: a yellow hand shows on their frame.
 import { MODULE_ID, escape, setting, t } from "../constants.mjs";
-import { figuresOf, tokenOf, woundsOf } from "../data/actor.mjs";
+import { figuresOf, sanityLeftOf, tokenOf, woundsOf } from "../data/actor.mjs";
 import { adjustVitals } from "./keeper-adjust.mjs";
 import { FRAMES } from "../settings.mjs";
 
@@ -56,7 +56,7 @@ function html() {
     const hand = raised.has(actor.id)
       ? `<button type="button" class="raised" data-action="lower" data-tooltip="${escape(t("Party.Raised", { name: actor.name }))}"><i class="fa-solid fa-hand"></i></button>` : "";
     return `<div class="member${actor.id === mine ? " mine" : ""}" data-actor="${actor.id}" ${canDrop ? 'draggable="true"' : ""}>
-      <div class="frame f-${frame}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="pic" style="background-image:url('${escape(actor.img)}')"><div class="blood" style="--wounds:${woundsOf(actor).toFixed(3)}"></div></div></div>
+      <div class="frame f-${frame}" style="--lost:${(1 - sanityLeftOf(actor)).toFixed(3)}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="pic" style="background-image:url('${escape(actor.img)}')"><div class="blood" style="--wounds:${woundsOf(actor).toFixed(3)}"></div></div></div>
       ${hand}
       <span class="name">${escape(actor.name)}</span>
       ${more(actor)}
