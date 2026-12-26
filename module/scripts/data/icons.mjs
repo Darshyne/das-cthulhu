@@ -731,7 +731,11 @@ const CLOTHES = [
   ["blouse", /\bblouse\b(?! blanche)/]
 ];
 
-/** The picture of a piece of clothing, by its name. */
+/** Pictures of the interface itself, never given to an item. */
+export const HUD_ICONS = {
+  "die": "green glass die"
+};
+
 /** Vehicles, by kind: several makes share a picture. */
 export const VEHICLE_ICONS = {
   "ford-model-t": "Ford Model T",

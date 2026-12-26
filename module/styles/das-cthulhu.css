@@ -53,6 +53,9 @@
 
 #dasc-character .sat { position: absolute; width: 30px; height: 30px; border-radius: 50%; padding: 0; font-size: 13px;
   background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
+#dasc-character .sat img { width: 26px; height: 26px; border: 0; object-fit: contain; pointer-events: none; }
+/* Lying across its square, the magnifier needs more room inside the circle. */
+#dasc-character .sat.spot img { width: 22px; height: 22px; }
 #dasc-character .sat.spot { left: -8px; bottom: 2px; }
 #dasc-character .sat.roll { right: -8px; bottom: 2px; }
 #dasc-character .sat:hover, #dasc-character .hand:hover, #dasc-character .act:hover, #dasc-character .stub:hover { border-color: var(--dasc-bone); }

@@ -4,7 +4,7 @@ import { MODULE_ID, SPOT_HIDDEN, escape, setting, t } from "../constants.mjs";
 import { hudActor, sanityLeftOf, woundsOf } from "../data/actor.mjs";
 import { HANDS, ammoOf, handsOf, hold, holdable, kindOf, stow } from "../data/hands.mjs";
 import { lightOf, litItemId, toggleLight } from "../data/lights.mjs";
-import { isStock } from "../data/icons.mjs";
+import { ICON_FOLDER, isStock } from "../data/icons.mjs";
 import { gunReadyOf, pendingAttack, respond, setGunReady } from "../data/combat.mjs";
 import { aimWith, needsAim } from "./aim.mjs";
 import { weaponEntries } from "./attack-entries.mjs";
@@ -78,8 +78,8 @@ function html(actor) {
       <div class="ring" data-tooltip="${escape(t("Sanity.Today"))}"></div>
       <button type="button" class="face" data-action="sheet" data-tooltip="${escape(t("Portrait.Open", { name: actor.name }))}" style="background-image:url('${escape(actor.img)}')"><span class="blood"></span></button>
       <div class="glass"></div>
-      <button type="button" class="sat spot" data-action="spot" data-tooltip="${escape(t("Spot"))}"><i class="fa-solid fa-magnifying-glass"></i></button>
-      <button type="button" class="sat roll" data-action="rolls" data-tooltip="${escape(t("Rolls.Title"))}"><i class="fa-solid fa-dice-d10"></i></button>
+      <button type="button" class="sat spot" data-action="spot" data-tooltip="${escape(t("Spot"))}"><img src="${ICON_FOLDER}/gear/magnifier.webp" alt=""></button>
+      <button type="button" class="sat roll" data-action="rolls" data-tooltip="${escape(t("Rolls.Title"))}"><img src="${ICON_FOLDER}/hud/die.webp" alt=""></button>
       <button type="button" class="hide" data-action="hide" data-tooltip="${escape(t("Hud.Hide"))}"><i class="fa-solid fa-chevron-down"></i></button>
     </div>
     ${handHtml(actor, "right", hands.right, lit)}`;
