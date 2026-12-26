@@ -617,6 +617,9 @@ const GEAR = [
   ["magazine", /\bchargeurs?\b|(pistol|rifle|spare|ammo) magazine|\bclips? of\b|stripper clip/],
   ["shotgun-shells", /shotgun (shells?|cartridges?|ammo)|cartouches? (de chasse|de fusil de chasse|calibre)|chevrotines?/],
   ["rifle-ammo", /rifle (rounds?|cartridges?|ammo)|cartouches? de (fusil|carabine)/],
+  // A box named by its calibre and its count alone: "Cal. .30-06 « gouvernemental » (100)".
+  ["rifle-ammo", /^(cal\.? ?)?\.(\d\d-\d\d|\d\d (special|« haute puissance »)).*\(\d{2,3}\)$|(balles?|bullets?|rounds?).*(perce-armure|armou?r[- ]piercing)|armou?r[- ]piercing (bullets?|rounds?)/],
+  ["pistol-ammo", /^(cal\.? ?)?\.\d\d\b.*\(\d{2,3}\)$/],
   ["arrows", /(?<!-)\barrows?\b|\bfleches?\b|crossbow bolts?|carreaux? d.arbalete/],
   ["pistol-ammo", /\bammo\b|ammunition|munitions?\b|cartridges?\b|cartouches?\b|\bbullets?\b|\bballes?\b(?!.*(tennis|golf|base-?ball|football))/],
   ["cigarettes", /cigarettes?\b|cigars?\b|cigares?\b|\btabac\b|tobacco/],
