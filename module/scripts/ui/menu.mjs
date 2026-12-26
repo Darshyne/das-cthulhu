@@ -18,8 +18,9 @@ export function closeOrphanMenu() {
 
 /**
  * @param {HTMLElement} anchor
- * @param {Array<{label: string, icon?: string, img?: string, heading?: boolean, callback?: Function,
+ * @param {Array<{label: string, icon?: string, img?: string, heading?: boolean, tone?: string, callback?: Function,
  *   counts?: Array<{value: *, label: string, hint?: string}>, start?: number}>} entries
+ *   `tone` colours a row or a heading: "luck", "magic", "sanity" or "characteristic".
  *   A row with `counts` carries a − number + stepper; its callback receives the chosen value.
  * @param {{title?: string, search?: boolean, side?: "top"|"right", onClose?: Function}} [options]
  */
@@ -30,11 +31,12 @@ export function openMenu(anchor, entries, { title = "", search = false, side = "
 
   const element = document.createElement("div");
   element.className = "dasc dasc-menu";
-  const button = (entry, index) => `<button type="button" data-index="${index}">${
+  const tone = entry => entry.tone ? ` data-tone="${escape(entry.tone)}"` : "";
+  const button = (entry, index) => `<button type="button" data-index="${index}"${tone(entry)}>${
     entry.img ? `<img src="${escape(entry.img)}" alt="">` : `<i class="fa-solid ${entry.icon ?? "fa-circle-small"}"></i>`
   }<span>${escape(entry.label)}</span></button>`;
   const chosen = entries.map(entry => entry.start ?? 0);
-  const row = (entry, index) => entry.heading ? `<div class="heading">${escape(entry.label)}</div>`
+  const row = (entry, index) => entry.heading ? `<div class="heading"${tone(entry)}>${escape(entry.label)}</div>`
     : !entry.counts?.length ? button(entry, index)
     : `<div class="counted">${button(entry, index)}<div class="stepper" data-stepper="${index}">
         <button type="button" data-step="-1" aria-label="${escape(t("Menu.Fewer"))}"><i class="fa-solid fa-minus"></i></button>

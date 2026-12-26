@@ -196,6 +196,12 @@
 .dasc-menu .rows button i { width: 18px; text-align: center; font-size: 12px; opacity: .8; }
 .dasc-menu .rows button img { width: 20px; height: 20px; border: 0; border-radius: 50%; object-fit: cover; }
 .dasc-menu .rows button span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The CoC7 sheet's own hues (Luck, Magic Points, Sanity, Hit Points), lightened to be read on this dark page. */
+.dasc-menu .rows [data-tone="luck"] { color: #cf9a52; }
+.dasc-menu .rows [data-tone="magic"] { color: #98a1d6; }
+.dasc-menu .rows [data-tone="sanity"] { color: #86b46a; }
+.dasc-menu .rows [data-tone="characteristic"] { color: #db6a69; }
+.dasc-menu .heading[data-tone] { opacity: .85; }
 /* A row with a number to set (bullets): − n +, beside the row's own button. */
 .dasc-menu .counted { display: flex; align-items: center; gap: 4px; }
 .dasc-menu .rows .counted > button { flex: 1; min-width: 0; }

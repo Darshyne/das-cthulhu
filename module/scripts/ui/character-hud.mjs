@@ -159,17 +159,17 @@ function rollMenu(actor, anchor) {
   const entries = [];
   const characteristics = Object.keys(actor.system.characteristics ?? {});
   const sys = key => game.i18n.localize(`CoC7.${key}`);
-  // The three everyday rolls first, apart: Luck, Idea (INT) and Know (EDU).
-  if ( actor.system.attribs?.lck ) entries.push({ label: sys("Luck"), icon: "fa-clover", callback: event => actor.attributeCheck("lck", shift(event)) });
-  if ( characteristics.includes("int") ) entries.push({ label: sys("Idea"), icon: "fa-lightbulb", callback: event => actor.characteristicCheck("int", shift(event)) });
-  if ( characteristics.includes("edu") ) entries.push({ label: sys("Know"), icon: "fa-book-open", callback: event => actor.characteristicCheck("edu", shift(event)) });
-  if ( characteristics.length ) entries.push({ heading: true, label: t("Rolls.Characteristics") });
+  // The everyday rolls first, apart: Luck, Idea (INT), Know (EDU) and Sanity. Colours: those of the sheet's own blocks.
+  if ( actor.system.attribs?.lck ) entries.push({ label: sys("Luck"), icon: "fa-clover", tone: "luck", callback: event => actor.attributeCheck("lck", shift(event)) });
+  if ( characteristics.includes("int") ) entries.push({ label: sys("Idea"), icon: "fa-lightbulb", tone: "magic", callback: event => actor.characteristicCheck("int", shift(event)) });
+  if ( characteristics.includes("edu") ) entries.push({ label: sys("Know"), icon: "fa-book-open", tone: "magic", callback: event => actor.characteristicCheck("edu", shift(event)) });
+  if ( actor.system.attribs?.san ) entries.push({ label: t("Rolls.Sanity"), icon: "fa-brain", tone: "sanity", callback: event => actor.attributeCheck("san", shift(event)) });
+  if ( characteristics.length ) entries.push({ heading: true, label: t("Rolls.Characteristics"), tone: "characteristic" });
   for ( const key of characteristics ) {
     const full = { str: "Strength", con: "Constitution", siz: "Size", dex: "Dexterity", app: "Appearance", int: "Intelligence", pow: "Power", edu: "Education" }[key];
     const label = full ? game.i18n.localize(`CHARAC.${full}`) : key.toUpperCase();
-    entries.push({ label, icon: "fa-dice-d10", callback: event => actor.characteristicCheck(key, shift(event)) });
+    entries.push({ label, icon: "fa-dice-d10", tone: "characteristic", callback: event => actor.characteristicCheck(key, shift(event)) });
   }
-  if ( actor.system.attribs?.san ) entries.push({ label: t("Rolls.Sanity"), icon: "fa-brain", callback: event => actor.attributeCheck("san", shift(event)) });
   const skills = actor.items.filter(item => item.type === "skill").sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   if ( skills.length ) entries.push({ heading: true, label: t("Rolls.Skills") });
   for ( const skill of skills ) entries.push({ label: skill.name, icon: "fa-dice-d10", callback: event => actor.skillCheck(skill.uuid, shift(event)) });
