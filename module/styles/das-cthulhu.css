@@ -30,9 +30,12 @@
 #dasc-character .face { position: absolute; inset: 9px; width: auto; height: auto; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
   background-color: #111; background-size: cover; background-position: 50% 20%; background-repeat: no-repeat;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .8); animation: dasc-tremor var(--tremor) infinite; }
-#dasc-character .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); transition: height .5s;
-  background: linear-gradient(to top, color-mix(in oklab, var(--dasc-hp), #000 20%), var(--dasc-hp)); mix-blend-mode: multiply; opacity: .92; }
-#dasc-character .blood::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #c8494b; opacity: .7; }
+/* Wounds: a painted sheet of blood whose surface rises with the hit points lost. The picture's surface lies 16px under its top
+   edge (the splashes), and it goes down far enough to fill the whole portrait. Unhurt: nothing, not even the splashes. */
+#dasc-character .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); opacity: min(.78, var(--wounds) * 1000);
+  transition: height .5s, opacity .5s; pointer-events: none; }
+#dasc-character .blood::before { content: ""; position: absolute; left: 50%; top: -16px; width: 165px; height: 134px; transform: translateX(-50%);
+  background: url("../assets/hud/wounds.webp") top center / 100% auto no-repeat; }
 /* Glass over the portrait, like a watch crystal: it stays still while the face shivers underneath. */
 #dasc-character .glass { position: absolute; inset: 9px; border-radius: 50%; pointer-events: none;
   background:
