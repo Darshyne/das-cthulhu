@@ -14,10 +14,10 @@ import { closeOrphanMenu, openMenu } from "./menu.mjs";
 import { adjustVitals } from "./keeper-adjust.mjs";
 
 const RESPONSES = [
-  ["dodge", "Combat.Dodge", "fa-person-walking-arrow-loop-left"],
-  ["setFightBack", "Combat.FightBack", "fa-hand-fist"],
-  ["setManeuvers", "Combat.Maneuver", "fa-people-pulling"],
-  ["setNoResponse", "Combat.NoResponse", "fa-ban"]
+  ["dodge", "Combat.Dodge", "dodge"],
+  ["setFightBack", "Combat.FightBack", "fight-back"],
+  ["setManeuvers", "Combat.Maneuver", "maneuver"],
+  ["setNoResponse", "Combat.NoResponse", "no-response"]
 ];
 const MAX_PIPS = 10;
 
@@ -70,7 +70,7 @@ function html(actor) {
 
   const responses = attack ? `<div class="acts" data-message="${attack.messageId}">
       <span class="from">${escape(t("Combat.Attacked", { attacker: attack.attacker, target: actor.name }))}</span>
-      ${RESPONSES.map(([action, label, icon]) => `<button type="button" class="act${attack.choice === action ? " on" : ""}" data-response="${action}" data-tooltip="${escape(t(label))}"><i class="fa-solid ${icon}"></i></button>`).join("")}
+      ${RESPONSES.map(([action, label, icon]) => `<button type="button" class="act${attack.choice === action ? " on" : ""}" data-response="${action}" data-tooltip="${escape(t(label))}"><i class="dasc-reaction ${icon}"></i></button>`).join("")}
     </div>` : "";
 
   return `${handHtml(actor, "left", hands.left, lit)}

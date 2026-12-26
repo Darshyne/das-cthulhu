@@ -736,6 +736,14 @@ export const HUD_ICONS = {
   "die": "green glass die"
 };
 
+/** Answers to a melee attack, flat: shown by the class `dasc-reaction` (base.css). */
+export const REACTION_ICONS = {
+  "dodge": "woman of the 1920s ducking under a blow, a hand on her cloche hat",
+  "fight-back": "clenched fist, seen from the front",
+  "maneuver": "a hand gripping a wrist",
+  "no-response": "figure with its head bowed, arms hanging"
+};
+
 /** Vehicles, by kind: several makes share a picture. */
 export const VEHICLE_ICONS = {
   "ford-model-t": "Ford Model T",

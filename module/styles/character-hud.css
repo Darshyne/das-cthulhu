@@ -63,9 +63,10 @@
 #dasc-character .acts { position: absolute; left: 50%; bottom: 142px; transform: translateX(-50%); display: flex; gap: 8px; }
 #dasc-character .acts .from { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); white-space: nowrap;
   font-style: italic; font-size: 12px; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
-#dasc-character .act { width: 36px; height: 36px; border-radius: 50%; padding: 0; font-size: 14px;
+#dasc-character .act { width: 36px; height: 36px; border-radius: 50%; padding: 0;
   background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
 #dasc-character .act:first-of-type, #dasc-character .act:last-of-type { transform: translateY(12px); }
+#dasc-character .act i { width: 26px; height: 26px; }
 #dasc-character .act.on { border-color: var(--dasc-lit); color: var(--dasc-lit); }
 
 #dasc-character .stub { width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--dasc-line); opacity: .75;

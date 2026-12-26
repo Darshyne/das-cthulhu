@@ -40,3 +40,22 @@ Règles :
 - **C3** — Une fois une première balle placée sur une cible, un clic à côté est ignoré : une main qui glisse ne doit pas
   perdre les balles déjà comptées.
 - **C4** — Un clic sur son propre pion reste ignoré.
+
+## 4. Répondre à une attaque
+
+Quand une carte de mêlée du système attend la réponse du personnage, quatre boutons ronds apparaissent au-dessus de son
+portrait. Leurs pictogrammes modernes laissent la place à des dessins.
+
+- **R1** — Les quatre dessins sont de la même famille que les états (E6 de `SPEC-SYSTEM-UI.md`) : à plat, une seule couleur,
+  taillés comme une gravure sur bois. Seul le dessin est gravé ; le bouton garde son cercle net.
+
+  | Réponse | Fichier (`art/icons/reactions/`) | Image |
+  |---|---|---|
+  | Esquive | `dodge` | femme en robe et chapeau cloche (1920), qui se baisse sous le coup (choix du MJ, 2026-12-26) |
+  | Rendre les coups | `fight-back` | poing serré, de face, éclats d'impact |
+  | Manœuvre | `maneuver` | une main saisit un poignet |
+  | Aucune réponse | `no-response` | silhouette tête basse, bras ballants |
+
+- **R2** — Le dessin prend la couleur du bouton : os d'ordinaire, celle du choix fait quand une réponse est choisie.
+- **R3** — Il se reconnaît à **24 pixels**, et l'infobulle garde le nom de la réponse.
+- **R4** — La fenêtre qui demande au défenseur sa réponse à une manœuvre porte les mêmes dessins (esquive, rendre les coups).

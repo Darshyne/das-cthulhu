@@ -17,4 +17,12 @@
 .dasc button { font: inherit; color: inherit; cursor: pointer; margin: 0; line-height: 1; min-height: 0; box-shadow: none; outline: none; }
 .dasc button:focus-visible { outline: 1px solid var(--dasc-bone); }
 
+/* An answer to a melee attack (HUD, defender's window): a flat drawing cut out of the text's own colour. */
+.dasc-reaction { display: inline-block; flex: none; width: 1.5em; height: 1.5em; vertical-align: middle;
+  background: currentColor; mask: var(--dasc-drawing) center / contain no-repeat; }
+.dasc-reaction.dodge { --dasc-drawing: url(../assets/icons/reactions/dodge.webp); }
+.dasc-reaction.fight-back { --dasc-drawing: url(../assets/icons/reactions/fight-back.webp); }
+.dasc-reaction.maneuver { --dasc-drawing: url(../assets/icons/reactions/maneuver.webp); }
+.dasc-reaction.no-response { --dasc-drawing: url(../assets/icons/reactions/no-response.webp); }
+
 body.dasc-no-hotbar #hotbar { display: none; }

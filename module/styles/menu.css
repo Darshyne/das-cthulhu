@@ -28,6 +28,7 @@
 .dasc-menu .rows .stepper button i { width: auto; font-size: 10px; }
 .dasc-menu .rows .stepper button:disabled { opacity: .25; pointer-events: none; }
 .dasc-maneuver .form-footer { flex-direction: column; }
+.dasc-maneuver .dasc-reaction { width: 24px; height: 24px; }
 
 /* Period icons are cut-out objects: shown whole, resting on the hand's disc or beside a menu row, never cropped round. */
 .dasc-menu .rows button img[src*="das-cthulhu/assets/icons/"] { width: 24px; height: 24px; margin: -2px; border-radius: 0; object-fit: contain; }

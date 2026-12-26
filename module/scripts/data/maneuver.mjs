@@ -60,8 +60,8 @@ async function askDefender({ attacker: attackerUuid, target: targetUuid, skill: 
   const dodge = target.items.find(item => (item.type === "skill") && item.system.isDodge);
   const buttons = [
     // Without the skill on the sheet, the system adds it at its base value from this id.
-    { action: "dodge", key: dodge?.uuid ?? DODGE, label: t("Combat.Dodge"), icon: "fa-solid fa-person-walking-arrow-loop-left", default: true },
-    ...fightingSkills(target).map((item, i) => ({ action: `fight${i}`, key: item.uuid, icon: "fa-solid fa-hand-fist",
+    { action: "dodge", key: dodge?.uuid ?? DODGE, label: t("Combat.Dodge"), icon: "dasc-reaction dodge", default: true },
+    ...fightingSkills(target).map((item, i) => ({ action: `fight${i}`, key: item.uuid, icon: "dasc-reaction fight-back",
       label: t("Maneuver.FightBackWith", { name: item.name }) }))
   ];
   const answer = await foundry.applications.api.DialogV2.wait({

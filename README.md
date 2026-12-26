@@ -13,7 +13,7 @@ No figures on screen: this is a game of mood first.
   away or change object, or attack with bare hands, always offered even with a weapon equipped. Click a lamp, torch, lantern or candle to light it on the token.
 - **Magnifier and die** — Spot Hidden in one click; the die opens every roll of the sheet.
 - **Answers to an attack** — Dodge, Fight back, Maneuver and No response appear only while a melee card of the
-  system waits for the character, and press that card's buttons.
+  system waits for the character, and press that card's buttons. Flat drawings, of the same hand as the states.
 - **Party frames** — portrait and name; HP, SAN and MP on hover, for the Keeper and for a player's own character.
 - **Combat strip** — order of action, firearm ready, end of turn.
 - **Token shadows** — a contact shadow, and shadows cast by the scene's and hand-held lights.
@@ -104,7 +104,8 @@ What is missing is simply not played. No file of these packs is included here.
   `node tools/build-icons.mjs` (needs ffmpeg; `--all` after changing a long gun's or blade's framing in `LONGGUN_CROPS` / `MELEE_CROPS`): a picture painted on flat black is cut out, one that already has
   transparency is kept as it is; then square around the object, 256 px, WebP, and the list the module reads.
 - The look of the CoC7 system itself (states, chat cards) is a section of its own: `scripts/system/`,
-  `styles/system/`, specified in `docs/SPEC-SYSTEM-UI.md`. State icons go in `art/icons/conditions/` and roll marks in `art/icons/results/`, drawn light on black.
+  `styles/system/`, specified in `docs/SPEC-SYSTEM-UI.md`. State icons go in `art/icons/conditions/`, roll marks in `art/icons/results/` and
+  answers to an attack in `art/icons/reactions/`, drawn light on black.
 - One stylesheet per element in `module/styles/`, loaded in the order of `module.json`.
 - The hook `das-cthulhu.shot` is called on each client for every bullet or dry click it plays.
 - Hands are stored on the actor (`flags.das-cthulhu.hands`).
