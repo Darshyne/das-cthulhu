@@ -1,0 +1,20 @@
+/* DAS · Cthulhu — HUD styles. Colours, fonts and the page texture are the CoC7 system's own
+   (its variables and its files, by path); the fallbacks only cover a missing variable. */
+.dasc {
+  --dasc-hp: var(--color-hp-base, #922d2e);
+  --dasc-mp: color-mix(in oklab, var(--color-mp-base, #101345), #fff 50%);
+  --dasc-sanity: color-mix(in oklab, var(--color-sanity-base, #2e4b1f), #9fe870 45%);
+  --dasc-page: url(../../../systems/CoC7/assets/art/page-dark.webp);
+  --dasc-title: var(--coc7-font-sans-serif-main, Voltaire), sans-serif;
+  --dasc-serif: var(--coc7-font-serif, Lusitana), serif;
+  --dasc-bone: #d9d4c1;
+  --dasc-lit: #e9c46a;
+  --dasc-line: rgba(217, 212, 193, .28);
+  --dasc-well: rgba(12, 12, 13, .78);
+  position: fixed; z-index: 60; color: var(--dasc-bone); font: 13px var(--dasc-serif);
+}
+.dasc[hidden] { display: none !important; }
+.dasc button { font: inherit; color: inherit; cursor: pointer; margin: 0; line-height: 1; min-height: 0; box-shadow: none; outline: none; }
+.dasc button:focus-visible { outline: 1px solid var(--dasc-bone); }
+
+body.dasc-no-hotbar #hotbar { display: none; }

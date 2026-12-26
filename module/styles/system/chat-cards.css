@@ -1,0 +1,36 @@
+/* The inks of the chat cards, for the style sheets of this folder. */
+body:is(.dasc-chat-results, .dasc-chat-frames) .chat-message { --dasc-ink: #2b2620; --dasc-bone: #d9d4c1; --dasc-lose: #8a1f1c; --dasc-brass: #7a4f08; }
+
+/* The look of the CoC7 system — chat: the fonts of the investigator sheet (its own two variables, so that a sheet font chosen
+   in the system's settings is followed). Titles and labels in the first, texts in the second; colours and layout untouched. */
+body.dasc-chat-fonts :is(.chat-message, #chat-message) {
+  --dasc-label: var(--investigator-sheet-primary-font, "Modesto Condensed"), serif;
+  --dasc-text: var(--investigator-sheet-secondary-font, Lusitana), serif;
+  /* What Foundry and the system draw through their variables. */
+  --font-sans: var(--dasc-text); --font-body: var(--dasc-text); --font-serif: var(--dasc-text); --font-blockquote: var(--dasc-text);
+  --font-h1: var(--dasc-label); --font-h2: var(--dasc-label); --font-h3: var(--dasc-label);
+  --font-h4: var(--dasc-label); --font-h5: var(--dasc-label); --font-h6: var(--dasc-label);
+  font-family: var(--dasc-text); font-size: 15px;
+}
+
+body.dasc-chat-fonts .chat-message {
+  & :is(h1, h2, h3, h4, h5, h6, button, label, .card-title, .tag, .coc7-header, .coc7-faux-button, .coc7-card-result, .coc7-important,
+    .bonus-penalty-header, .dice-formula, .part-formula, .part-total, .dice-rolls .roll, .dice-total) { font-family: var(--dasc-label); }
+
+  /* Modesto is narrow and Lusitana small: sizes go up so that a card reads as well as before. */
+  & .message-header {
+    & .message-sender { font-size: 18px; text-transform: uppercase; letter-spacing: .02em; }
+    & :is(.message-metadata, .flavor-text, .whisper-to) { font-size: 13px; }
+  }
+  & .message-content {
+    & .card-title { font-size: 25px; line-height: 1.05; text-transform: uppercase; }
+    & :is(h4, h5, h6, label) { font-size: 18px; }
+    & :is(button, .coc7-faux-button) { font-size: 16px; line-height: 1.1; }
+    & .tag { font-size: 14px; line-height: 1.1; }
+    & .table-description { font-size: 14px; }
+    & .bonus-penalty-header { font-size: 14px; }
+    & :is(.coc7-header, .coc7-card-result, .coc7-important, .dice-formula, .part-formula) { font-size: 18px; }
+    & :is(.part-total, .dice-rolls .roll) { font-size: 19px; }
+    & .dice-total { font-size: 26px; }
+  }
+}

@@ -3,17 +3,21 @@
 // A picture painted on flat black is cut out (the black around the object becomes transparent); one that already has
 // transparency, or a real background, is kept as it is. Then: square around the object (long guns: around its middle,
 // see LONGGUN_CROPS and MELEE_CROPS; after changing a framing, run with --all), 256 px, WebP.
+// The states' icons (conditions) and the roll marks (results) are flat: only the shape is kept (light = full, black = empty), filled with one colour.
 // Needs ffmpeg and ffprobe on the PATH. Usage: node tools/build-icons.mjs [--all]
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CLOTHES_ICONS, GEAR_ICONS, HANDGUN_ICONS, HUD_ICONS, LIGHT_ICONS, LONGGUN_CROPS, LONGGUN_ICONS, MELEE_CROPS, MELEE_ICONS, OTHER_ICONS, VEHICLE_ICONS } from "../module/scripts/data/icons.mjs";
+import { CONDITION_PICTURES } from "../module/scripts/system/conditions.mjs";
+import { RESULT_PICTURES } from "../module/scripts/system/chat-cards.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS, ...MELEE_ICONS, ...OTHER_ICONS }, lights: LIGHT_ICONS, clothes: CLOTHES_ICONS, gear: GEAR_ICONS, vehicles: VEHICLE_ICONS, hud: HUD_ICONS };
+const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS, ...MELEE_ICONS, ...OTHER_ICONS }, lights: LIGHT_ICONS, clothes: CLOTHES_ICONS, gear: GEAR_ICONS, vehicles: VEHICLE_ICONS, hud: HUD_ICONS, conditions: CONDITION_PICTURES, results: RESULT_PICTURES };
 const CROPS = { ...LONGGUN_CROPS, ...MELEE_CROPS };
 const SIZE = 256;
+const FLAT = { conditions: [217, 212, 193], results: [217, 212, 193] };
 const all = process.argv.includes("--all");
 const BIG = { maxBuffer: 1 << 29 };
 
@@ -104,11 +108,26 @@ function cutOut(d, w, h) {
   return { box: boxOf(i => d[i * 4 + 3] > 60), cut: true };
 }
 
-function convert(source, target, crop) {
+/** Keep the shape of a light drawing on black, filled with one colour, in place. Same result as `cutOut`. */
+function flatten(d, w, h, colour) {
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for ( let i = 0; i < w * h; i++ ) {
+    const light = Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) * d[i * 4 + 3] / 255;
+    const alpha = Math.min(1, Math.max(0, (light - 50) / 120));
+    d.set(colour, i * 4);
+    d[i * 4 + 3] = Math.round(alpha * 255);
+    if ( alpha < 0.5 ) continue;
+    const x = i % w, y = (i - x) / w;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return { box: (x1 < 0) ? [0, 0, w, h] : [x0, y0, x1 - x0 + 1, y1 - y0 + 1], cut: true };
+}
+
+function convert(source, target, crop, colour) {
   const [w, h] = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", source])
     .toString().trim().split(",").map(Number);
   const pixels = execFileSync("ffmpeg", ["-loglevel", "error", "-i", source, "-f", "rawvideo", "-pix_fmt", "rgba", "-"], BIG);
-  const { box: [x, y, bw, bh], cut } = cutOut(pixels, w, h);
+  const { box: [x, y, bw, bh], cut } = colour ? flatten(pixels, w, h, colour) : cutOut(pixels, w, h);
   // A cut-out object gets a square of its own, with a hair of margin; a full picture is cropped to its centre.
   const side = cut || (bw < w) || (bh < h) ? Math.round(Math.max(bw, bh) * 1.03) : Math.min(w, h);
   let filter = (side >= Math.max(bw, bh))
@@ -136,7 +155,7 @@ for ( const [family, known] of Object.entries(FAMILIES) ) {
     if ( !(key in known) ) { console.warn(`? ${family}/${name}: unknown name, left aside`); continue; }
     const source = join(from, name), target = join(to, `${key}.webp`);
     if ( !all && existsSync(target) && (statSync(target).mtimeMs >= statSync(source).mtimeMs) ) continue;
-    const cut = convert(source, target, CROPS[key]);
+    const cut = convert(source, target, CROPS[key], FLAT[family]);
     console.log(`+ ${family}/${key}.webp${cut ? " (black background cut out)" : ""}`);
     converted++;
   }

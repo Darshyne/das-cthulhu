@@ -63,6 +63,15 @@ No figures on screen: this is a game of mood first.
   of its own model wherever it appears: sheets, chat cards, hands, menus. Recognised by CoC ID, then by name in English or
   French, and by its skill. Handguns, long guns, melee weapons (a long one's icon shows its telling part only), light sources, clothes, books, investigation gear, camping, toilet and medical goods, tools, luggage, vehicles. Nothing is written in the item, a picture chosen by the Keeper is
   never replaced, and one setting turns it all off.
+- **Engraved states** — prone, dying, bout of madness…: a flat, woodcut-like icon takes the place of the system's on tokens,
+  sheets, the token HUD's palette and the combat tracker. A state whose drawing is not made yet keeps the system's icon.
+  Nothing is written in the world, and one setting turns it off.
+- **Sheet fonts in the chat** — messages and roll cards are written with the investigator sheet's fonts, a custom sheet font
+  included. One setting turns it off.
+- **Engraved results in the chat** — a roll's result is printed in ink on the parchment, one ink and one to three
+  rules for each level of success; a critical and a fumble stand out in negative. One setting turns it off.
+- **Engraved buttons and frames in the chat** — buttons are flat plates with a clean line, a chosen option turns negative, labels lose their
+  box, grooves become cut rules; hatching in the margin marks what only the Keeper sees. One setting turns it off.
 - **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Shots, Map…; what the Keeper sets
   for the whole table, and what each player sets for their own machine.
 
@@ -92,6 +101,9 @@ What is missing is simply not played. No file of these packs is included here.
 - New pictures: drop them in `art/icons/weapons/` under the name of what they show (`auto-45.png`…), then run
   `node tools/build-icons.mjs` (needs ffmpeg; `--all` after changing a long gun's or blade's framing in `LONGGUN_CROPS` / `MELEE_CROPS`): a picture painted on flat black is cut out, one that already has
   transparency is kept as it is; then square around the object, 256 px, WebP, and the list the module reads.
+- The look of the CoC7 system itself (states, chat cards) is a section of its own: `scripts/system/`,
+  `styles/system/`, specified in `docs/SPEC-SYSTEM-UI.md`. State icons go in `art/icons/conditions/` and roll marks in `art/icons/results/`, drawn light on black.
+- One stylesheet per element in `module/styles/`, loaded in the order of `module.json`.
 - The hook `das-cthulhu.shot` is called on each client for every bullet or dry click it plays.
 - Hands are stored on the actor (`flags.das-cthulhu.hands`).
 - Hallucinations are token flags: `flags.das-cthulhu.seenBy` (actor ids; the token is `hidden`) and

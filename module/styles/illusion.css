@@ -1,0 +1,20 @@
+/* ---------- Hallucinations, private messages ---------- */
+.dasc-illusion-dialog .dasc-picks, .dasc-whisper-dialog .dasc-picks { display: flex; flex-direction: column; gap: 4px; max-height: 40vh; overflow-y: auto; }
+.dasc-pick { display: flex; align-items: center; gap: 10px; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
+.dasc-pick:hover { background: rgba(128, 128, 128, .15); }
+.dasc-pick img { width: 32px; height: 32px; border: 0; border-radius: 50%; object-fit: cover; object-position: top; }
+.dasc-pick span { display: flex; flex-direction: column; line-height: 1.15; }
+.dasc-pick em { font-size: 11px; opacity: .65; }
+.dasc-whisper-dialog textarea { width: 100%; min-height: 90px; resize: vertical; }
+.dasc-whisper-to { margin: 0 0 6px; font-style: italic; opacity: .8; }
+.dasc-identity { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+.dasc-identity-list { display: flex; flex-direction: column; gap: 2px; max-height: 220px; overflow-y: auto; scrollbar-width: thin;
+  border: 1px solid rgba(128, 128, 128, .3); border-radius: 4px; padding: 2px; }
+.dasc-identity-list button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 2px 6px; text-align: left;
+  background: none; border: 0; border-radius: 3px; line-height: 1.15; }
+.dasc-identity-list button:hover, .dasc-identity-list button.is-picked { background: rgba(128, 128, 128, .2); }
+.dasc-identity-list button.is-picked { outline: 1px solid var(--color-border-highlight, #ff6400); }
+.dasc-identity-list img { width: 28px; height: 28px; border: 0; border-radius: 4px; object-fit: cover; object-position: top; flex: none; }
+.dasc-identity-list span { display: flex; flex-direction: column; min-width: 0; }
+.dasc-identity-list strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dasc-identity-list em { font-size: 11px; opacity: .65; }

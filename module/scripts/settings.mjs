@@ -5,7 +5,7 @@ import { MODULE_ID } from "./constants.mjs";
 const bool = (key, scope, fallback = true) => ({ key, scope, type: Boolean, default: fallback });
 const range = (key, scope, fallback, min, max, step) => ({ key, scope, type: Number, default: fallback, range: { min, max, step } });
 
-/** The art deco frames of the party portraits (styles in das-cthulhu.css, `.f-<id>`). */
+/** The art deco frames of the party portraits (styles in party-hud.css, `.f-<id>`). */
 export const FRAMES = ["step", "cut", "arch", "tower", "sun", "chev", "oval", "block", "brass", "tentacles", "corrupted"];
 const choice = (key, scope, fallback, ids, group) => ({ key, scope, type: String, default: fallback,
   choices: Object.fromEntries(ids.map(id => [id, `DASC.${group}.${id}`])) });
@@ -33,6 +33,11 @@ export const TABS = [
     bool("aim", "client"),
     bool("releaseTarget", "client"),
     bool("periodIcons", "world")
+  ] },
+  { id: "System", icon: "fa-solid fa-id-card", settings: [
+    bool("conditionIcons", "world"),
+    bool("chatFonts", "world"),
+    bool("chatResults", "world"), bool("chatFrames", "world")
   ] },
   { id: "Lights", icon: "fa-solid fa-lightbulb", settings: [
     range("flashlightAngle", "world", 55, 30, 120, 5),

@@ -24,6 +24,8 @@ import { registerMapZoom } from "./zoom/map-zoom.mjs";
 import { registerShots } from "./fx/shots.mjs";
 import { registerAim } from "./ui/aim.mjs";
 import { refreshIcons, registerIcons } from "./data/icons.mjs";
+import { refreshConditions, registerConditions } from "./system/conditions.mjs";
+import { refreshChatCards, registerChatCards } from "./system/chat-cards.mjs";
 
 let pending = null;
 
@@ -46,11 +48,20 @@ Hooks.once("init", () => {
   // Shadows are the Keeper's choice for the whole table; the rest redraws the HUDs.
   registerSettings({
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows,
-    periodIcons: () => { refreshIcons(); refresh(); }
+    periodIcons: () => { refreshIcons(); refresh(); }, conditionIcons: refreshConditions,
+    chatFonts: refreshChatCards, chatResults: refreshChatCards, chatFrames: refreshChatCards
   });
   registerSettingsMenu();
-  if ( isCoC7() ) registerIcons();
-  if ( isCoC7() ) { registerShadows(); registerLightHooks(); installMotion(); registerSanControls(); registerIllusions(); registerMapZoom(); }
+  if ( !isCoC7() ) return;
+  registerIcons();
+  registerConditions();
+  registerChatCards();
+  registerShadows();
+  registerLightHooks();
+  installMotion();
+  registerSanControls();
+  registerIllusions();
+  registerMapZoom();
 });
 
 Hooks.once("ready", () => {
@@ -68,7 +79,8 @@ Hooks.once("ready", () => {
   registerShots();
   registerAim();
   registerReleaseTarget();
-  if ( isCoC7() ) { registerAutoLoss(); registerBoutExpiry(); }
+  registerAutoLoss();
+  registerBoutExpiry();
 
   // Handlers called by Claude through the universal connector (tool call-module-handler).
   const module = game.modules.get(MODULE_ID);

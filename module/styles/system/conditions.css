@@ -1,0 +1,29 @@
+/* The look of the CoC7 system — states on the sheets (investigator, summary, NPC and creature).
+   The system draws a font glyph in `[data-condition] > i::before`; our icon takes its place, cut out of the glyph's own
+   colour: what the system says of a state (set, absent, hovered) still shows the same way.
+   scripts/system/conditions.mjs lists the drawn states in body[data-dasc-conditions] and gives each icon's address;
+   a state without an icon keeps its glyph. Only the system's seven states are on the sheets. */
+body[data-dasc-conditions~="prone"] [data-condition="prone"] > i { --dasc-icon: var(--dasc-condition-prone); }
+body[data-dasc-conditions~="unconscious"] [data-condition="unconscious"] > i { --dasc-icon: var(--dasc-condition-unconscious); }
+body[data-dasc-conditions~="criticalWounds"] [data-condition="criticalWounds"] > i { --dasc-icon: var(--dasc-condition-criticalWounds); }
+body[data-dasc-conditions~="dying"] [data-condition="dying"] > i { --dasc-icon: var(--dasc-condition-dying); }
+body[data-dasc-conditions~="dead"] [data-condition="dead"] > i { --dasc-icon: var(--dasc-condition-dead); }
+body[data-dasc-conditions~="tempoInsane"] [data-condition="tempoInsane"] > i { --dasc-icon: var(--dasc-condition-tempoInsane); --dasc-glow: green; }
+body[data-dasc-conditions~="indefInsane"] [data-condition="indefInsane"] > i { --dasc-icon: var(--dasc-condition-indefInsane); --dasc-glow: green; }
+
+:is(
+  body[data-dasc-conditions~="prone"] [data-condition="prone"],
+  body[data-dasc-conditions~="unconscious"] [data-condition="unconscious"],
+  body[data-dasc-conditions~="criticalWounds"] [data-condition="criticalWounds"],
+  body[data-dasc-conditions~="dying"] [data-condition="dying"],
+  body[data-dasc-conditions~="dead"] [data-condition="dead"],
+  body[data-dasc-conditions~="tempoInsane"] [data-condition="tempoInsane"],
+  body[data-dasc-conditions~="indefInsane"] [data-condition="indefInsane"]
+) > i {
+  /* A masked icon has no text shadow: the glow of a state that is set is drawn around its shape. */
+  .status-on > & { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--dasc-glow, red), transparent 45%)); }
+  &::before {
+    content: ""; display: inline-block; flex: none; width: 1.1em; height: 1.1em; vertical-align: middle;
+    background: currentColor; mask: var(--dasc-icon) center / contain no-repeat;
+  }
+}

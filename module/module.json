@@ -15,7 +15,21 @@
     "systems": [{ "id": "CoC7", "type": "system", "compatibility": { "minimum": "9.2" } }]
   },
   "esmodules": ["scripts/main.mjs"],
-  "styles": ["styles/das-cthulhu.css"],
+  "styles": [
+    "styles/base.css",
+    "styles/character-hud.css",
+    "styles/party-hud.css",
+    "styles/combat-hud.css",
+    "styles/menu.css",
+    "styles/settings-window.css",
+    "styles/sanity.css",
+    "styles/illusion.css",
+    "styles/aim.css",
+    "styles/system/conditions.css",
+    "styles/system/chat-cards.css",
+    "styles/system/chat-results.css",
+    "styles/system/chat-frames.css"
+  ],
   "socket": true,
   "languages": [
     { "lang": "en", "name": "English", "path": "lang/en.json" },

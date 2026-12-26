@@ -1,0 +1,79 @@
+/* ================= Character HUD ================= */
+#dasc-character { left: 50%; transform: translateX(-50%) scale(var(--dasc-scale, 1)); transform-origin: bottom center; display: flex; align-items: center; gap: 16px; pointer-events: none; }
+#dasc-character > * { pointer-events: auto; }
+
+#dasc-character .portrait { position: relative; width: 128px; height: 128px; --wounds: 0; --san-left: 1; --amp: 0px; --tremor: 20s; }
+#dasc-character .ring, #dasc-character .ring-track { position: absolute; inset: 0; border-radius: 50%;
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+          mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+#dasc-character .ring-track { background: rgba(217, 212, 193, .13); }
+#dasc-character .ring { background: conic-gradient(var(--dasc-sanity) calc(var(--san-left) * 1turn), transparent 0); }
+#dasc-character .face { position: absolute; inset: 9px; width: auto; height: auto; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
+  background-color: #111; background-size: cover; background-position: 50% 20%; background-repeat: no-repeat;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .8); animation: dasc-tremor var(--tremor) infinite; }
+/* Wounds: a painted sheet of blood whose surface rises with the hit points lost. The picture's surface lies 16px under its top
+   edge (the splashes), and it goes down far enough to fill the whole portrait. Unhurt: nothing, not even the splashes. */
+#dasc-character .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); opacity: min(.78, var(--wounds) * 1000);
+  transition: height .5s, opacity .5s; pointer-events: none; }
+#dasc-character .blood::before { content: ""; position: absolute; left: 50%; top: -16px; width: 165px; height: 134px; transform: translateX(-50%);
+  background: url("../assets/hud/wounds.webp") top center / 100% auto no-repeat; }
+/* Glass over the portrait, like a watch crystal: it stays still while the face shivers underneath. The light is a picture
+   (white, more or less transparent), the shade around the dome is drawn here. */
+#dasc-character .glass { position: absolute; inset: 9px; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 -12px 18px rgba(0, 0, 0, .45), inset 0 0 22px rgba(0, 0, 0, .45); }
+#dasc-character .glass::after { content: ""; position: absolute; inset: 0; opacity: .8; background: url("../assets/hud/glass.webp") center / 100% 100% no-repeat; }
+/* A short, faint shiver: under 1.5px, about a third of a second, no blur, no rotation. */
+@keyframes dasc-tremor {
+  0%, 96.5%, 100% { transform: none; }
+  97.2% { transform: translateX(var(--amp)); }
+  97.9% { transform: translateX(calc(var(--amp) * -1)); }
+  98.6% { transform: translateX(calc(var(--amp) * .6)); }
+  99.3% { transform: translateX(calc(var(--amp) * -.4)); }
+}
+@media (prefers-reduced-motion: reduce) { #dasc-character .face { animation: none; } }
+
+#dasc-character .sat { position: absolute; width: 30px; height: 30px; border-radius: 50%; padding: 0; font-size: 13px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
+#dasc-character .sat img { width: 26px; height: 26px; border: 0; object-fit: contain; pointer-events: none; }
+/* Lying across its square, the magnifier needs more room inside the circle. */
+#dasc-character .sat.spot img { width: 22px; height: 22px; }
+#dasc-character .sat.spot { left: -8px; bottom: 2px; }
+#dasc-character .sat.roll { right: -8px; bottom: 2px; }
+#dasc-character .sat:hover, #dasc-character .hand:hover, #dasc-character .act:hover, #dasc-character .stub:hover { border-color: var(--dasc-bone); }
+#dasc-character .hide { position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); width: 26px; height: 12px; padding: 0;
+  background: none; border: 0; font-size: 9px; opacity: .45; }
+#dasc-character .hide:hover { opacity: 1; }
+
+#dasc-character .hand { position: relative; width: 62px; height: 62px; border-radius: 50%; padding: 0; font-size: 22px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center;
+  transition: box-shadow .3s, color .3s, border-color .3s; }
+#dasc-character .hand img { width: 54px; height: 54px; border: 0; border-radius: 50%; object-fit: cover; pointer-events: none; }
+/* A stock pictogram fills its square: smaller, it keeps some air around it. */
+#dasc-character .hand img[src$=".svg"] { width: 38px; height: 38px; }
+#dasc-character .hand.empty { font-size: 16px; color: rgba(217, 212, 193, .35); border-style: dashed; }
+#dasc-character .hand.on { color: var(--dasc-lit); border-color: var(--dasc-lit);
+  box-shadow: 0 0 22px rgba(233, 196, 106, .45), inset 0 0 14px rgba(233, 196, 106, .25); }
+#dasc-character .pips { position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%); display: flex; gap: 3px; }
+#dasc-character .pips i { width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--dasc-bone); background: var(--dasc-bone); }
+#dasc-character .pips i.spent { background: transparent; opacity: .5; }
+#dasc-character .pips.bar { width: 44px; height: 3px; background: rgba(217, 212, 193, .2); }
+#dasc-character .pips.bar b { display: block; height: 100%; background: var(--dasc-bone); }
+
+/* Answers to an attack: only while a combat card of the system waits for this character. */
+#dasc-character .acts { position: absolute; left: 50%; bottom: 142px; transform: translateX(-50%); display: flex; gap: 8px; }
+#dasc-character .acts .from { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); white-space: nowrap;
+  font-style: italic; font-size: 12px; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+#dasc-character .act { width: 36px; height: 36px; border-radius: 50%; padding: 0; font-size: 14px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
+#dasc-character .act:first-of-type, #dasc-character .act:last-of-type { transform: translateY(12px); }
+#dasc-character .act.on { border-color: var(--dasc-lit); color: var(--dasc-lit); }
+
+#dasc-character .stub { width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--dasc-line); opacity: .75;
+  background-color: #111; background-size: cover; background-position: 50% 20%; }
+#dasc-character .stub:hover { opacity: 1; }
+
+#dasc-character .hand.lowered img { filter: grayscale(1) brightness(.6); opacity: .55; }
+#dasc-character .hand.lowered { border-style: dashed; }
+
+/* Period icons are cut-out objects: shown whole, resting on the hand's disc or beside a menu row, never cropped round. */
+#dasc-character .hand img[src*="das-cthulhu/assets/icons/"] { width: 54px; height: 54px; border-radius: 0; object-fit: contain; }

@@ -1,0 +1,100 @@
+/* ================= Party HUD ================= */
+#dasc-party { --dasc-brass: #b89b5e; top: 50%; transform: translateY(-50%) scale(var(--dasc-party-scale, 1)); transform-origin: right center;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+#dasc-party .member { position: relative; width: 70px; cursor: pointer; text-align: center; }
+/* Art deco frames: a stack of layers sharing one outline (brass, dark, brass, dark, portrait). The Keeper picks one. */
+#dasc-party .frame { position: relative; width: 70px; height: 84px; --dark: #100e0b; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6)); }
+#dasc-party .frame > i, #dasc-party .frame > .pic { position: absolute; display: block; clip-path: var(--shape); border-radius: var(--round, 0); }
+#dasc-party .frame > .a { inset: 0; background: var(--dasc-brass); }
+#dasc-party .frame > .b { inset: 1px; background: var(--dark); }
+#dasc-party .frame > .c { inset: 3px; background: var(--dasc-brass); }
+#dasc-party .frame > .d { inset: 4px; background: var(--dark); }
+#dasc-party .frame > .pic { inset: 6px; overflow: hidden; background-size: cover; background-position: 50% 20%; }
+/* Cut corners */
+#dasc-party .f-cut { --k: 8px; --shape: polygon(var(--k) 0, calc(100% - var(--k)) 0, 100% var(--k), 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, var(--k) 100%, 0 calc(100% - var(--k)), 0 var(--k)); }
+/* Stepped corners */
+#dasc-party .f-step { --s: 4px; --t: calc(var(--s) * 2); --shape: polygon(
+  var(--t) 0, calc(100% - var(--t)) 0, calc(100% - var(--t)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) var(--t), 100% var(--t),
+  100% calc(100% - var(--t)), calc(100% - var(--s)) calc(100% - var(--t)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--t)) calc(100% - var(--s)), calc(100% - var(--t)) 100%,
+  var(--t) 100%, var(--t) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--t)), 0 calc(100% - var(--t)),
+  0 var(--t), var(--s) var(--t), var(--s) var(--s), var(--t) var(--s)); }
+/* Arch with a diamond keystone */
+#dasc-party .f-arch { --round: 50% 50% 0 0 / 38% 38% 0 0; }
+#dasc-party .f-arch::after { content: ""; position: absolute; left: 50%; top: -4px; width: 9px; height: 9px; transform: translateX(-50%) rotate(45deg);
+  background: var(--dasc-brass); box-shadow: inset 0 0 0 2px var(--dark), inset 0 0 0 3px var(--dasc-brass); }
+/* Skyscraper: ziggurat top */
+#dasc-party .f-tower { --s: 5px; --shape: polygon(
+  calc(var(--s) * 3) 0, calc(100% - var(--s) * 3) 0, calc(100% - var(--s) * 3) var(--s), calc(100% - var(--s) * 2) var(--s), calc(100% - var(--s) * 2) calc(var(--s) * 2),
+  calc(100% - var(--s)) calc(var(--s) * 2), calc(100% - var(--s)) calc(var(--s) * 3), 100% calc(var(--s) * 3),
+  100% 100%, 0 100%, 0 calc(var(--s) * 3), var(--s) calc(var(--s) * 3), var(--s) calc(var(--s) * 2), calc(var(--s) * 2) calc(var(--s) * 2), calc(var(--s) * 2) var(--s), calc(var(--s) * 3) var(--s)); }
+/* Rising sun: rays behind an arched portrait */
+#dasc-party .f-sun > .d { background: repeating-conic-gradient(from -90deg at 50% 100%, var(--dasc-brass) 0 3deg, var(--dark) 3deg 12deg); }
+#dasc-party .f-sun > .pic { inset: 13px 10px 6px; border-radius: 50% 50% 0 0 / 42% 42% 0 0; box-shadow: 0 0 0 1px var(--dasc-brass), 0 0 0 3px var(--dark), 0 0 0 4px var(--dasc-brass); }
+/* Chevron pilasters */
+#dasc-party .f-chev > .d { background:
+  repeating-linear-gradient(135deg, var(--dasc-brass) 0 1px, transparent 1px 4px) left / 7px 100% no-repeat,
+  repeating-linear-gradient(45deg, var(--dasc-brass) 0 1px, transparent 1px 4px) right / 7px 100% no-repeat,
+  var(--dark); }
+#dasc-party .f-chev > .pic { inset: 6px 12px; box-shadow: 0 0 0 1px var(--dasc-brass); }
+/* Oval medallion */
+#dasc-party .f-oval { --round: 50%; }
+#dasc-party .f-oval::before, #dasc-party .f-oval::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; z-index: 2;
+  transform: translateX(-50%) rotate(45deg); background: var(--dasc-brass); box-shadow: inset 0 0 0 2px var(--dark); }
+#dasc-party .f-oval::before { top: -3px; } #dasc-party .f-oval::after { bottom: -3px; }
+/* Double line with a block at each corner */
+#dasc-party .f-block > .a { box-shadow: 0 0 0 1px var(--dasc-brass); background:
+  linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 top 0 / 5px 5px no-repeat, linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 top 0 / 5px 5px no-repeat,
+  linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 bottom 0 / 5px 5px no-repeat, linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 bottom 0 / 5px 5px no-repeat,
+  var(--dark); }
+#dasc-party .f-block > .b { display: none; }
+/* Painted frames: one picture laid over the portrait, instead of the stacked layers */
+#dasc-party .f-brass > i, #dasc-party .f-tentacles > i { display: none; }
+#dasc-party .f-brass::after, #dasc-party .f-tentacles::after { content: ""; position: absolute; inset: 0; background: center / 100% 100% no-repeat; pointer-events: none; }
+#dasc-party .f-brass::after { background-image: url("../assets/hud/frame-brass.webp"); }
+#dasc-party .f-tentacles::after { background-image: url("../assets/hud/frame-tentacles.webp"); }
+#dasc-party .f-brass > .pic { inset: 6px 5.5px; }
+#dasc-party .f-tentacles > .pic { inset: 6px 7px; }
+/* Brass overrun by the tentacles: they creep from the bottom corners, then from the top ones, with the share of today's
+   sanity margin lost (--lost, 0 to 1). At the daily limit nothing is left of the brass. */
+#dasc-party .f-corrupted > i { display: none; }
+#dasc-party .f-corrupted > .pic { inset: 6px 5.5px; }
+#dasc-party .f-corrupted::before, #dasc-party .f-corrupted::after { content: ""; position: absolute; inset: 0; z-index: 1; background: center / 100% 100% no-repeat; pointer-events: none; }
+#dasc-party .f-corrupted::before { background-image: url("../assets/hud/frame-brass.webp"); opacity: min(1, (1 - var(--lost)) * 6); }
+#dasc-party .f-corrupted::after { background-image: url("../assets/hud/frame-tentacles.webp");
+  --low: min(var(--lost) * 400px, var(--lost) * 34px + 14px); --high: calc((var(--lost) - .25) * 64px);
+  --creep: radial-gradient(circle at 0 100%, #000 calc(var(--low) - 9px), transparent var(--low)), radial-gradient(circle at 100% 100%, #000 calc(var(--low) - 9px), transparent var(--low)),
+    radial-gradient(circle at 0 0, #000 calc(var(--high) - 9px), transparent var(--high)), radial-gradient(circle at 100% 0, #000 calc(var(--high) - 9px), transparent var(--high));
+  -webkit-mask: var(--creep); mask: var(--creep); }
+/* Wounds rise as on the character HUD: the same sheet of blood, smaller (its surface 10px under the picture's top edge). */
+#dasc-party .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); opacity: min(.78, var(--wounds) * 1000); pointer-events: none; }
+#dasc-party .blood::before { content: ""; position: absolute; left: 50%; top: -10px; width: 102px; height: 83px; transform: translateX(-50%);
+  background: url("../assets/hud/wounds.webp") top center / 100% auto no-repeat; }
+#dasc-party .raised { position: absolute; right: -9px; top: -9px; z-index: 2; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  border: 1px solid #f2c84b; background: #1a1508; color: #f2c84b; font-size: 13px; box-shadow: 0 0 10px rgba(242, 200, 75, .55); animation: dasc-raised 1.6s ease-in-out infinite; }
+@keyframes dasc-raised { 50% { transform: translateY(-2px) rotate(-8deg); box-shadow: 0 0 16px rgba(242, 200, 75, .8); } }
+@media (prefers-reduced-motion: reduce) { #dasc-party .raised { animation: none; } }
+#dasc-party .member.mine .frame { --dasc-brass: #e3c987; }
+#dasc-party .name { display: block; margin-top: 2px; font: 12px var(--dasc-title); letter-spacing: .03em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+#dasc-party .more { position: absolute; right: 76px; top: 4px; display: none; width: 150px; padding: 7px 9px; text-align: left;
+  background: var(--dasc-page) center / 300px; border: 1px solid var(--dasc-line); border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .7); }
+#dasc-party .member:hover .more { display: block; }
+#dasc-party .line { display: grid; grid-template-columns: 30px 1fr 42px; gap: 6px; align-items: center; font-size: 12px; }
+#dasc-party .line + .line { margin-top: 4px; }
+#dasc-party .line span:first-child { font: 10px var(--dasc-title); letter-spacing: .08em; opacity: .8; }
+#dasc-party .line span:last-child { text-align: right; }
+#dasc-party .bar { height: 4px; background: rgba(0, 0, 0, .45); }
+#dasc-party .bar b { display: block; height: 100%; }
+#dasc-party .hp b { background: var(--dasc-hp); } #dasc-party .mp b { background: var(--dasc-mp); } #dasc-party .san b { background: var(--dasc-sanity); }
+#dasc-party .toggle, #dasc-party .tool { width: 20px; height: 18px; padding: 0; background: none; border: 0; font-size: 10px; opacity: .5; }
+#dasc-party .toggle:hover, #dasc-party .tool:hover { opacity: 1; }
+#dasc-party .tools { display: flex; gap: 2px; align-items: center; }
+#dasc-party .tool.ask { margin-right: 6px; font-size: 12px; }
+#dasc-party .tool.ask.on { opacity: 1; color: #f2c84b; }
+
+/* Glass over each party portrait: a flat pane, so a slanted streak and a soft top highlight rather than a dome. */
+#dasc-party .pic::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 0 14%, rgba(255, 255, 255, .34) 22%, rgba(255, 255, 255, .10) 36%, transparent 44%, transparent 62%, rgba(255, 255, 255, .07) 68%, transparent 74%),
+    radial-gradient(ellipse 75% 26% at 30% 5%, rgba(255, 255, 255, .42) 0, transparent 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 2px 3px rgba(255, 255, 255, .14), inset 0 -8px 12px rgba(0, 0, 0, .45), inset 0 0 12px rgba(0, 0, 0, .4); }

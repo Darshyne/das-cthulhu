@@ -1,0 +1,33 @@
+/* ================= Popup menu ================= */
+.dasc-menu { z-index: 200; min-width: 150px; max-width: 260px; padding: 4px;
+  background: var(--dasc-page) center / 300px; border: 1px solid var(--dasc-line); border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .7); }
+.dasc-menu header { text-align: left; padding: 3px 8px 5px; font: 12px var(--dasc-title); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.dasc-menu input[type="search"] { width: 100%; height: 24px; margin-bottom: 4px; padding: 0 6px; font: inherit; color: var(--dasc-bone);
+  background: rgba(0, 0, 0, .4); border: 1px solid var(--dasc-line); border-radius: 2px; }
+.dasc-menu .rows { max-height: 46vh; overflow-y: auto; scrollbar-width: thin; }
+.dasc-menu .heading { text-align: left; padding: 6px 8px 2px; font: 10px var(--dasc-title); letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.dasc-menu .rows button { display: flex; align-items: center; gap: 8px; width: 100%; height: auto; padding: 4px 8px; justify-content: flex-start; text-align: left;
+  background: none; border: 0; border-radius: 2px; font-size: 13px; }
+.dasc-menu .rows button[hidden] { display: none; }
+.dasc-menu .rows button:hover { background: rgba(255, 255, 255, .08); }
+.dasc-menu .rows button i { width: 18px; text-align: center; font-size: 12px; opacity: .8; }
+.dasc-menu .rows button img { width: 20px; height: 20px; border: 0; border-radius: 50%; object-fit: cover; }
+.dasc-menu .rows button span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The CoC7 sheet's own hues (Luck, Magic Points, Sanity, Hit Points), lightened to be read on this dark page. */
+.dasc-menu .rows [data-tone="luck"] { color: #cf9a52; }
+.dasc-menu .rows [data-tone="magic"] { color: #98a1d6; }
+.dasc-menu .rows [data-tone="sanity"] { color: #86b46a; }
+.dasc-menu .rows [data-tone="characteristic"] { color: #db6a69; }
+.dasc-menu .heading[data-tone] { opacity: .85; }
+/* A row with a number to set (bullets): − n +, beside the row's own button. */
+.dasc-menu .counted { display: flex; align-items: center; gap: 4px; }
+.dasc-menu .rows .counted > button { flex: 1; min-width: 0; }
+.dasc-menu .stepper { display: flex; align-items: center; flex: none; padding-right: 4px; }
+.dasc-menu .stepper b { min-width: 20px; text-align: center; font-size: 13px; }
+.dasc-menu .rows .stepper button { width: 22px; padding: 5px 0; justify-content: center; }
+.dasc-menu .rows .stepper button i { width: auto; font-size: 10px; }
+.dasc-menu .rows .stepper button:disabled { opacity: .25; pointer-events: none; }
+.dasc-maneuver .form-footer { flex-direction: column; }
+
+/* Period icons are cut-out objects: shown whole, resting on the hand's disc or beside a menu row, never cropped round. */
+.dasc-menu .rows button img[src*="das-cthulhu/assets/icons/"] { width: 24px; height: 24px; margin: -2px; border-radius: 0; object-fit: contain; }

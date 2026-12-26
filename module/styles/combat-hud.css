@@ -1,0 +1,13 @@
+/* ================= Combat HUD ================= */
+#dasc-combat { left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; }
+#dasc-combat .who { position: relative; width: 38px; height: 38px; border: 1px solid var(--dasc-line); border-radius: 50%; cursor: pointer;
+  background-color: #111; background-size: cover; background-position: 50% 20%; }
+#dasc-combat .who.now { width: 52px; height: 52px; border: 2px solid var(--dasc-lit); box-shadow: 0 0 12px rgba(233, 196, 106, .4); }
+#dasc-combat .who.foe { border-color: #b44849; }
+#dasc-combat .who.done { filter: grayscale(1) brightness(.55); }
+#dasc-combat .who.out { filter: grayscale(1) brightness(.3); }
+#dasc-combat .ready { position: absolute; right: -4px; top: -4px; width: 15px; height: 15px; border-radius: 50%; font-size: 7px;
+  background: var(--color-red, #670b0b); color: #fff; display: grid; place-items: center; }
+#dasc-combat .next { width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 10px;
+  background: var(--dasc-well); border: 1px solid var(--dasc-line); display: grid; place-items: center; }
+#dasc-combat .next:hover { border-color: var(--dasc-bone); }

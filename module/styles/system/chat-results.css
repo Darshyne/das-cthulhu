@@ -1,0 +1,54 @@
+/* The look of the CoC7 system — chat: roll results, flat and engraved. The number in ink on the parchment, one ink per level of
+   success, over one, two or three cut rules; a critical and a fumble in negative, bone on a solid block.
+   Marks are the system's icons, redrawn: scripts/system/chat-cards.mjs names them. */
+body.dasc-chat-results .chat-message {
+  --dasc-win: #3a5f1e;
+  --dasc-rules: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M0 1.4 44 .3 100 1.2 58 2.6z'/%3E%3C/svg%3E");
+
+  /* The ink of a level, for the number and the marks above it; a firearm's shot carries its level itself (chat-cards.mjs). */
+  & :is(.dice-result:has(> .dice-total.success-hard), [data-dasc-level="hard"]) { --dasc-win: #1d4f7c; }
+  & :is(.dice-result:has(> .dice-total.success-extreme), [data-dasc-level="extreme"]) { --dasc-win: #6a2a7e; }
+  & :is(.dice-result:has(> .dice-total.critical), .dice-formula.critical) { --dasc-win: var(--dasc-brass); }
+
+  & .dice-roll {
+    & :is(.dice-formula, .dice-total) { background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--dasc-ink); }
+
+    /* The number, and its rules. */
+    & .dice-total {
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 0 0;
+      font-size: 32px; line-height: 1.05; font-weight: 700; word-break: normal; overflow-wrap: anywhere;
+      &::after { content: ""; width: min(150px, 60%); height: 10px; background: currentColor; mask: var(--dasc-rules) center / 100% 100% no-repeat; }
+    }
+
+    & :is(.dice-formula.success, .dice-formula.critical, .dice-total.success, .dice-total.success-regular, .dice-total.success-hard, .dice-total.success-extreme) { color: var(--dasc-win); }
+    & :is(.dice-formula, .dice-total):is(.failure, .fumble) { color: var(--dasc-lose); }
+    & .dice-total.success-hard { --dasc-rules: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M0 1.4 44 .3 100 1.2 58 2.6z'/%3E%3Cpath d='M9 4.6 52 3.7 91 4.7 40 5.8z'/%3E%3C/svg%3E"); }
+    & .dice-total.success-extreme { --dasc-rules: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M0 1.4 44 .3 100 1.2 58 2.6z'/%3E%3Cpath d='M9 4.6 52 3.7 91 4.7 40 5.8z'/%3E%3Cpath d='M20 7.7 47 6.9 80 7.8 55 8.9z'/%3E%3C/svg%3E"); }
+
+    /* In negative. A firearm's shots have no number apart: their line takes the block. */
+    & .dice-total:is(.critical, .fumble), .ranged-results & .dice-formula:is(.critical, .fumble) {
+      color: var(--dasc-bone); background: var(--dasc-win);
+      box-sizing: border-box; width: fit-content; min-width: 46%; max-width: 100%; margin-inline: auto; padding: 5px 16px;
+      &::after { content: none; }
+    }
+    & .dice-total.fumble, .ranged-results & .dice-formula.fumble { background: var(--dasc-lose); }
+
+    /* Marks, in the ink of their line. */
+    & .roll-icons { display: inline-flex; justify-content: center; gap: 5px; color: inherit; }
+    & .roll-icons i { width: auto; }
+    & .roll-icons i:is(.fa-star, .fa-medal, .fa-spider, .fa-skull)::before {
+      content: ""; display: block; width: 30px; height: 30px; background: currentColor; mask: var(--dasc-mark) center / contain no-repeat;
+    }
+    & .fa-star { --dasc-mark: url(../../assets/icons/results/success.webp); }
+    & .fa-medal { --dasc-mark: url(../../assets/icons/results/critical.webp); }
+    & .fa-spider { --dasc-mark: url(../../assets/icons/results/failure.webp); }
+    & .fa-skull { --dasc-mark: url(../../assets/icons/results/fumble.webp); }
+
+    /* The detail of the dice, under the same press. */
+    & .part-header { border-bottom-color: color-mix(in srgb, var(--dasc-ink), transparent 60%); }
+    & .part-total { background: none; border: 0; }
+  }
+
+  & .message-content .coc7-malfunction, & .message-content .coc7-upgrade-failed { color: var(--dasc-lose); }
+  & .message-content .coc7-upgrade-success { color: var(--dasc-win); }
+}

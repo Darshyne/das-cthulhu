@@ -1,0 +1,20 @@
+/* ================= Aiming reticle ================= */
+body.dasc-aiming #board { cursor: crosshair !important; }
+.dasc-aim { position: fixed; left: 0; top: 0; z-index: 70; width: 0; height: 0; pointer-events: none; color: #d9d4c1; opacity: .7; }
+.dasc-aim.ready { opacity: 1; color: #d98080; }
+.dasc-aim .ring { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid currentColor; box-shadow: 0 0 5px rgba(0, 0, 0, .8), inset 0 0 5px rgba(0, 0, 0, .6); }
+.dasc-aim .ring { animation: dasc-aim 1.8s ease-in-out infinite; }
+.dasc-aim .cross { position: absolute; left: -38px; top: -38px; width: 76px; height: 76px; filter: drop-shadow(0 0 2px #000);
+  background: linear-gradient(currentColor, currentColor) 50% 0 / 1.5px 14px, linear-gradient(currentColor, currentColor) 50% 100% / 1.5px 14px,
+    linear-gradient(currentColor, currentColor) 0 50% / 14px 1.5px, linear-gradient(currentColor, currentColor) 100% 50% / 14px 1.5px;
+  background-repeat: no-repeat; }
+.dasc-aim .label { position: absolute; top: 46px; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; color: #d9d4c1;
+  font: italic 14px var(--coc7-font-serif, Lusitana), serif; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.dasc-aim .label small { display: block; font-size: 12px; opacity: .8; }
+.dasc-aim .bullets { display: flex; justify-content: center; gap: 4px; margin: 5px 0 3px; }
+.dasc-aim .bullets:empty { display: none; }
+.dasc-aim .bullets i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #d9d4c1; box-shadow: 0 0 3px #000; }
+.dasc-aim .bullets i.on { background: #d9d4c1; }
+@keyframes dasc-aim { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .dasc-aim .ring { animation: none; } }
