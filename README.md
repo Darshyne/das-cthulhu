@@ -10,7 +10,7 @@ No figures on screen: this is a game of mood first.
   today's sanity margin, and the portrait shivers faintly once half of it is gone (can be turned off). The HUD can
   be hidden.
 - **Hands** — two circles for what the investigator holds. Click a weapon to attack, right-click to reload, put
-  away or change object. Click a lamp, torch, lantern or candle to light it on the token.
+  away or change object, or attack with bare hands, always offered even with a weapon equipped. Click a lamp, torch, lantern or candle to light it on the token.
 - **Magnifier and die** — Spot Hidden in one click; the die opens every roll of the sheet.
 - **Answers to an attack** — Dodge, Fight back, Maneuver and No response appear only while a melee card of the
   system waits for the character, and press that card's buttons.
@@ -23,10 +23,12 @@ No figures on screen: this is a game of mood first.
   many bullets leave, within the weapon's rate and what is left in the magazine: the shots are already loaded on the
   card, only its last button remains to fire. The same rows are in a held firearm's right-click menu once a single
   target is set. The punch is always offered, whatever the hands hold; an investigator or NPC without one on their sheet
-  gets it at the first blow, tied to their own Brawl skill.
+  gets it at the first blow, tied to their own Brawl skill; a punch that lost its skill is tied to it again.
 - **Aiming reticle** — a weapon used from the HUD without a target asks for one: click a token on the map. With a firearm
   that can shoot several times, each further click on the target is one more bullet and Enter validates: the card opens,
-  shots loaded. Right-click or Escape gives up; a setting turns the reticle off.
+  shots loaded. A click on the empty map attacks without a target. Right-click or Escape gives up; a setting turns the reticle off.
+- **Weapon without a skill** — an imported weapon may have lost its link to a skill, and the system then opens a card that
+  cannot be played. A clear warning names the weapon instead, wherever the attack comes from (HUD, token menu, link, macro).
 - **Target released** — once an attack is rolled (firearm, melee or maneuver, wherever it was opened from), its target is no
   longer targeted. Each player can turn this off.
 - **Shots seen and heard** (optional modules below) — when the shots of the system's ranged card are rolled, and once the

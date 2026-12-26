@@ -6,6 +6,8 @@ import { HANDS, ammoOf, handsOf, hold, holdable, kindOf, stow } from "../data/ha
 import { lightOf, litItemId, toggleLight } from "../data/lights.mjs";
 import { ICON_FOLDER, isStock } from "../data/icons.mjs";
 import { gunReadyOf, pendingAttack, respond, setGunReady } from "../data/combat.mjs";
+import { canAttackWith } from "../data/weapon-skill.mjs";
+import { canPunch, fistsOf, isFists, readyFists } from "../data/fists.mjs";
 import { aimWith, needsAim } from "./aim.mjs";
 import { weaponEntries } from "./attack-entries.mjs";
 import { closeOrphanMenu, openMenu } from "./menu.mjs";
@@ -103,14 +105,26 @@ export function renderCharacterHud() {
 
 /* ---------- Actions ---------- */
 
+/** Bare hands, always offered whatever a hand holds, unless it already holds them. */
+function punchEntries(actor, held = null) {
+  if ( isFists(held) || !(fistsOf(actor) || canPunch(actor)) ) return [];
+  return [{ label: t("Menu.Punch"), icon: "fa-hand-fist", apart: true, callback: async event => attackWith(actor, await readyFists(actor), event) }];
+}
+
 function pickObject(actor, hand, anchor) {
-  const entries = holdable(actor).map(item => ({ label: item.name, img: item.img, callback: () => hold(actor, hand, item) }));
-  if ( !entries.length ) entries.push({ heading: true, label: t("Hand.Nothing") });
-  openMenu(anchor, entries, { title: t("Hand.Pick"), search: entries.length > 8 });
+  const objects = holdable(actor).map(item => ({ label: item.name, img: item.img, callback: () => hold(actor, hand, item) }));
+  const search = objects.length > 8;
+  if ( !objects.length ) objects.push({ heading: true, label: t("Hand.Nothing") });
+  // An empty hand has no other menu than this one.
+  const punch = handsOf(actor)[hand] ? [] : punchEntries(actor);
+  if ( !punch.length ) return openMenu(anchor, objects, { title: t("Hand.Pick"), search });
+  openMenu(anchor, [...punch, { heading: true, label: t("Hand.Pick") }, ...objects], { search });
 }
 
 /** Without a target, the reticle asks for one on the map first (aim.mjs). */
-function attackWith(actor, item, event) {
+async function attackWith(actor, item, event) {
+  if ( isFists(item) ) item = await readyFists(actor, item);
+  if ( !canAttackWith(item) ) return;
   if ( needsAim(actor) ) return aimWith(actor, item, !!event?.shiftKey);
   return actor.weaponCheck({ id: item.id }, !!event?.shiftKey);
 }
@@ -142,6 +156,7 @@ function handMenu(actor, hand, anchor) {
       entries.push({ label: t(ready ? "Menu.Lower" : "Menu.Ready"), icon: "fa-gun", callback: () => setGunReady(actor, !ready) });
     }
   }
+  entries.push(...punchEntries(actor, item));
   if ( kind === "light" ) {
     const lit = litItemId(actor) === item.id;
     entries.push({ label: t(lit ? "Menu.LightOff" : "Menu.LightOn"), icon: "fa-lightbulb", callback: () => toggleLight(actor, item) });

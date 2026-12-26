@@ -12,6 +12,7 @@ body.dasc-aiming #board { cursor: crosshair !important; }
 .dasc-aim .label { position: absolute; top: 46px; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; color: #d9d4c1;
   font: italic 14px var(--coc7-font-serif, Lusitana), serif; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
 .dasc-aim .label small { display: block; font-size: 12px; opacity: .8; }
+.dasc-aim.picked .free { display: none; }
 .dasc-aim .bullets { display: flex; justify-content: center; gap: 4px; margin: 5px 0 3px; }
 .dasc-aim .bullets:empty { display: none; }
 .dasc-aim .bullets i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #d9d4c1; box-shadow: 0 0 3px #000; }

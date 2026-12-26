@@ -18,9 +18,10 @@ export function closeOrphanMenu() {
 
 /**
  * @param {HTMLElement} anchor
- * @param {Array<{label: string, icon?: string, img?: string, heading?: boolean, tone?: string, callback?: Function,
+ * @param {Array<{label: string, icon?: string, img?: string, heading?: boolean, tone?: string, apart?: boolean, callback?: Function,
  *   counts?: Array<{value: *, label: string, hint?: string}>, start?: number}>} entries
  *   `tone` colours a row or a heading: "luck", "magic", "sanity" or "characteristic".
+ *   A row set `apart` is an action above a list to search: typing hides it, Enter never takes it.
  *   A row with `counts` carries a − number + stepper; its callback receives the chosen value.
  * @param {{title?: string, search?: boolean, side?: "top"|"right", onClose?: Function}} [options]
  */
@@ -83,14 +84,15 @@ export function openMenu(anchor, entries, { title = "", search = false, side = "
   });
   const input = element.querySelector("input");
   if ( input ) {
+    const isApart = button => !!entries[Number(button.dataset.index)].apart;
     input.addEventListener("input", () => {
       const wanted = input.value.trim().toLocaleLowerCase();
       for ( const button of element.querySelectorAll("button[data-index]") ) {
-        button.hidden = !!wanted && !button.textContent.toLocaleLowerCase().includes(wanted);
+        button.hidden = !!wanted && (isApart(button) || !button.textContent.toLocaleLowerCase().includes(wanted));
       }
     });
     input.addEventListener("keydown", event => {
-      if ( event.key === "Enter" ) element.querySelector("button[data-index]:not([hidden])")?.click();
+      if ( event.key === "Enter" ) [...element.querySelectorAll("button[data-index]")].find(button => !button.hidden && !isApart(button))?.click();
       event.stopPropagation();
     });
     input.focus();

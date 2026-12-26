@@ -1,5 +1,6 @@
 // Combat state read from the CoC7 system, and the few writes the system itself does from its tracker and cards.
 import { MODULE_ID, SYSTEM_ID, t } from "../constants.mjs";
+import { canAttackWith } from "./weapon-skill.mjs";
 
 const MELEE = "CoC7ChatCombatMelee";
 const TARGET = 1;   // CoC7ChatCombatMelee.participant.target
@@ -165,6 +166,24 @@ export function bulletChoices(item, mode) {
   return { choices, start: 0 };
 }
 
+/**
+ * Attack nobody. The system asks « continue without a target? » unless its own setting says not to; the player has just
+ * answered. That setting is read before the first wait of the call: it only needs to say yes until the call returns.
+ */
+export function attackNobody(actor, item) {
+  if ( !canAttackWith(item) ) return;
+  canvas.tokens.setTargets([]);
+  const { settings } = game, own = Object.getOwnPropertyDescriptor(settings, "get"), read = settings.get;
+  settings.get = function(namespace, key, ...rest) {
+    return ((namespace === SYSTEM_ID) && (key === "disregardNoTargets")) || read.call(this, namespace, key, ...rest);
+  };
+  try { return actor.weaponCheck({ id: item.id }); }
+  finally {
+    if ( own ) Object.defineProperty(settings, "get", own);
+    else delete settings.get;
+  }
+}
+
 /** Wait until a test is true, at most `time` ms. */
 async function until(test, time) {
   for ( const end = performance.now() + time; performance.now() < end; ) {
@@ -192,6 +211,7 @@ async function pressRanged(message, selector, stored) {
  * @param {number[]} [volleys]  Bullets of each shot to load (see bulletChoices); none leaves the card to the player.
  */
 export async function attack(actor, item, target, mode = null, volleys = []) {
+  if ( !canAttackWith(item) ) return;
   target?.setTarget(true, { releaseOthers: true });
   if ( !mode ) return actor.weaponCheck({ id: item.id });
   const created = new Promise(done => {

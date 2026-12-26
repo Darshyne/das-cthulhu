@@ -1,6 +1,7 @@
 // Bare hands: the unarmed attack of a sheet, and a way to give it one when it has none.
 import { SYSTEM_ID, t } from "../constants.mjs";
 import { attack } from "./combat.mjs";
+import { hasUsableSkill } from "./weapon-skill.mjs";
 
 const BRAWL = "i.skill.fighting-brawl";
 const PUNCH = "i.weapon.brawl";
@@ -33,20 +34,29 @@ function brawlSkillOf(actor) {
   return skills.find(skill => cocId(skill) === BRAWL) ?? skills.find(skill => BRAWL_NAME.test(plain(skill.name))) ?? null;
 }
 
-/** Attack with bare hands; a sheet without any gets the system's unarmed weapon first (1D3 + damage bonus). */
-export async function punch(actor, target) {
-  let item = fistsOf(actor);
-  if ( !item ) {
-    // Without the skill on the sheet, the system adds it at its base value.
-    const skill = brawlSkillOf(actor) ?? await actor.getItemOrAdd(BRAWL, "skill");
-    [item] = await actor.createEmbeddedDocuments("Item", [{
-      name: t("Weapon.Punch"), type: "weapon", img: "icons/skills/melee/unarmed-punch-fist.webp",
-      system: {
-        skill: { main: { id: skill?.id ?? "", name: skill?.name ?? BRAWL } },
-        range: { normal: { damage: "1D3" } }, properties: { addb: true, rngd: false }
-      },
-      flags: { [SYSTEM_ID]: { cocidFlag: { id: PUNCH, lang: game.i18n.lang, priority: 0 } } }
-    }]);
+/**
+ * The bare hands of a sheet, ready to strike. A sheet without any gets the system's unarmed weapon (1D3 + damage bonus);
+ * fists that lost their skill are tied to Brawl again (docs/SPEC-ARMES.md, M3).
+ */
+export async function readyFists(actor, item = fistsOf(actor)) {
+  if ( item && hasUsableSkill(item) ) return item;
+  // Without the skill on the sheet, the system adds it at its base value.
+  const skill = brawlSkillOf(actor) ?? await actor.getItemOrAdd(BRAWL, "skill");
+  const main = { id: skill?.id ?? "", name: skill?.name ?? BRAWL };
+  if ( item ) {
+    await item.update({ "system.skill.main": main });
+    return item;
   }
-  return item ? attack(actor, item, target) : null;
+  const [created] = await actor.createEmbeddedDocuments("Item", [{
+    name: t("Weapon.Punch"), type: "weapon", img: "icons/skills/melee/unarmed-punch-fist.webp",
+    system: { skill: { main }, range: { normal: { damage: "1D3" } }, properties: { addb: true, rngd: false } },
+    flags: { [SYSTEM_ID]: { cocidFlag: { id: PUNCH, lang: game.i18n.lang, priority: 0 } } }
+  }]);
+  return created ?? null;
+}
+
+/** Attack a token with bare hands. */
+export async function punch(actor, target, item) {
+  const fists = await readyFists(actor, item);
+  return fists ? attack(actor, fists, target) : null;
 }

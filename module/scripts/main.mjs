@@ -10,6 +10,7 @@ import { registerSettings } from "./settings.mjs";
 import { registerSettingsMenu } from "./ui/settings-window.mjs";
 import { registerLightHooks } from "./data/lights.mjs";
 import { registerCombatHooks } from "./data/combat.mjs";
+import { registerWeaponSkill } from "./data/weapon-skill.mjs";
 import { registerManeuverSocket } from "./data/maneuver.mjs";
 import { registerReleaseTarget } from "./data/release-target.mjs";
 import { installMotion } from "./move/motion.mjs";
@@ -53,6 +54,7 @@ Hooks.once("init", () => {
   });
   registerSettingsMenu();
   if ( !isCoC7() ) return;
+  registerWeaponSkill();
   registerIcons();
   registerConditions();
   registerChatCards();

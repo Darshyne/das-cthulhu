@@ -31,7 +31,9 @@ export function attackEntries(actor, target) {
   const weapons = held.length ? held : actor.items.filter(item => item.type === "weapon").slice(0, 8);
   const fists = fistsOf(actor);
   if ( fists && !weapons.some(isFists) ) weapons.push(fists);
-  const entries = weapons.flatMap(item => weaponEntries(actor, item, target));
+  const entries = weapons.flatMap(item => isFists(item)
+    ? [{ label: t("Menu.AttackWith", { name: item.name }), img: item.img, callback: () => punch(actor, target, item) }]
+    : weaponEntries(actor, item, target));
   if ( !fists && canPunch(actor) ) {
     entries.push({ label: t("Menu.AttackWith", { name: t("Weapon.Punch") }), icon: "fa-hand-fist", callback: () => punch(actor, target) });
   }

@@ -1,9 +1,9 @@
 // Aiming reticle: a weapon used from the hands HUD without a target first asks for one on the map. One click picks the
 // token and the attack leaves. With a firearm that can shoot several times, each further click on it is one more bullet and
-// Enter fires: no time limit. Right-click or Escape gives up.
+// Enter fires: no time limit. A click on the empty map attacks without a target. Right-click or Escape gives up.
 import { escape, setting, t } from "../constants.mjs";
 import { tokenOf } from "../data/actor.mjs";
-import { attack, bulletChoices, firingModes } from "../data/combat.mjs";
+import { attack, attackNobody, bulletChoices, firingModes } from "../data/combat.mjs";
 
 const DOUBLE_CLICK = 500;   // ms
 const MAX_DOTS = 10;
@@ -22,9 +22,11 @@ const others = token => canvas.tokens.placeables.filter(other => (other !== toke
 /** The user aims at someone else than the attacker: nothing to ask. */
 const hasTarget = token => [...game.user.targets].some(target => target !== token);
 
+const pointAt = event => canvas.canvasCoordinatesFromClient({ x: event.clientX, y: event.clientY });
+
 /** The token to shoot at under the pointer, the topmost first. */
 function tokenAt(event, token) {
-  const point = canvas.canvasCoordinatesFromClient({ x: event.clientX, y: event.clientY });
+  const point = pointAt(event);
   return others(token).filter(other => other.bounds.contains(point.x, point.y))
     .sort((a, b) => (b.document.elevation - a.document.elevation) || (b.document.sort - a.document.sort))[0] ?? null;
 }
@@ -40,6 +42,7 @@ function draw() {
   const { element, bullets, most } = current;
   element.style.transform = `translate(${pointer.x}px, ${pointer.y}px)`;
   element.classList.toggle("ready", !!current.over);
+  element.classList.toggle("picked", !!current.target);
   // One dot per bullet that can leave (only the loaded ones for a very long burst); no figures.
   const left = (most <= MAX_DOTS) ? most - bullets : 0;
   element.querySelector(".bullets").innerHTML = (most > 1) ? `<i class="on"></i>`.repeat(bullets) + "<i></i>".repeat(left) : "";
@@ -78,6 +81,15 @@ function onPick(token) {
   close(true);
 }
 
+/** The empty map: attack without a target. Once a bullet is aimed at someone, a slip of the hand must not lose it. */
+function onNowhere() {
+  const { actor, item, target } = current;
+  if ( target ) return;
+  holdClicks();
+  close();
+  if ( actor.items.has(item.id) ) attackNobody(actor, item);
+}
+
 const swallow = event => { event.preventDefault(); event.stopImmediatePropagation(); };
 
 /** The second half of a double-click, once the attack has left, must not reach Foundry: it would select the target. */
@@ -100,7 +112,7 @@ export function aimWith(actor, item, fast = false) {
   element.className = "dasc-aim";
   const most = mostBullets(item);
   element.innerHTML = `<div class="ring"></div><div class="cross"></div>
-    <div class="label">${escape(t("Aim.Target", { name: item.name }))}<div class="bullets"></div>${(most > 1) ? `<small>${escape(t("Aim.Bullets"))}</small>` : ""}</div>`;
+    <div class="label">${escape(t("Aim.Target", { name: item.name }))}<div class="bullets"></div>${(most > 1) ? `<small>${escape(t("Aim.Bullets"))}</small>` : ""}<small class="free">${escape(t("Aim.Nobody"))}</small></div>`;
   document.body.append(element);
   // Enter must reach the reticle, not a chat message left unfinished.
   document.activeElement?.blur();
@@ -122,7 +134,9 @@ export function aimWith(actor, item, fast = false) {
     swallow(event);
     pointer = { x: event.clientX, y: event.clientY };
     const picked = tokenAt(event, token);
+    const { x, y } = pointAt(event);
     if ( picked ) onPick(picked);
+    else if ( !token?.bounds.contains(x, y) ) onNowhere();
   });
   on("keydown", event => {
     if ( event.key === "Escape" ) { swallow(event); close(); }
