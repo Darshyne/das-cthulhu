@@ -733,7 +733,7 @@ const CLOTHES = [
 
 /** Pictures of the interface itself, never given to an item. */
 export const HUD_ICONS = {
-  "die": "green glass die"
+  "die": "green glass twenty-sided die, a triangular facet to the front"
 };
 
 /** Answers to a melee attack, flat: shown by the class `dasc-reaction` (base.css). */

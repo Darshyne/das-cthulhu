@@ -11,7 +11,7 @@ No figures on screen: this is a game of mood first.
   be hidden.
 - **Hands** — two circles for what the investigator holds. Click a weapon to attack, right-click to reload, put
   away or change object, or attack with bare hands, always offered even with a weapon equipped. Click a lamp, torch, lantern or candle to light it on the token.
-- **Magnifier and die** — Spot Hidden in one click; the die opens every roll of the sheet.
+- **Magnifier and die** — Spot Hidden in one click; the die turns under the mouse and opens every roll of the sheet.
 - **Answers to an attack** — Dodge, Fight back, Maneuver and No response appear only while a melee card of the
   system waits for the character, and press that card's buttons. Flat drawings, of the same hand as the states.
 - **Party frames** — portrait and name; HP, SAN and MP on hover, for the Keeper and for a player's own character.

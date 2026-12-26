@@ -39,6 +39,11 @@
 #dasc-character .sat.spot img { width: 22px; height: 22px; }
 #dasc-character .sat.spot { left: -8px; bottom: 2px; }
 #dasc-character .sat.roll { right: -8px; bottom: 2px; }
+/* The die turns under the mouse, and is back at once to where it started when the mouse leaves. */
+#dasc-character .sat.roll img { width: 23px; height: 23px; }
+#dasc-character .sat.roll:hover img { animation: dasc-die .8s linear infinite; }
+@keyframes dasc-die { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { #dasc-character .sat.roll:hover img { animation: none; } }
 #dasc-character .sat:hover, #dasc-character .hand:hover, #dasc-character .act:hover, #dasc-character .stub:hover { border-color: var(--dasc-bone); }
 #dasc-character .hide { position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); width: 26px; height: 12px; padding: 0;
   background: none; border: 0; font-size: 9px; opacity: .45; }
