@@ -64,6 +64,7 @@ LONGGUN_CROPS["auto-shotgun"].at = [0.53, 0.47];
 LONGGUN_CROPS["garand"].at = [0.53, 0.46];
 // Short enough to be shown nearly whole, or whole.
 LONGGUN_CROPS["bergmann"] = { zoom: 0.7, at: [0.37, 0.45] };
+LONGGUN_CROPS["air-rifle"] = { zoom: 0.6, at: [0.5, 0.5] };
 LONGGUN_CROPS["single-barrel"] = { zoom: 0.68, at: [0.52, 0.42] };
 delete LONGGUN_CROPS["sawn-off"];
 
@@ -131,6 +132,10 @@ export const OTHER_ICONS = {
   "torch": "burning torch",
   "lewis-gun": "Lewis light machine gun",
   "vickers": "Vickers heavy machine gun",
+  "gatling": "Gatling gun on its carriage",
+  "flare-gun": "brass signal pistol",
+  "air-rifle": "Victorian air rifle with a pressure sphere (Colonel Moran's)",
+  "boomerang": "war boomerang",
   "bar": "Browning automatic rifle M1918",
   "ritual-dagger": "sacrificial dagger",
   "dynamite": "sticks of dynamite",
@@ -518,6 +523,10 @@ const RITUAL_DAGGER = ["ritual-dagger", /(ritual|sacrificial) (dagger|knife)|(da
 const OTHER = [
   ...EXPLOSIVES,
   RITUAL_DAGGER,
+  ["gatling", /gatling/],
+  ["flare-gun", /flare (gun|pistol)|signal pistol|very pistol|pistolet (de signalisation|lance-?fusees?)|lance-?fusees?/],
+  ["air-rifle", /^(?!.*(plomb|pellet|\bbb\b)).*(air comprime|\bair[- ](rifle|gun)\b)/],
+  ["boomerang", /boomerang/],
   ["lewis-gun", /\blewis\b/],
   ["vickers", /vickers/],
   ["bar", /browning auto(matic)? rifle|\bm1918\b|fusil[- ]mitrailleur/],
