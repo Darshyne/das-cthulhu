@@ -43,7 +43,9 @@ export const LONGGUN_ICONS = {
   "rifle-22": "light .22 rifle",
   "single-barrel": "single-barrelled shotgun, broken open",
   "sawn-off": "sawn-off double-barrelled shotgun",
-  "auto-shotgun": "semi-automatic shotgun (Browning Auto-5)"
+  "auto-shotgun": "semi-automatic shotgun (Browning Auto-5)",
+  "bergmann": "Bergmann MP18/MP28 submachine gun",
+  "garand": "M1 Garand rifle"
 };
 
 /**
@@ -59,7 +61,9 @@ LONGGUN_CROPS["martini-henry"].at = [0.53, 0.48];
 LONGGUN_CROPS["elephant-gun"].at = [0.47, 0.46];
 LONGGUN_CROPS["rifle-22"].at = [0.47, 0.47];
 LONGGUN_CROPS["auto-shotgun"].at = [0.53, 0.47];
+LONGGUN_CROPS["garand"].at = [0.53, 0.46];
 // Short enough to be shown nearly whole, or whole.
+LONGGUN_CROPS["bergmann"] = { zoom: 0.7, at: [0.37, 0.45] };
 LONGGUN_CROPS["single-barrel"] = { zoom: 0.68, at: [0.52, 0.42] };
 delete LONGGUN_CROPS["sawn-off"];
 
@@ -171,7 +175,17 @@ export const GEAR_ICONS = {
   "rifle-ammo": "rifle cartridges",
   "shotgun-shells": "shotgun shells",
   "magazine": "box magazine, clip",
-  "drum-magazine": "drum magazine",
+  "drum-magazine": "Thompson drum magazine",
+  "pocket-magazine": "slim magazine of a pocket pistol",
+  "luger-magazine": "Luger P08 magazine",
+  "pistol-clip": "Mauser C96 stripper clip",
+  "rifle-clip": "rifle stripper clip",
+  "thompson-magazine": "Thompson box magazine",
+  "bergmann-magazine": "Bergmann MP18/MP28 stick magazine",
+  "snail-drum": "snail drum, for the Bergmann and the Luger",
+  "bar-magazine": "Browning automatic rifle magazine",
+  "lewis-pan": "Lewis gun pan magazine",
+  "ammo-belt": "machine gun belt",
   "arrows": "arrows, bolts",
   // Everyday things.
   "cigarettes": "cigarette case",
@@ -418,12 +432,16 @@ const DOUBLE = /elephant|\b2b\b|deux coups|double|juxtapos/;
 const LEVER = /levier|lever|winchester|marlin/;
 // Long guns with a picture of their own, by kind; the rest take their family's.
 const OWN_LONG = {
+  smg: [
+    ["bergmann", /bergmann|\bmp ?-?(18|28)\b/]
+  ],
   shotgun: [
     ["sawn-off", /\bscies?\b|sawed|sawn/],
     ["single-barrel", /\b(1|un|one) (canon|coup|barrel)\b|\b1[bc]\b|single/],
     ["auto-shotgun", /semi-?auto|\bauto-?5\b/]
   ],
   rifle: [
+    ["garand", /garand|^(?!.*(carbine|carabine)).*\bm1\b/],
     ["musket", /musket|mousquet|brown bess|\bsilex\b|flintlock|pennsylvani|kentucky|springfield \.?58/],
     ["martini-henry", /martini/],
     ["elephant-gun", /elephant/],
@@ -523,6 +541,28 @@ export function otherKeys(name, id = "") {
   return key ? [key] : [];
 }
 
+// Magazines, clips and belts named after their weapon; the others take the plain magazine or drum.
+const both = (a, b) => new RegExp(`(${a}).*(${b})|(${b}).*(${a})`);
+const MAG = "\\bchargeurs?\\b|\\bmagazines?\\b|\\bmags?\\b|\\bclips?\\b";
+const DRUM = "\\btambours?\\b|\\bdrums?\\b";
+const BERGMANN = "bergmann|\\bmp ?-?(?:18|28)\\b";
+const MAGAZINES = [
+  ["snail-drum", /snail[- ](drum|mag)|(tambour|chargeur) escargot/],
+  ["snail-drum", both(DRUM, `${BERGMANN}|\\bluger\\b`)],
+  ["lewis-pan", both(`${MAG}|${DRUM}|\\bplateaux?\\b|\\bpans?\\b`, "\\blewis\\b")],
+  ["drum-magazine", both(DRUM, "thompson")],
+  ["ammo-belt", /bandes? (de|a) (cartouches|munitions|mitrailleuse)|(ammo|ammunition|machine[- ]?gun) belt/],
+  ["ammo-belt", both("\\bbandes?\\b|\\bbelts?\\b", "vickers|mitrailleuse|machine[- ]?gun")],
+  ["thompson-magazine", both(MAG, "thompson")],
+  ["bergmann-magazine", both(MAG, BERGMANN)],
+  ["bar-magazine", both(MAG, "\\bbar\\b|\\bm1918\\b|fusil[- ]mitrailleur|browning auto(?:matic)? rifle")],
+  ["luger-magazine", both(MAG, "\\bluger\\b|\\bp-?08\\b")],
+  ["pistol-clip", both(MAG, "\\bc-?96\\b|mauser(?!.*(?:98|fusil|rifle))")],
+  ["rifle-clip", /lames?[- ]chargeurs?|stripper clip|en[- ]bloc clip/],
+  ["rifle-clip", both("\\bchargeurs?\\b|\\bclips?\\b", "\\bfusil|carabine|\\brifle|enfield|springfield|mosin|garand|mauser")],
+  ["pocket-magazine", both(MAG, "\\.(?:22|25|32)\\b|6[.,]35|7[.,]65|de poche|pocket")]
+];
+
 // By name, the first that matches: a newspaper before a diary ("journal").
 const GEAR = [
   ...EXPLOSIVES,
@@ -534,6 +574,7 @@ const GEAR = [
   ["amulet", /amulet|talisman|medaillon|elder sign|signe des anciens/],
   ["scroll", /\bscrolls?\b|parchemin|parchment/],
   ["strange-vial", /\bfioles?\b|\bpotions?\b|strange (vial|liquid)/],
+  ...MAGAZINES,
   ["drum-magazine", /drum magazine|chargeur (camembert|tambour|a tambour)/],
   ["magazine", /\bchargeurs?\b|(pistol|rifle|spare|ammo) magazine|\bclips? of\b|stripper clip/],
   ["shotgun-shells", /shotgun (shells?|cartridges?|ammo)|cartouches? (de chasse|de fusil de chasse|calibre)|chevrotines?/],
