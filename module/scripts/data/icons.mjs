@@ -21,6 +21,8 @@ export const HANDGUN_ICONS = {
   "auto-9mm": "9 mm automatic (Steyr M1912)",
   "luger-p08": "Luger P08",
   "mauser-c96": "Mauser C96",
+  "walther-ppk": "Walther PPK",
+  "walther-p38": "Walther P38",
   "revolver-32": ".32 or 7.65 mm revolver",
   "revolver-38": ".38 or 9 mm revolver",
   "revolver-41": ".41 revolver",
@@ -45,7 +47,10 @@ export const LONGGUN_ICONS = {
   "sawn-off": "sawn-off double-barrelled shotgun",
   "auto-shotgun": "semi-automatic shotgun (Browning Auto-5)",
   "bergmann": "Bergmann MP18/MP28 submachine gun",
-  "garand": "M1 Garand rifle"
+  "garand": "M1 Garand rifle",
+  "m1-carbine": "M1 carbine",
+  "mp40": "MP38/MP40 submachine gun",
+  "sten": "Sten submachine gun"
 };
 
 /**
@@ -65,6 +70,10 @@ LONGGUN_CROPS["garand"].at = [0.53, 0.46];
 // Short enough to be shown nearly whole, or whole.
 LONGGUN_CROPS["bergmann"] = { zoom: 0.7, at: [0.37, 0.45] };
 LONGGUN_CROPS["air-rifle"] = { zoom: 0.6, at: [0.5, 0.5] };
+LONGGUN_CROPS["mp40"] = { zoom: 0.72, at: [0.36, 0.4] };
+LONGGUN_CROPS["sten"] = { zoom: 0.75, at: [0.4, 0.42] };
+LONGGUN_CROPS["bren"] = { zoom: 0.7, at: [0.42, 0.4] };
+LONGGUN_CROPS["mg42"] = { zoom: 0.68, at: [0.38, 0.4] };
 LONGGUN_CROPS["single-barrel"] = { zoom: 0.68, at: [0.52, 0.42] };
 delete LONGGUN_CROPS["sawn-off"];
 
@@ -132,6 +141,8 @@ export const OTHER_ICONS = {
   "torch": "burning torch",
   "lewis-gun": "Lewis light machine gun",
   "vickers": "Vickers heavy machine gun",
+  "bren": "Bren light machine gun",
+  "mg42": "MG42 machine gun",
   "gatling": "Gatling gun on its carriage",
   "flare-gun": "brass signal pistol",
   "air-rifle": "Victorian air rifle with a pressure sphere (Colonel Moran's)",
@@ -381,6 +392,8 @@ const FAMILIES = [
   ["derringer", /derringer/],
   ["duo", /\b(cz|z|dusek)[ -]?duo\b|\bduo[ -]?cz\b/],
   ["luger", /luger|parabellum|\bp-?08\b/],
+  ["ppk", /\bppk?\b/],
+  ["p38", /\bp[ -]?38\b/],
   ["mauser", /mauser|\bc-?96\b/],
   ["flintlock", /silex|flintlock/],
   ["revolver", /revolver|webley|nagant|magnum/],
@@ -396,6 +409,8 @@ const FALLBACKS = {
   duo: ["cz-duo", "auto-25", "auto-22", "auto-32"],
   luger: ["luger-p08", "auto-32", "auto-45"],
   mauser: ["mauser-c96", "auto-32", "auto-45"],
+  ppk: ["walther-ppk", "auto-32", "auto-22"],
+  p38: ["walther-p38", "auto-9mm", "auto-38"],
   flintlock: ["flintlock"],
   revolver: ["revolver-38", "revolver-45", "revolver-32", "revolver-41"],
   auto: ["auto-45", "auto-32", "auto-38", "auto-22", "auto-25"]
@@ -438,7 +453,9 @@ const LEVER = /levier|lever|winchester|marlin/;
 // Long guns with a picture of their own, by kind; the rest take their family's.
 const OWN_LONG = {
   smg: [
-    ["bergmann", /bergmann|\bmp ?-?(18|28)\b/]
+    ["bergmann", /bergmann|\bmp ?-?(18|28)\b/],
+    ["mp40", /\bmp ?-?(38|40)\b|schmeisser/],
+    ["sten", /\bsten\b/]
   ],
   shotgun: [
     ["sawn-off", /\bscies?\b|sawed|sawn/],
@@ -446,6 +463,7 @@ const OWN_LONG = {
     ["auto-shotgun", /semi-?auto|\bauto-?5\b/]
   ],
   rifle: [
+    ["m1-carbine", /(carbine|carabine).*\bm1\b|\bm1\b.*(carbine|carabine)/],
     ["garand", /garand|^(?!.*(carbine|carabine)).*\bm1\b/],
     ["musket", /musket|mousquet|brown bess|\bsilex\b|flintlock|pennsylvani|kentucky|springfield \.?58/],
     ["martini-henry", /martini/],
@@ -528,6 +546,8 @@ const OTHER = [
   ["air-rifle", /^(?!.*(plomb|pellet|\bbb\b)).*(air comprime|\bair[- ](rifle|gun)\b)/],
   ["boomerang", /boomerang/],
   ["lewis-gun", /\blewis\b/],
+  ["bren", /\bbren\b/],
+  ["mg42", /\bmg ?-?(34|42)\b/],
   ["vickers", /vickers/],
   ["bar", /browning auto(matic)? rifle|\bm1918\b|fusil[- ]mitrailleur/],
   ["vickers", /(?<!sub[- ]?)machine[- ]?guns?\b|mitrailleuse/],
