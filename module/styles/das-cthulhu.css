@@ -143,10 +143,10 @@
   linear-gradient(var(--dasc-brass), var(--dasc-brass)) left 0 bottom 0 / 5px 5px no-repeat, linear-gradient(var(--dasc-brass), var(--dasc-brass)) right 0 bottom 0 / 5px 5px no-repeat,
   var(--dark); }
 #dasc-party .f-block > .b { display: none; }
-/* Wounds rise in red over the portrait, as on the character HUD. */
-#dasc-party .blood { position: absolute; left: 0; right: 0; bottom: 0; transition: height .5s; pointer-events: none;
-  background: linear-gradient(to top, color-mix(in oklab, var(--dasc-hp), transparent 12%), color-mix(in oklab, var(--dasc-hp), transparent 35%)); mix-blend-mode: multiply; }
-#dasc-party .blood::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #c8494b; opacity: .7; }
+/* Wounds rise as on the character HUD: the same sheet of blood, smaller (its surface 10px under the picture's top edge). */
+#dasc-party .blood { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--wounds) * 100%); opacity: min(.78, var(--wounds) * 1000); pointer-events: none; }
+#dasc-party .blood::before { content: ""; position: absolute; left: 50%; top: -10px; width: 102px; height: 83px; transform: translateX(-50%);
+  background: url("../assets/hud/wounds.webp") top center / 100% auto no-repeat; }
 #dasc-party .raised { position: absolute; right: -9px; top: -9px; z-index: 2; width: 26px; height: 26px; padding: 0; border-radius: 50%;
   border: 1px solid #f2c84b; background: #1a1508; color: #f2c84b; font-size: 13px; box-shadow: 0 0 10px rgba(242, 200, 75, .55); animation: dasc-raised 1.6s ease-in-out infinite; }
 @keyframes dasc-raised { 50% { transform: translateY(-2px) rotate(-8deg); box-shadow: 0 0 16px rgba(242, 200, 75, .8); } }

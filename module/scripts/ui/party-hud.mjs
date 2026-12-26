@@ -56,7 +56,7 @@ function html() {
     const hand = raised.has(actor.id)
       ? `<button type="button" class="raised" data-action="lower" data-tooltip="${escape(t("Party.Raised", { name: actor.name }))}"><i class="fa-solid fa-hand"></i></button>` : "";
     return `<div class="member${actor.id === mine ? " mine" : ""}" data-actor="${actor.id}" ${canDrop ? 'draggable="true"' : ""}>
-      <div class="frame f-${frame}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="pic" style="background-image:url('${escape(actor.img)}')"><div class="blood" style="height:${Math.round(woundsOf(actor) * 100)}%"></div></div></div>
+      <div class="frame f-${frame}"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="pic" style="background-image:url('${escape(actor.img)}')"><div class="blood" style="--wounds:${woundsOf(actor).toFixed(3)}"></div></div></div>
       ${hand}
       <span class="name">${escape(actor.name)}</span>
       ${more(actor)}
