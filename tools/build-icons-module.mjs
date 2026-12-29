@@ -10,6 +10,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ID = "coc7-period-icons";
 const PREFIX = "CPI";
 const PARENT = "das-cthulhu";
+/** The module's own public repository: its releases carry the manifest and the zip. */
+const REPO = `https://github.com/Darshyne/${ID}`;
 /** The pictures of objects; the HUD's, the states' and the chat's stay with DAS · Cthulhu. */
 const FAMILIES = ["weapons", "lights", "clothes", "gear", "vehicles"];
 
@@ -109,6 +111,11 @@ write("module.json", `${JSON.stringify({
   description: `${count} painted pictures of the 1920s to 1940s in place of the stock icons of Call of Cthulhu 7e items: weapons, light sources, clothes, books, gear and vehicles. Display only: nothing is written in the world. The icons of DAS · Cthulhu, on their own.`,
   version: parent.version,
   authors: parent.authors,
+  url: REPO,
+  manifest: `${REPO}/releases/latest/download/module.json`,
+  download: `${REPO}/releases/download/v${parent.version}/${ID}-v${parent.version}.zip`,
+  readme: `${REPO}#readme`,
+  bugs: `${REPO}/issues`,
   license: "LICENSE",
   compatibility: parent.compatibility,
   relationships: parent.relationships,
@@ -123,6 +130,14 @@ ${FAMILIES.map(family => `${files[family].length} ${family}`).join(", ")}.
 
 These are the icons of [DAS · Cthulhu](${parent.url}), on their own, for a table that wants the pictures without the
 rest of the interface. When DAS · Cthulhu is active, this module does nothing: DAS · Cthulhu already shows them.
+
+## Install
+
+In Foundry, **Add-on Modules → Install Module**, paste this manifest URL:
+
+\`\`\`
+${REPO}/releases/latest/download/module.json
+\`\`\`
 
 ## What it does
 
@@ -155,7 +170,7 @@ $dir = (Resolve-Path -LiteralPath $env:CPI_DIR).Path; $target = $env:CPI_ZIP
 if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target }
 $zip = [System.IO.Compression.ZipFile]::Open($target, "Create")
 try {
-  Get-ChildItem -LiteralPath $dir -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\\\.git\\\\' } | Sort-Object FullName | ForEach-Object {
+  Get-ChildItem -LiteralPath $dir -Recurse -File | Where-Object { ($_.FullName -notmatch '\\\\\\.git\\\\') -and ($_.Name -notmatch '^\\.git') } | Sort-Object FullName | ForEach-Object {
     [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $_.FullName.Substring($dir.Length + 1).Replace("\\", "/"), "Optimal")
   }
 } finally { $zip.Dispose() }
