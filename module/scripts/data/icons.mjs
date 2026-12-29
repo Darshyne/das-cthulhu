@@ -316,7 +316,20 @@ export const GEAR_ICONS = {
   "steamer-trunk": "steamer trunk",
   "travel-bag": "travelling bag",
   "patent-leather-case": "patent leather case",
-  "suitcase": "suitcase"
+  "suitcase": "suitcase",
+  // Communications, games, music, outings.
+  "telephone": "candlestick telephone",
+  "radio": "radio set with its horn",
+  "telegraph": "telegraph key and sounder",
+  "phonograph": "horn gramophone",
+  "record": "shellac record in its sleeve",
+  "talking-board": "spirit board and planchette",
+  "playing-cards": "deck of playing cards",
+  "chess-set": "chess set",
+  "violin": "violin and bow",
+  "camera-film": "roll of camera film",
+  "postcard": "picture postcards",
+  "ticket": "tickets: train, ship, tram, show"
 };
 
 /** Clothes, after the fashion pages of the 1920s equipment list. */
@@ -744,7 +757,20 @@ const GEAR = [
   ["steamer-trunk", /\bmalle\b|(steamer|travel) trunk|^trunk$/],
   ["travel-bag", /sac de voyage|travel(l?ing)? bag/],
   ["patent-leather-case", /cuir verni|patent leather/],
-  ["suitcase", /\bvalises?\b|suit ?case/]
+  ["suitcase", /\bvalises?\b|suit ?case/],
+  // A ticket first: "ticket for a radio show". The equipment list names some by their distance or their class alone.
+  ["ticket", /^(billets?|tickets?)\b|\btickets?$|^places? (de|dans un) (cinema|theatre)|^concert, |^\d[\d\s]* km$|^(entrepont|premiere classe|deuxieme classe), aller/],
+  ["postcard", /cartes? postales?|post ?cards?/],
+  ["telephone", /^telephone\b|^((candlestick|desk|wall) )?(tele)?phone$/],
+  ["telegraph", /telegraph(e|ie|y)?\b/],
+  ["radio", /^radio( set| receiver)?$|poste de (radio|t\.?s\.?f)|(recepteur|poste) radio|(portable|table) radio|radio (set|receiver)\b/],
+  ["record", /disques? (pour|de) (phonographe|gramophone)|^disques?$|(phonograph|gramophone|shellac) records?/],
+  ["phonograph", /phonograph|gramophone|victrola/],
+  ["talking-board", /\bouija\b|(spirit|talking) board|planchette/],
+  ["playing-cards", /(jeu|paquet) de cartes|cartes a jouer|playing cards|deck of cards/],
+  ["chess-set", /\bechecs\b|echiquier|\bchess/],
+  ["violin", /\bviolon\b|\bviolin\b|\bfiddle\b/],
+  ["camera-film", /\bpellicules?\b|(camera|photographic) film|film roll|roll of film/]
 ];
 const DOCUMENTS = ["book", "tome", "bible", "encyclopedia", "journal", "letter", "newspaper", "map"];
 
