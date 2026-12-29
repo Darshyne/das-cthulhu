@@ -342,7 +342,19 @@ export const GEAR_ICONS = {
   "gin": "bootleg gin",
   "wine": "bottle and glass of wine",
   "meal": "hot meal on a plate",
-  "groceries": "basket of groceries"
+  "groceries": "basket of groceries",
+  // The house, the car, sports.
+  "desk": "oak desk",
+  "rocking-chair": "rocking chair",
+  "persian-rug": "Persian rug",
+  "sofa": "parlour sofa",
+  "refrigerator": "refrigerator",
+  "vacuum-cleaner": "vacuum cleaner",
+  "electric-fan": "electric fan",
+  "golf-bag": "golf bag and clubs",
+  "baseball-glove": "baseball glove and ball",
+  "car-tools": "car jack, tyre pump and patches",
+  "banjo": "banjo"
 };
 
 /** Clothes, after the fashion pages of the 1920s equipment list. */
@@ -796,7 +808,18 @@ const GEAR = [
   ["wine", /^vin\b|bouteille de vin|\bwine$|^wine\b/],
   ["meal", /^(repas|(petit[- ])?dejeuner|diner|souper|breakfast|lunch|dinner|supper|meal)\b|^poulet roti|^pot[- ]au[- ]feu/],
   // The groceries of the equipment list, by their whole name.
-  ["groceries", /^(bacon|beurre|biscuits? aux figues|carottes?|gigot d.agneau|huile d.olive.*|jambon( fume)?|laitue|lard|mais|oranges?|petits pois|pommes? de terre|prunes?|peches?|riz|saucisses?( fumees?)?|tomates?|(œ|oe)ufs?|butter|carrots?|lettuce|ham|potato(es)?|tomato(es)?|eggs?|rice|sausages?|groceries)$/]
+  ["groceries", /^(bacon|beurre|biscuits? aux figues|carottes?|gigot d.agneau|huile d.olive.*|jambon( fume)?|laitue|lard|mais|oranges?|petits pois|pommes? de terre|prunes?|peches?|riz|saucisses?( fumees?)?|tomates?|(œ|oe)ufs?|butter|carrots?|lettuce|ham|potato(es)?|tomato(es)?|eggs?|rice|sausages?|groceries)$/],
+  ["desk", /^bureau( (en|de) \w+)?$|^(oak |writing )?desk$/],
+  ["rocking-chair", /rocking[- ]chair|fauteuil a bascule/],
+  ["persian-rug", /^tapis (persan|d.orient)|(persian|oriental) (rug|carpet)/],
+  ["sofa", /^salon\b|^canape\b|^(sofa|couch|settee)\b/],
+  ["refrigerator", /frigidaire|refrigerat(eur|or)|^glaciere\b|ice ?box/],
+  ["vacuum-cleaner", /aspirateur|vacuum cleaner/],
+  ["electric-fan", /ventilateur|(electric|table) fan\b/],
+  ["golf-bag", /\bclubs?\b.*\bgolf\b|\bgolf (clubs?|bag)\b|sac de golf/],
+  ["baseball-glove", /^(balle|gant).*\bbase-?ball\b|base-?ball (glove|mitt)|^base-?ball$/],
+  ["car-tools", /^cric\b|(car|screw) jack\b|pompe a (air|velo|pneus?)|(tyre|tire|bicycle|air) pump|reparation de pneus?|(tyre|tire) (repair|patch)/],
+  ["banjo", /\bbanjo\b/]
 ];
 const DOCUMENTS = ["book", "tome", "bible", "encyclopedia", "journal", "letter", "newspaper", "map"];
 
