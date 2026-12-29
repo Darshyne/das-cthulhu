@@ -177,6 +177,31 @@ export const GEAR_ICONS = {
   "stone-tablets": "Eltdown Shards, G'harne Fragments, Zanthu Tablets",
   "sea-tome": "Cthaat Aquadingen, Ponape Scripture, Book of Dagon",
   "revelations-of-glaaki": "Revelations of Gla'aki",
+  "azathoth-poems": "Azathoth and Others",
+  "people-of-the-monolith": "People of the Monolith",
+  "book-of-dzyan": "Book of Dzyan",
+  "celaeno-fragments": "Celaeno Fragments",
+  "cthulhu-notes": "Cthulhu in the Necronomicon",
+  "clithanus": "Confessions of the Mad Monk Clithanus",
+  "opera-score": "Massa di Requiem per Shuggay",
+  "monstres-kynde": "Monstres and their Kynde",
+  "books-of-hsan": "Seven Cryptical Books of Hsan",
+  "sussex-manuscript": "Sussex Manuscript",
+  "thaumaturgical-prodigies": "Thaumaturgical Prodigies in the New-England Canaan",
+  "true-magick": "True Magick",
+  // Occult books and papers of our own world.
+  "key-of-solomon": "Key of Solomon",
+  "witch-hammer": "Malleus Maleficarum",
+  "theosophy": "Isis Unveiled, The Secret Doctrine",
+  "alchemy-book": "books of alchemy, Edward Kelly",
+  "ceremonial-magic": "The Magus, Abra-Melin, History of Magic",
+  "black-book": "Schwarzes Buch von Costernulus",
+  "folklore-study": "The Golden Bough, The Witch-Cult in Western Europe",
+  "forest-tales": "Tales of the Old Forest",
+  "cipher-diary": "diary of Wilbur Whateley",
+  "sermons": "sermon",
+  "research-papers": "geological report, papers of a scholar",
+  "dream-book": "Catechisms of Sorrow",
   "journal": "notebook, diary",
   "letter": "letter, telegram, documents",
   "newspaper": "newspaper, clipping",
@@ -653,7 +678,8 @@ const MAGAZINES = [
   ["pocket-magazine", both(MAG, "\\.(?:22|25|32)\\b|6[.,]35|7[.,]65|de poche|pocket")]
 ];
 
-// The books of the Mythos, by their English, French or original title. "Cthulhu in the Necronomicon" is another book.
+// The books of the Mythos and of the occult, by their English, French or original title. "Cthulhu in the Necronomicon"
+// is not the Necronomicon.
 const MYTHOS_BOOKS = [
   ["necronomicon", /^(the |le )?necronomicon\b/],
   ["al-azif", /^(the |l.)?(kitab )?al[- ]azif\b/],
@@ -666,7 +692,31 @@ const MYTHOS_BOOKS = [
   ["pnakotic-manuscripts", /pnakoti(c|ques?)/],
   ["stone-tablets", /eltdown|g.?harne fragments|fragments de g.?harne|zanthu/],
   ["sea-tome", /cthaat aquadingen|ponape|(book|livre) (of|de) dagon|savoir de l.abysse|secretum maris/],
-  ["revelations-of-glaaki", /(revelations (of|de) gla.?aki)/]
+  ["revelations-of-glaaki", /revelations (of|de) gla.?aki/],
+  ["azathoth-poems", /azathoth (and others|et autres)/],
+  ["people-of-the-monolith", /(people of the|peuple du) monolithe?\b/],
+  ["book-of-dzyan", /(book|livre|stanzas|stances) (of|de) dzyan/],
+  ["celaeno-fragments", /celaeno fragments|fragments de celaeno/],
+  ["cthulhu-notes", /cthulhu (in the|dans le) necronomicon/],
+  ["clithanus", /clithanus/],
+  ["opera-score", /requiem per shuggay/],
+  ["monstres-kynde", /monstres and their kynde|monstres et leurs semblables/],
+  ["books-of-hsan", /(books|livres) (cryptiques )?(of|de) hsan/],
+  ["sussex-manuscript", /sussex manuscript|manuscrit du sussex|cultus maleficarum/],
+  ["thaumaturgical-prodigies", /thaumaturgical prodigies|prodiges thaumaturgiques/],
+  ["true-magick", /^true magick|^(la )?magie veritable/],
+  ["key-of-solomon", /clavicula salomonis|clavicules? de salomon|keys? of solomon/],
+  ["witch-hammer", /malleus maleficarum|marteau des sorcieres|hammer of (the )?witches/],
+  ["theosophy", /isis (devoilee|unveiled)|(doctrine secrete|secret doctrine)/],
+  ["alchemy-book", /alchimistes a travers|ecrits alchimiques|alchemical writings|alchemists through/],
+  ["ceremonial-magic", /abra-?melin|^(le |the )?magus\b|histoire de la magie|history of magic|thaumaturgie veritable/],
+  ["black-book", /costernulus/],
+  ["folklore-study", /rameau d.or\b|golden bough|culte des sorcieres|witch-cult|monographie eli davenport|davenport monograph/],
+  ["forest-tales", /contes de la vieille foret|tales of the old forest/],
+  ["cipher-diary", /wilbur whateley/],
+  ["sermons", /^(les? |the )?sermons?\b/],
+  ["research-papers", /articles de renforth|renforth papers|(rapport|etude) geologique|geological (report|survey)|societe americaine de psychologie/],
+  ["dream-book", /catechismes du chagrin|catechisms of sorrow/]
 ];
 
 // By name, the first that matches: a newspaper before a diary ("journal").
