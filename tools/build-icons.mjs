@@ -9,12 +9,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CLOTHES_ICONS, GEAR_ICONS, HANDGUN_ICONS, HUD_ICONS, LIGHT_ICONS, LONGGUN_CROPS, LONGGUN_ICONS, MELEE_CROPS, MELEE_ICONS, OTHER_ICONS, REACTION_ICONS, VEHICLE_ICONS } from "../module/scripts/data/icons.mjs";
+import { CLOTHES_ICONS, GEAR_ICONS, HANDGUN_ICONS, HUD_ICONS, LIGHT_ICONS, LONGGUN_CROPS, LONGGUN_ICONS, MELEE_CROPS, MELEE_ICONS, OTHER_ICONS, REACTION_ICONS, SPELL_ICONS, VEHICLE_ICONS } from "../module/scripts/data/icons.mjs";
 import { CONDITION_PICTURES } from "../module/scripts/system/conditions.mjs";
 import { RESULT_PICTURES } from "../module/scripts/system/chat-cards.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS, ...MELEE_ICONS, ...OTHER_ICONS }, lights: LIGHT_ICONS, clothes: CLOTHES_ICONS, gear: GEAR_ICONS, vehicles: VEHICLE_ICONS, hud: HUD_ICONS, conditions: CONDITION_PICTURES, results: RESULT_PICTURES, reactions: REACTION_ICONS };
+const FAMILIES = { weapons: { ...HANDGUN_ICONS, ...LONGGUN_ICONS, ...MELEE_ICONS, ...OTHER_ICONS }, lights: LIGHT_ICONS, clothes: CLOTHES_ICONS, gear: GEAR_ICONS, vehicles: VEHICLE_ICONS, spells: SPELL_ICONS, hud: HUD_ICONS, conditions: CONDITION_PICTURES, results: RESULT_PICTURES, reactions: REACTION_ICONS };
 const CROPS = { ...LONGGUN_CROPS, ...MELEE_CROPS };
 const SIZE = 256;
 const FLAT = { conditions: [217, 212, 193], results: [217, 212, 193], reactions: [217, 212, 193] };

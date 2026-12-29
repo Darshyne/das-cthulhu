@@ -290,7 +290,7 @@
   "DASC.Maneuver.Anyway": "Try anyway",
   "DASC.Config.Tab.Shots": "Shots",
   "DASC.Settings.PeriodIcons.Name": "Period icons",
-  "DASC.Settings.PeriodIcons.Hint": "A weapon, a light source, a piece of clothing, a book, a piece of gear or a vehicle still wearing a stock icon shows a picture of its own, wherever it appears. The item keeps its own picture: nothing is written in the world.",
+  "DASC.Settings.PeriodIcons.Hint": "A weapon, a light source, a piece of clothing, a book, a piece of gear, a vehicle or a spell still wearing a stock icon shows a picture of its own, wherever it appears. The item keeps its own picture: nothing is written in the world.",
   "DASC.Settings.ConditionIcons.Name": "Engraved states",
   "DASC.Settings.ConditionIcons.Hint": "Prone, dying, madness…: a flat, woodcut-like icon takes the place of the system's on tokens, sheets and the combat tracker. A state without a drawing keeps its own icon, and nothing is written in the world.",
   "DASC.Settings.ChatFonts.Name": "Sheet fonts in the chat",

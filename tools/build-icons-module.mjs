@@ -13,7 +13,7 @@ const PARENT = "das-cthulhu";
 /** The module's own public repository: its releases carry the manifest and the zip. */
 const REPO = `https://github.com/Darshyne/${ID}`;
 /** The pictures of objects; the HUD's, the states' and the chat's stay with DAS · Cthulhu. */
-const FAMILIES = ["weapons", "lights", "clothes", "gear", "vehicles"];
+const FAMILIES = ["weapons", "lights", "clothes", "gear", "vehicles", "spells"];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "module");
@@ -108,7 +108,7 @@ const count = FAMILIES.reduce((sum, family) => sum + files[family].length, 0);
 write("module.json", `${JSON.stringify({
   id: ID,
   title: "CoC7 Period Icons",
-  description: `${count} painted pictures of the 1920s to 1940s in place of the stock icons of Call of Cthulhu 7e items: weapons, light sources, clothes, books, gear and vehicles. Display only: nothing is written in the world. The icons of DAS · Cthulhu, on their own.`,
+  description: `${count} painted pictures of the 1920s to 1940s in place of the stock icons of Call of Cthulhu 7e items: weapons, light sources, clothes, books, gear, vehicles and spells. Display only: nothing is written in the world. The icons of DAS · Cthulhu, on their own.`,
   version: parent.version,
   authors: parent.authors,
   url: REPO,

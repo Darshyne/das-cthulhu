@@ -1021,6 +1021,27 @@ const VEHICLES = [
 // What belongs to a vehicle, or a ride in one.
 const NOT_VEHICLE = /^(cles?|clefs?|keys?|carte|photo\w*|plan|billet|ticket|roue|pneu|pieces?|permis|manuel|facture)\b|\b(keys?|tickets?|parts?|manual|photo(graph)?|tires?|tyres?)$/;
 
+/** A pentagram for the spells: one colour and one sign for each type the system knows. */
+export const SPELL_ICONS = {
+  "spell": "spell without a type (green, flame)",
+  "spell-combat": "combat (red, lightning)",
+  "spell-summon": "summon (orange, claw marks)",
+  "spell-call": "call a deity (violet, open eye)",
+  "spell-dismiss": "dismiss (white, closed eye)",
+  "spell-gate": "gate (turquoise, arch)",
+  "spell-bind": "bind (gold, padlock)",
+  "spell-contact": "contact (blue, spiral)",
+  "spell-enchantment": "enchantment (pink, moon and star)"
+};
+
+// A spell may have several types: the first of these wins, enchantment says the least.
+const SPELL_TYPES = ["combat", "summon", "call", "dismiss", "gate", "bind", "contact", "enchantment"];
+
+export function spellKeys(system = {}) {
+  const type = SPELL_TYPES.find(t => system?.type?.[t]);
+  return type ? [`spell-${type}`, "spell"] : ["spell"];
+}
+
 export function vehicleKeys(name) {
   const text = plain(name).trim().replace(/\s*\(.*\)$/, "");
   const key = NOT_VEHICLE.test(text) ? null : named(VEHICLES, text);
@@ -1081,15 +1102,15 @@ function pictureKeys(item) {
  * @returns {string|null}
  */
 export function iconFor(item, files = ICON_FILES) {
-  let family = { weapon: "weapons", item: "lights", book: "gear" }[item?.type];
+  let family = { weapon: "weapons", item: "lights", book: "gear", spell: "spells" }[item?.type];
   if ( !family ) return null;
   const own = item.flags?.[MODULE_ID]?.icon;
   if ( own === "none" ) return null;
   if ( own && /[/.]/.test(own) ) return own;
   if ( !own && !isStock(item._source?.img) ) return null;
-  let keys = own ? [own] : (family === "weapons" ? pictureKeys(item) : (family === "lights" ? lightKeys(item) : []));
+  let keys = own ? [own] : ({ weapons: () => pictureKeys(item), lights: () => lightKeys(item), spells: () => spellKeys(item._source?.system ?? item.system) }[family]?.() ?? []);
   // An object that is no light, or a book: clothes, else gear, else a vehicle.
-  if ( (family !== "weapons") && !keys.some(k => files.lights?.includes(k)) ) {
+  if ( ["lights", "gear"].includes(family) && !keys.some(k => files.lights?.includes(k)) ) {
     const name = item._source?.name ?? item.name;
     if ( !own ) keys = (item.type === "item") ? clothesKeys(name) : [];
     family = keys.some(k => files.clothes?.includes(k)) ? "clothes" : "gear";
@@ -1111,7 +1132,7 @@ export function indexItem(entry) {
 }
 
 /** Beyond name, type and picture: what the choice of a picture looks at. */
-const INDEX_FIELDS = ["system.properties", "system.skill", "system.gains", "system.mythosRating", "system.range.normal.damage",
+const INDEX_FIELDS = ["system.properties", "system.skill", "system.gains", "system.mythosRating", "system.type", "system.range.normal.damage",
   `flags.${MODULE_ID}`, "flags.CoC7.cocidFlag"];
 
 /**
