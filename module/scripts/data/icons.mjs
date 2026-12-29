@@ -164,6 +164,19 @@ export const OTHER_ICONS = {
 export const GEAR_ICONS = {
   "book": "ordinary book",
   "tome": "occult tome",
+  // The famous books of the Mythos; the others are the tome above.
+  "necronomicon": "Necronomicon",
+  "al-azif": "Al Azif",
+  "king-in-yellow": "The King in Yellow",
+  "rlyeh-text": "R'lyeh Text",
+  "book-of-eibon": "Book of Eibon, Liber Ivonis, Livre d'Ivon",
+  "de-vermiis": "De Vermiis Mysteriis",
+  "nameless-cults": "Unaussprechlichen Kulten, Nameless Cults",
+  "cultes-des-goules": "Cultes des Goules",
+  "pnakotic-manuscripts": "Pnakotic Manuscripts",
+  "stone-tablets": "Eltdown Shards, G'harne Fragments, Zanthu Tablets",
+  "sea-tome": "Cthaat Aquadingen, Ponape Scripture, Book of Dagon",
+  "revelations-of-glaaki": "Revelations of Gla'aki",
   "journal": "notebook, diary",
   "letter": "letter, telegram, documents",
   "newspaper": "newspaper, clipping",
@@ -640,8 +653,25 @@ const MAGAZINES = [
   ["pocket-magazine", both(MAG, "\\.(?:22|25|32)\\b|6[.,]35|7[.,]65|de poche|pocket")]
 ];
 
+// The books of the Mythos, by their English, French or original title. "Cthulhu in the Necronomicon" is another book.
+const MYTHOS_BOOKS = [
+  ["necronomicon", /^(the |le )?necronomicon\b/],
+  ["al-azif", /^(the |l.)?(kitab )?al[- ]azif\b/],
+  ["king-in-yellow", /^(the king in yellow|le roi en jaune)\b/],
+  ["rlyeh-text", /^(the |le )?(r.?lyeh text|textes? de r.?lyeh)\b/],
+  ["book-of-eibon", /(book|livre) (of|d.) ?eibon|^liber ivonis|^(le )?livre d.ivon\b/],
+  ["de-vermiis", /de vermii?s mysteriis|(mysteries of the worm|mysteres du ver)/],
+  ["nameless-cults", /unaussprechlichen kulten|nameless cults|cultes innom?mables/],
+  ["cultes-des-goules", /cultes? des goules/],
+  ["pnakotic-manuscripts", /pnakoti(c|ques?)/],
+  ["stone-tablets", /eltdown|g.?harne fragments|fragments de g.?harne|zanthu/],
+  ["sea-tome", /cthaat aquadingen|ponape|(book|livre) (of|de) dagon|savoir de l.abysse|secretum maris/],
+  ["revelations-of-glaaki", /(revelations (of|de) gla.?aki)/]
+];
+
 // By name, the first that matches: a newspaper before a diary ("journal").
 const GEAR = [
+  ...MYTHOS_BOOKS,
   ...EXPLOSIVES,
   RITUAL_DAGGER,
   ["watchmaker-loupe", /(lorgnon|loupe) d.horloger|loupe de (joaillier|bijoutier)|(watchmaker|jewell?er).{0,3} (loupe|glass)/],
@@ -823,7 +853,7 @@ const GEAR = [
   ["car-tools", /^cric\b|(car|screw) jack\b|pompe a (air|velo|pneus?)|(tyre|tire|bicycle|air) pump|reparation de pneus?|(tyre|tire) (repair|patch)/],
   ["banjo", /\bbanjo\b/]
 ];
-const DOCUMENTS = ["book", "tome", "bible", "encyclopedia", "journal", "letter", "newspaper", "map"];
+const DOCUMENTS = [...MYTHOS_BOOKS.map(([key]) => key), "book", "tome", "bible", "encyclopedia", "journal", "letter", "newspaper", "map"];
 
 const CLOTHES = [
   ["dog-fur-coat", /fourrure de chien|dog fur/],
