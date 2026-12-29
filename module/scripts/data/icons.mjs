@@ -329,7 +329,19 @@ export const GEAR_ICONS = {
   "violin": "violin and bow",
   "camera-film": "roll of camera film",
   "postcard": "picture postcards",
-  "ticket": "tickets: train, ship, tram, show"
+  "ticket": "tickets: train, ship, tram, show",
+  "guitar": "parlour guitar",
+  "saxophone": "saxophone",
+  "boxing-gloves": "boxing gloves",
+  "bicycle": "bicycle",
+  "spare-wheel": "spare wheel of a car",
+  "artillery-shells": "field gun shell and mortar bomb",
+  // Eating and drinking.
+  "beer": "mug of beer",
+  "gin": "bootleg gin",
+  "wine": "bottle and glass of wine",
+  "meal": "hot meal on a plate",
+  "groceries": "basket of groceries"
 };
 
 /** Clothes, after the fashion pages of the 1920s equipment list. */
@@ -770,7 +782,19 @@ const GEAR = [
   ["playing-cards", /(jeu|paquet) de cartes|cartes a jouer|playing cards|deck of cards/],
   ["chess-set", /\bechecs\b|echiquier|\bchess/],
   ["violin", /\bviolon\b|\bviolin\b|\bfiddle\b/],
-  ["camera-film", /\bpellicules?\b|(camera|photographic) film|film roll|roll of film/]
+  ["camera-film", /\bpellicules?\b|(camera|photographic) film|film roll|roll of film/],
+  ["guitar", /\bguitare?\b/],
+  ["saxophone", /\bsaxo(phone)?\b/],
+  ["boxing-gloves", /gants?\b.*\bboxe\b|boxing gloves?/],
+  ["bicycle", /^(velo|bicyclette|bicycle|bike)\b/],
+  ["spare-wheel", /roue de secours|spare (wheel|tire|tyre)/],
+  ["artillery-shells", /^projectiles?\b.*\d mm|\bobus\b|(artillery|mortar|howitzer) (shells?|rounds?|bombs?)/],
+  ["beer", /^bieres?\b|\bbeer$|^beer\b/],
+  ["gin", /^gin\b|\bgin$/],
+  ["wine", /^vin\b|bouteille de vin|\bwine$|^wine\b/],
+  ["meal", /^(repas|(petit[- ])?dejeuner|diner|souper|breakfast|lunch|dinner|supper|meal)\b|^poulet roti|^pot[- ]au[- ]feu/],
+  // The groceries of the equipment list, by their whole name.
+  ["groceries", /^(bacon|beurre|biscuits? aux figues|carottes?|gigot d.agneau|huile d.olive.*|jambon( fume)?|laitue|lard|mais|oranges?|petits pois|pommes? de terre|prunes?|peches?|riz|saucisses?( fumees?)?|tomates?|(œ|oe)ufs?|butter|carrots?|lettuce|ham|potato(es)?|tomato(es)?|eggs?|rice|sausages?|groceries)$/]
 ];
 const DOCUMENTS = ["book", "tome", "bible", "encyclopedia", "journal", "letter", "newspaper", "map"];
 
