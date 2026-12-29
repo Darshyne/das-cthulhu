@@ -141,10 +141,11 @@ ${REPO}/releases/latest/download/module.json
 
 ## What it does
 
-- A weapon, a light source, a piece of clothing, a book, a piece of gear or a vehicle that still wears a stock icon
+- A weapon, a light source, a piece of clothing, a book, a piece of gear, a vehicle or a spell that still wears a stock icon
   (empty, \`icons/…\`, \`systems/…\` or an \`.svg\`) shows a picture of its own: on sheets, in chat cards and in
   compendium lists.
-- An item is recognised by its CoC ID, then by its name in English or French; a weapon by its skill too.
+- An item is recognised by its CoC ID, then by its name in English or French; a weapon by its skill too. A spell shows
+  the pentagram of its type: one colour and one sign for each.
 - Nothing is written in the world: the item keeps its own picture in its data, and a picture you chose is never replaced.
 - One world setting, **Period icons**, turns it all off.
 
