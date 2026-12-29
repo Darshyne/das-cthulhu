@@ -338,6 +338,7 @@ export const GEAR_ICONS = {
   "artillery-shells": "field gun shell and mortar bomb",
   // Eating and drinking.
   "beer": "mug of beer",
+  "cocktail": "cocktail and shaker",
   "gin": "bootleg gin",
   "wine": "bottle and glass of wine",
   "meal": "hot meal on a plate",
@@ -790,6 +791,7 @@ const GEAR = [
   ["spare-wheel", /roue de secours|spare (wheel|tire|tyre)/],
   ["artillery-shells", /^projectiles?\b.*\d mm|\bobus\b|(artillery|mortar|howitzer) (shells?|rounds?|bombs?)/],
   ["beer", /^bieres?\b|\bbeer$|^beer\b/],
+  ["cocktail", /^cocktails?\b|cocktail shaker/],
   ["gin", /^gin\b|\bgin$/],
   ["wine", /^vin\b|bouteille de vin|\bwine$|^wine\b/],
   ["meal", /^(repas|(petit[- ])?dejeuner|diner|souper|breakfast|lunch|dinner|supper|meal)\b|^poulet roti|^pot[- ]au[- ]feu/],
