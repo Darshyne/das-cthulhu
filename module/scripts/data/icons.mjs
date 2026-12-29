@@ -353,6 +353,7 @@ export const GEAR_ICONS = {
   "electric-fan": "electric fan",
   "golf-bag": "golf bag and clubs",
   "baseball-glove": "baseball glove and ball",
+  "tennis-racket": "tennis racket and ball",
   "car-tools": "car jack, tyre pump and patches",
   "banjo": "banjo"
 };
@@ -818,6 +819,7 @@ const GEAR = [
   ["electric-fan", /ventilateur|(electric|table) fan\b/],
   ["golf-bag", /\bclubs?\b.*\bgolf\b|\bgolf (clubs?|bag)\b|sac de golf/],
   ["baseball-glove", /^(balle|gant).*\bbase-?ball\b|base-?ball (glove|mitt)|^base-?ball$/],
+  ["tennis-racket", /raquette\b.*\btennis\b|tennis rac(k|qu)et/],
   ["car-tools", /^cric\b|(car|screw) jack\b|pompe a (air|velo|pneus?)|(tyre|tire|bicycle|air) pump|reparation de pneus?|(tyre|tire) (repair|patch)/],
   ["banjo", /\bbanjo\b/]
 ];
