@@ -1,0 +1,148 @@
+/* The look of the CoC7 system — investigator sheet. Spec: docs/SPEC-SYSTEM-UI.md.
+   1. a fix for the ribbons, always on; 2. the Equipment tab in compartments; 3. the painted look, dark theme only. */
+
+/* ---------- 1. Ribbons pushed away from the sheet ----------
+   Lock View styles every « .sheet-tabs » of every window for its scene tab (16px of padding, a horizontal scroll) and scrolls
+   it at each click: the chosen ribbon came off the sheet. The sheet's own values are said again here. */
+.application.coc7-actor-sheet.investigator .window-content > nav.sheet-tabs { overflow: visible; padding-left: 0; padding-right: 0; min-height: 0; }
+
+/* ---------- 2. Equipment in compartments ---------- */
+.application.coc7-actor-sheet.investigator .tab.possessions {
+  & > .tab-header { position: relative; }
+  .dasc-view { position: absolute; right: 8px; top: 50%; translate: 0 -50%; font-size: 18px; }
+  &.dasc-grid .gear {
+    .item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 10px 8px; align-items: start; }
+    li.item { position: relative; display: grid; grid-template-columns: 100%; gap: 4px; padding: 0; border: 0; text-align: center; }
+    .item-image { width: 100%; height: auto; aspect-ratio: 1; flex: none; box-sizing: border-box; padding: 14%; cursor: pointer; border: 0; border-radius: 3px;
+      background-origin: content-box; background-size: contain; background-position: center; background-repeat: no-repeat; background-color: var(--color-tint); }
+    .item-name { font-size: 12px; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .dasc-count { display: none; }
+    li[data-dasc-quantity]::after { content: "×" attr(data-dasc-quantity); position: absolute; right: 7%; top: 0; margin-top: calc(100% - 27px); padding: 1px 5px; pointer-events: none;
+      font: 14px/1.2 var(--coc7-font-sans-serif-main, Voltaire), sans-serif; color: #f0e2bd; background: rgba(8, 7, 5, .82); border: 1px solid #8a6f3c; border-radius: 2px; }
+    /* Trade, edit, delete: over the picture, under the mouse. */
+    li.item > .item-controls { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 6px; padding: 4px 0; opacity: 0; transition: opacity .12s;
+      background: linear-gradient(rgba(8, 7, 5, .88) 60%, transparent); font-size: 13px; }
+    li.item:hover > .item-controls, li.item:focus-within > .item-controls { opacity: 1; }
+    /* An item opened on its description takes the whole row, as in the list. */
+    li[data-html-element-toggled="on"]:has(> .item-summary:not(:empty)) { grid-column: 1 / -1; grid-template-columns: 82px 1fr; text-align: left; align-items: center; column-gap: 10px;
+      .item-summary { grid-column: 1 / -1; }
+      &::after { display: none; }
+      & > .item-controls { left: auto; background: none; opacity: 1; }
+      .item-name { font-size: 15px; } }
+  }
+}
+
+/* ---------- 3. Painted look ----------
+   Materials, not mouldings: leather, cloth, felt and paper, told apart by thin lines. One brass ornament only, the eye. */
+body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, body.theme-dark :not(.theme-light)) {
+  --dasc-gold: #d8b878;
+  --dasc-bone: #e6dcc3;
+  --dasc-ink: #1d120a;
+  --color-labels: #c9a45c;
+  --color-interact: var(--dasc-gold);
+  --color-text-primary: var(--dasc-bone);
+  --color-text: var(--dasc-bone);
+  --color-fieldset-border: rgba(184, 150, 88, .22);
+  --color-tint: rgba(0, 0, 0, .28);
+  --dasc-hair: rgba(201, 164, 92, .34);
+
+  & > .window-header { background: #0d0b09 url("../../assets/sheet/leather.webp") center / 500px; border-bottom: 0; color: var(--dasc-bone); position: relative; }
+  .window-content { background: #0b0d0a url("../../assets/sheet/wallpaper.webp") center / cover; box-shadow: inset 0 0 60px rgba(0, 0, 0, .7); }
+
+  /* The eye above the sheet, the one brass ornament. */
+  div.investigator { background: url("../../assets/sheet/ornament.webp") 64% -4px / auto 52px no-repeat, linear-gradient(90deg, transparent, var(--dasc-hair) 30% 90%, transparent) 0 21px / 100% 1px no-repeat; }
+  .sheet-extras { background: radial-gradient(closest-side, rgba(8, 7, 5, .9), transparent); }
+  .sheet-extras .button, .sheet-extras .tag { border: 0; color: var(--dasc-gold); filter: drop-shadow(0 1px 2px #000); }
+
+  /* The portrait keeps the system's paper photograph. */
+  .photo-frame { filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .65)); }
+
+  /* Who they are. */
+  .character-detail .title { color: var(--dasc-gold); text-shadow: 0 1px 2px #000; }
+  .character-detail .detail-value { color: var(--dasc-bone); }
+
+  /* Characteristics and derived values: the same leather, between two thin lines. */
+  .primary-attributes, .derived-attributes { padding: 8px 4px; border-radius: 2px; background: rgba(12, 10, 8, .62); border-block: 1px solid var(--dasc-hair);
+    &::before, &::after { content: none; } }
+  .primary-attributes .characteristic-name { color: var(--dasc-gold); text-shadow: 0 1px 2px #000; }
+  .primary-attributes .char-box .char-box-values { background: rgba(0, 0, 0, .38); border-radius: 2px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8); }
+  .derived-attribute-name { color: var(--dasc-gold); }
+
+  /* Hit points, magic, luck, sanity: a plain colour each. */
+  .secondary-attributes { gap: 7px; }
+  .secondary-attribute { position: relative; border-radius: 3px; height: 62px; grid-template: "name name" 28px "value total" 24px / 1fr 1fr; --tint: #222; background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .5)) var(--tint); box-shadow: 0 2px 6px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 240, 205, .1); overflow: hidden;
+    .attribute-name { grid-area: name; color: #f0e2bd; text-shadow: 0 1px 2px #000, 0 0 5px #000; padding-top: 3px; }
+    input { color: #fff; text-shadow: 0 1px 2px #000, 0 0 5px #000; }
+    .attribute-value { grid-area: value; text-align: right; font-size: 22px; padding: 0 5px 0 0; }
+    .attribute-total { grid-area: total; height: 1.375rem; background: none; border-radius: 0; color: #d9c9a0; font-size: 15px; text-align: left; padding: 4px 0 0 5px; border-left: 1px solid rgba(216, 184, 120, .5); }
+    &.attr-hp { --tint: #6e211d; }
+    &.attr-mp { --tint: #27405c; }
+    &.attr-luck { --tint: #7a5423; }
+    &.attr-sanity { --tint: #2a4d34; } }
+
+  /* The page: leather with a thin line. */
+  .sheet-main { --top-decoration-h: 8px; --bottom-decoration-h: 12px; border-radius: 3px; background: url("../../assets/sheet/leather.webp") center / cover;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(0, 0, 0, .9), inset 0 0 0 2px var(--dasc-hair);
+    &::before, &::after { background: none; }
+    .sheet-body { padding: 0 8px; } }
+
+  .tab > .tab-header { border-bottom: 1px solid var(--dasc-hair); padding: 0 6px 2px; }
+  .tab > .tab-header h2.tab-heading { color: var(--dasc-gold); margin: 4px 0 6px; letter-spacing: .05em; text-shadow: 0 2px 3px #000, 0 0 14px rgba(216, 184, 120, .22); }
+  .tab .section-header { border-bottom: 1px solid var(--dasc-hair); }
+  .tab .section-header h4.section-heading { color: var(--dasc-gold); letter-spacing: .03em; }
+  .sheet-body :is(input:not([type=checkbox], [type=radio]), select, textarea) { background: rgba(0, 0, 0, .35); border-color: rgba(201, 164, 92, .2); color: var(--dasc-bone); }
+  .item-controls .item-control { color: #b89b66; }
+  .item-controls .item-control:hover { color: #f4dfae; text-shadow: 0 0 6px rgba(216, 184, 120, .7); }
+
+  .weapon-list ul.item-list li.item { border-bottom: 1px solid rgba(184, 150, 88, .3);
+    &.no-skill-set { background: linear-gradient(90deg, rgba(122, 24, 18, .75), rgba(122, 24, 18, .25)); } }
+
+  /* Money and notes: a card lying on the leather, written in ink. */
+  .possessions .inventory .cash { --color-text-primary: var(--dasc-ink); --color-text: var(--dasc-ink); --color-labels: #6d2a1c; --color-interact: #6d2a1c; --color-border: rgba(42, 28, 16, .45); --color-tint: rgba(42, 28, 16, .1);
+    align-self: start; padding: 24px 11px 14px; color: var(--dasc-ink); text-shadow: none; overflow: hidden; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .75));
+    background: url("../../assets/sheet/paper.webp") center / 100% 100% no-repeat, linear-gradient(#c2b08c, #c2b08c) center / calc(100% - 8px) calc(100% - 8px) no-repeat; background-blend-mode: multiply;
+    label, span { color: var(--dasc-ink); }
+    .coc7-ledger-sheet-money { border: 0; border-bottom: 1px solid rgba(42, 28, 16, .45); border-radius: 0; background: none; padding-left: 0; padding-right: 0; }
+    .cash-row { font-size: 13px; flex-wrap: wrap; }
+    .cash-row > span { margin-left: auto; text-align: right; }
+    input, textarea { color: var(--dasc-ink); background: rgba(42, 28, 16, .09); border: 0; border-bottom: 1px solid rgba(42, 28, 16, .45); border-radius: 0; font-family: var(--coc7-font-serif, Lusitana), serif; }
+    textarea::placeholder { color: rgba(42, 28, 16, .55); } }
+
+  /* Compartments: dark felt, hollowed in the leather. */
+  .possessions.dasc-grid .gear .item-image { background-color: transparent; padding: 11%; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .8)); }
+  .possessions.dasc-grid .gear li.item::before { content: ""; grid-area: 1 / 1; width: 100%; aspect-ratio: 1; background: url("../../assets/sheet/cell.webp") center / 100% 100% no-repeat; border-radius: 3px; box-shadow: inset 0 2px 7px rgba(0, 0, 0, .85), 0 1px 0 rgba(255, 240, 205, .1); transition: filter .12s; }
+  .possessions.dasc-grid .gear li.item:hover::before { filter: brightness(1.35); }
+  .possessions.dasc-grid .gear .item-image { grid-area: 1 / 1; z-index: 1; }
+  .possessions.dasc-grid .gear li.item > .item-controls { z-index: 2; }
+  .possessions.dasc-grid .gear li.item::after { z-index: 2; }
+
+  .sheet-body .effects-list .items-header { border-width: 0 0 1px; border-color: var(--dasc-hair); }
+  .sheet-body .development li { border-color: var(--dasc-hair); }
+
+  /* Ribbons: plain cloth with a stitch along each edge and a pictogram. At rest the pictogram shows; the chosen one, or the one
+     under the mouse, slides out with its name. */
+  nav.sheet-tabs { row-gap: 7px; width: 168px; align-items: stretch; padding-bottom: 14px;
+    .tab { --tint: #3a2c17; --rest: 112px; right: auto; width: 168px; height: 40px; flex: 0 0 40px; margin: 0; padding: 0 10px 0 56px; writing-mode: horizontal-tb; align-items: center; justify-content: center; background: none;
+      translate: var(--rest) 0; filter: brightness(.85) drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); transition: translate .18s ease-out, filter .18s; }
+    .tab::after { content: none; }
+    .tab::before { content: ""; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border: 0; rotate: none; transform: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%);
+      background: var(--picto) 20px center / 27px no-repeat,
+        linear-gradient(rgba(234, 223, 196, .35), rgba(234, 223, 196, .35)) 0 3px / 100% 1px no-repeat, linear-gradient(rgba(234, 223, 196, .35), rgba(234, 223, 196, .35)) 0 calc(100% - 3px) / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent 70%, rgba(0, 0, 0, .45)), repeating-linear-gradient(rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px) var(--tint); }
+    .tab:is(.active, :hover) { translate: 0 0; filter: brightness(1.15) drop-shadow(0 3px 4px rgba(0, 0, 0, .7)); right: auto; }
+    .tab span, .tab.small-ribbon::after { max-width: none; font-size: 16px; white-space: nowrap; color: #f0e2bd; text-shadow: 0 1px 2px #000; }
+    .tab.active span, .tab.small-ribbon.active::after { color: #ffe9b4; }
+    .tab.small-ribbon { --rest: 116px; margin: 0; padding: 0 10px 0 52px; height: 34px; flex-basis: 34px; }
+    .tab.small-ribbon::before { background-size: 23px, 100% 1px, 100% 1px, auto, auto; }
+    .tab.small-ribbon i { display: none; }
+    .tab.small-ribbon::after { content: attr(data-dasc-name); position: static; width: auto; height: auto; background: none; border: 0; rotate: none; font-family: customSheetFont, "Modesto Condensed"; font-size: 14px; text-transform: uppercase; }
+    .tab.effects { margin-bottom: auto; }
+    .tab.skills { --tint: #7c2420; --picto: url("../../assets/sheet/icons/skills.svg"); }
+    .tab.combat { --tint: #2b4767; --picto: url("../../assets/sheet/icons/combat.svg"); }
+    .tab.possessions { --tint: #875c24; --picto: url("../../assets/sheet/icons/possessions.svg"); }
+    .tab.background { --tint: #2e563a; --picto: url("../../assets/sheet/icons/background.svg"); }
+    .tab.effects { --tint: #875c24; --picto: url("../../assets/sheet/icons/effects.svg"); }
+    .tab.development { --tint: #2b4767; --picto: url("../../assets/sheet/icons/development.svg"); }
+    .tab.keeper { --tint: #2e563a; --picto: url("../../assets/sheet/icons/keeper.svg"); }
+  }
+}

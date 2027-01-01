@@ -119,3 +119,6 @@ What is missing is simply not played. No file of these packs is included here.
 - Code and comments in English; texts in `module/lang/` (en, fr).
 
 MIT licence.
+
+The pictograms of the investigator sheet (`module/assets/sheet/icons/`) come from [Game Icons](https://game-icons.net), by Lorc, Delapouite
+and John Colburn, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); only their colour was changed.

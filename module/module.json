@@ -28,7 +28,8 @@
     "styles/system/conditions.css",
     "styles/system/chat-cards.css",
     "styles/system/chat-results.css",
-    "styles/system/chat-frames.css"
+    "styles/system/chat-frames.css",
+    "styles/system/sheet.css"
   ],
   "socket": true,
   "languages": [

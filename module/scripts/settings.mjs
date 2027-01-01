@@ -37,7 +37,8 @@ export const TABS = [
   { id: "System", icon: "fa-solid fa-id-card", settings: [
     bool("conditionIcons", "world"),
     bool("chatFonts", "world"),
-    bool("chatResults", "world"), bool("chatFrames", "world")
+    bool("chatResults", "world"), bool("chatFrames", "world"),
+    bool("sheetLook", "world", false), bool("equipmentGrid", "client", false)
   ] },
   { id: "Lights", icon: "fa-solid fa-lightbulb", settings: [
     range("flashlightAngle", "world", 55, 30, 120, 5),

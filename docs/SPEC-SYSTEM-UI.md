@@ -170,3 +170,28 @@ sous tout ce que le Gardien est seul à voir.
 | médaille : critique | `critical` |
 | araignée : échec | `failure` |
 | crâne : maladresse | `fumble` |
+
+## Lot 3. La feuille d'investigateur (expérimental, ouvert le 2027-01-01)
+
+Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des matières qui ont l'air vraies. Version sombre d'abord.
+
+- **F1** — Des **matières**, pas des moulures : papier peint, cuir, tissu, feutre, carton. Les blocs se séparent par des filets
+  fins. Un seul ornement de laiton, l'œil du haut (décision du MJ : des cadres moulurés partout, « c'est too much »). Pas de
+  tentacules en filigrane dans la page.
+- **F2** — Le portrait garde la photo papier du système.
+- **F3** — Les rubans sont d'un tissu uni avec un **picto** par onglet. Au repos, le picto ; choisi ou survolé, le ruban sort avec
+  son nom. Pas d'illustration peinte (décision du MJ : « font très AI »). Les pictos viennent de Game Icons, le jeu que le système
+  met déjà devant les compétences ; ils ne sont jamais dessinés ici.
+- **F4** — PV, PM, Chance et SAN : une couleur unie chacun, le nom, puis la valeur et le maximum côte à côte. Pas de picto (décision du MJ).
+- **F5** — L'argent et les notes s'écrivent à l'encre sur un carton posé sur le cuir.
+- **F6** — L'onglet Équipement se montre en **liste** ou en **cases**, au choix de chaque joueur (bouton en haut à droite de l'onglet,
+  même choix dans les réglages). Une case : l'image en grand, le nom dessous, la quantité si elle n'est pas 1, les actions au survol ;
+  cliquer l'image fait comme cliquer le nom. Vaut aussi en thème clair et sans l'habillage.
+- **F7** — L'habillage ne vaut qu'en thème sombre ; en thème clair la feuille reste celle du système. Réglage éteint par défaut tant
+  que c'est expérimental.
+- **F8** — Aucun jet, aucun texte, aucun champ ne change.
+- **F9** — Toujours actif : les rubans restent collés à la feuille même avec le module Lock View, dont la règle `.sheet-tabs` (marges
+  de 16 px et défilement, pour la fenêtre de scène) touche toutes les fenêtres et détachait le ruban choisi.
+
+Images : `art/sheet/` (hors dépôt), découpées par `tools/build-sheet.mjs` vers `module/assets/sheet/`.
+Scénario : `coc7/scenarios/das-cthulhu-feuille.mjs` du banc.

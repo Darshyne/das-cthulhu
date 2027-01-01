@@ -27,6 +27,7 @@ import { registerAim } from "./ui/aim.mjs";
 import { refreshIcons, registerIcons } from "./data/icons.mjs";
 import { refreshConditions, registerConditions } from "./system/conditions.mjs";
 import { refreshChatCards, registerChatCards } from "./system/chat-cards.mjs";
+import { refreshSheets, registerSheet } from "./system/sheet.mjs";
 
 let pending = null;
 
@@ -50,7 +51,8 @@ Hooks.once("init", () => {
   registerSettings({
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows,
     periodIcons: () => { refreshIcons(); refresh(); }, conditionIcons: refreshConditions,
-    chatFonts: refreshChatCards, chatResults: refreshChatCards, chatFrames: refreshChatCards
+    chatFonts: refreshChatCards, chatResults: refreshChatCards, chatFrames: refreshChatCards,
+    sheetLook: refreshSheets, equipmentGrid: refreshSheets
   });
   registerSettingsMenu();
   if ( !isCoC7() ) return;
@@ -58,6 +60,7 @@ Hooks.once("init", () => {
   registerIcons();
   registerConditions();
   registerChatCards();
+  registerSheet();
   registerShadows();
   registerLightHooks();
   installMotion();
