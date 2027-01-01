@@ -122,7 +122,7 @@ export function firingModes(item) {
 }
 
 const MIN_VOLLEY = 3;   // CoC7ChatCombatRanged.minVolleySize
-const systemSetting = key => { try { return !!game.settings.get(SYSTEM_ID, key); } catch { return false; } };
+export const systemSetting = key => { try { return !!game.settings.get(SYSTEM_ID, key); } catch { return false; } };
 
 /** Full auto: split a number of bullets into the fewest volleys, each between the system's minimum and `max`; or null. */
 export function splitVolleys(bullets, max) {

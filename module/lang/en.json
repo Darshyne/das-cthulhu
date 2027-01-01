@@ -15,6 +15,7 @@
   "DASC.Hand.Right": "Right hand",
   "DASC.Hand.Empty": "{hand} free — click: take an object",
   "DASC.Hand.Weapon": "{name} — click: attack · right-click: more",
+  "DASC.Hand.Dry": "{name} — out of ammunition · right-click: reload",
   "DASC.Hand.Light": "{name} — click: light or put out · right-click: more",
   "DASC.Hand.Item": "{name} — click: open · right-click: more",
   "DASC.Hand.Pick": "Object to hold",

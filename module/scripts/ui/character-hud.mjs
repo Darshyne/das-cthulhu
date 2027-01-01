@@ -5,7 +5,7 @@ import { hudActor, sanityLeftOf, woundsOf } from "../data/actor.mjs";
 import { HANDS, ammoOf, handsOf, hold, holdable, kindOf, stow } from "../data/hands.mjs";
 import { lightOf, litItemId, toggleLight } from "../data/lights.mjs";
 import { ICON_FOLDER, isStock } from "../data/icons.mjs";
-import { gunReadyOf, pendingAttack, respond, setGunReady } from "../data/combat.mjs";
+import { gunReadyOf, pendingAttack, respond, setGunReady, systemSetting } from "../data/combat.mjs";
 import { canAttackWith } from "../data/weapon-skill.mjs";
 import { canPunch, fistsOf, isFists, readyFists } from "../data/fists.mjs";
 import { aimWith, needsAim } from "./aim.mjs";
@@ -32,10 +32,12 @@ function handHtml(actor, hand, item, lit) {
   if ( kind === "empty" ) {
     return `<button type="button" class="hand empty" data-hand="${hand}" data-tooltip="${escape(t("Hand.Empty", { hand: side }))}"><i class="fa-regular fa-hand"></i></button>`;
   }
-  const tip = t(kind === "weapon" ? "Hand.Weapon" : kind === "light" ? "Hand.Light" : "Hand.Item", { name: item.name });
+  const ammo = ammoOf(item);
+  // Nothing left to shoot: struck through, unless the table does not count its bullets.
+  const dry = !!ammo && !ammo.loaded && !systemSetting("disregardAmmo");
+  const tip = t(dry ? "Hand.Dry" : kind === "weapon" ? "Hand.Weapon" : kind === "light" ? "Hand.Light" : "Hand.Item", { name: item.name });
   const on = (kind === "light") && (lit === item.id);
   let pips = "";
-  const ammo = ammoOf(item);
   if ( ammo && (ammo.size <= MAX_PIPS) ) {
     pips = `<span class="pips">${Array.from({ length: ammo.size }, (_, i) => `<i class="${i < ammo.loaded ? "" : "spent"}"></i>`).join("")}</span>`;
   } else if ( ammo ) {
@@ -46,7 +48,7 @@ function handHtml(actor, hand, item, lit) {
   const face = (light && isStock(item.img)) ? `<i class="fa-solid ${light.icon}"></i>` : `<img src="${escape(item.img)}" alt="">`;
   // A firearm that is not out is shown greyed: the system's initiative only counts a gun that is ready.
   const lowered = (kind === "weapon") && item.system?.properties?.rngd && !gunReadyOf(actor);
-  return `<button type="button" class="hand ${kind}${on ? " on" : ""}${lowered ? " lowered" : ""}" data-hand="${hand}" data-tooltip="${escape(tip)}">${face}${pips}</button>`;
+  return `<button type="button" class="hand ${kind}${on ? " on" : ""}${lowered ? " lowered" : ""}${dry ? " dry" : ""}" data-hand="${hand}" data-tooltip="${escape(tip)}">${face}${pips}</button>`;
 }
 
 function html(actor) {

@@ -15,6 +15,7 @@
   "DASC.Hand.Right": "Main droite",
   "DASC.Hand.Empty": "{hand} libre — clic : prendre un objet",
   "DASC.Hand.Weapon": "{name} — clic : attaquer · clic droit : autres choix",
+  "DASC.Hand.Dry": "{name} — chargeur vide · clic droit : recharger",
   "DASC.Hand.Light": "{name} — clic : allumer ou éteindre · clic droit : autres choix",
   "DASC.Hand.Item": "{name} — clic : ouvrir · clic droit : autres choix",
   "DASC.Hand.Pick": "Objet à prendre en main",

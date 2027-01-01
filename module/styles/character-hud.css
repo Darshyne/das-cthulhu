@@ -80,6 +80,10 @@
 
 #dasc-character .hand.lowered img { filter: grayscale(1) brightness(.6); opacity: .55; }
 #dasc-character .hand.lowered { border-style: dashed; }
+/* No bullet left: struck through, from edge to edge of the disc. */
+#dasc-character .hand.dry img { opacity: .6; }
+#dasc-character .hand.dry::after { content: ""; position: absolute; left: 0; top: calc(50% - 2px); width: 100%; height: 4px; rotate: -45deg; pointer-events: none;
+  background: #c8362e; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 0 6px rgba(0, 0, 0, .6); }
 
 /* Period icons are cut-out objects: shown whole, resting on the hand's disc or beside a menu row, never cropped round. */
 #dasc-character .hand img[src*="das-cthulhu/assets/icons/"] { width: 54px; height: 54px; border-radius: 0; object-fit: contain; }

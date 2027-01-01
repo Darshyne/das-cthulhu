@@ -80,3 +80,13 @@ portrait. Leurs pictogrammes modernes laissent la place à des dessins.
   ferme et la cible est relâchée. Relâché avant la fin, rien n'est annulé et aucune balle n'est retirée. Ce cercle garde la
   couleur os et tourne à l'envers, pour ne pas le confondre avec celui du tir.
 - **V9** — Appuyer sur l'autre bouton pendant un remplissage vide le cercle, sans rien tirer, retirer ni annuler.
+
+## 6. Le chargeur vide
+
+Demande du MJ (2027-01-01).
+
+- **W1** — Une arme à feu **sans une balle** est **barrée** en rouge, de bord en bord de son cercle, et son image pâlit. L'infobulle le dit et
+  rappelle le clic droit pour recharger.
+- **W2** — La barre part dès qu'une balle est chargée, et revient à la dernière tirée. Elle se cumule avec l'aspect d'une arme non sortie.
+- **W3** — Jamais de barre pour une arme de contact, une arme sans chargeur, ni quand le système ignore les munitions.
+- **W4** — Rien d'autre ne change : les clics font la même chose, le système garde ses refus.
