@@ -19,6 +19,8 @@ body.dasc-chat-horror .chat-message {
 
   /* The card, on torn paper. */
   & .message-content { margin: 0 4px; padding: 14px 13px 15px; border: 0; color: var(--dasc-ink);
+    /* Cream under the picture's nine pieces: on a scaled display their joints would show the night as thin lines. */
+    background: linear-gradient(#f4ead2, #f4ead2) center / calc(100% - 12px) calc(100% - 12px) no-repeat;
     border-image: url("../../assets/sheet/paper.webp") 46 fill / 13px / 0 stretch; }
 
   & .message-content {
