@@ -24,11 +24,12 @@
       background: linear-gradient(rgba(8, 7, 5, .88) 60%, transparent); font-size: 13px; }
     li.item:hover > .item-controls, li.item:focus-within > .item-controls { opacity: 1; }
     /* An item opened on its description takes the whole row, as in the list. */
-    li[data-html-element-toggled="on"]:has(> .item-summary:not(:empty)) { grid-column: 1 / -1; grid-template-columns: 82px 1fr; text-align: left; align-items: center; column-gap: 10px;
-      .item-summary { grid-column: 1 / -1; }
+    li[data-html-element-toggled="on"]:has(> .item-summary:not(:empty)) { grid-column: 1 / -1; grid-template-columns: 82px 1fr; grid-template-rows: auto 1fr; text-align: left; align-items: start; column-gap: 12px;
+      .item-image { grid-area: 1 / 1 / 3 / 2; }
+      .item-summary { grid-area: 2 / 2; }
       &::after { display: none; }
-      & > .item-controls { left: auto; background: none; opacity: 1; }
-      .item-name { font-size: 15px; } }
+      & > .item-controls { grid-area: 1 / 2; position: static; justify-self: end; background: none; opacity: 1; }
+      .item-name { grid-area: 1 / 2; padding-right: 76px; font-size: 15px; } }
   }
 }
 
@@ -67,7 +68,11 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
 
   /* ----- Left: the system's paper photograph, as it is. ----- */
   aside.personal-details { --portrait-scale: .84; }
-  .photo-frame { flex: none; top: calc(var(--offset) + 9px); z-index: 3; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .7)); }
+  .photo-frame { flex: none; top: calc(var(--offset) + 9px); z-index: 3; isolation: isolate; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .7));
+    /* The system's dark paper, brought back to cream; the picture keeps its own light. */
+    &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: inherit; filter: brightness(1.45) sepia(.3); }
+    /* The system places these icons in pixels, for a portrait at full size: they shrink with it. */
+    .conditions { right: auto; width: 228px; transform: scale(var(--portrait-scale)); transform-origin: 0 0; } }
 
   .character-details .character-detail {
     .title { font: 15px/24px var(--dasc-title); letter-spacing: .05em; color: var(--dasc-glow); }
@@ -88,12 +93,12 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
 
   /* Hit points, magic, luck, sanity: a bright colour each, and a gauge. */
   .secondary-attributes { gap: 8px; }
-  .secondary-attribute { position: relative; height: 78px; grid-template: "name name" 24px "value total" 34px / 1fr 1fr; border: 1px solid rgba(246, 240, 223, .7); border-radius: 0; background: radial-gradient(circle at 50% 30%, var(--c), var(--k)); box-shadow: 0 0 14px var(--h), inset 0 0 0 3px rgba(0, 0, 0, .3), inset 0 0 0 4px rgba(246, 240, 223, .25);
+  .secondary-attribute { position: relative; height: 78px; grid-template: "name name" 24px "value total" 34px / 56% 44%; border: 1px solid rgba(246, 240, 223, .7); border-radius: 0; background: radial-gradient(circle at 50% 30%, var(--c), var(--k)); box-shadow: 0 0 14px var(--h), inset 0 0 0 3px rgba(0, 0, 0, .3), inset 0 0 0 4px rgba(246, 240, 223, .25);
     .attribute-name { grid-area: name; padding-top: 7px; font: 15px/1 var(--dasc-title); letter-spacing: .08em; color: var(--dasc-ivory); text-transform: uppercase; }
     input { color: var(--dasc-ivory); }
-    .attribute-value { grid-area: value; height: 34px; font: 29px/34px var(--dasc-title); text-align: right; padding: 0 2px 0 0; }
-    .attribute-total { grid-area: total; height: 34px; background: none; border-radius: 0; font: 15px/1 var(--dasc-title); text-align: left; padding: 5px 0 0 9px; opacity: .9; }
-    &::before { content: "/"; position: absolute; left: calc(50% + 3px); top: 32px; font: 16px/1 var(--dasc-title); color: var(--dasc-ivory); opacity: .8; }
+    .attribute-value { grid-area: value; height: 34px; font: 27px/34px var(--dasc-title); text-align: right; padding: 0 2px 0 0; }
+    .attribute-total { grid-area: total; height: 34px; background: none; border-radius: 0; font: 14px/1 var(--dasc-title); text-align: left; padding: 6px 0 0 8px; opacity: .9; }
+    &::before { content: "/"; position: absolute; left: calc(56% + 1px); top: 32px; font: 16px/1 var(--dasc-title); color: var(--dasc-ivory); opacity: .8; }
     &::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 5px; background: linear-gradient(90deg, var(--b) calc(var(--dasc-fill, 0) * 100%), rgba(0, 0, 0, .5) 0); }
     &.attr-hp { --c: #c4322b; --k: #5f0f12; --h: rgba(210, 58, 50, .4); --b: #ffb4a2; }
     &.attr-mp { --c: #2f6fc0; --k: #122c5e; --h: rgba(59, 130, 221, .4); --b: #a9d0ff; }
@@ -194,9 +199,10 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
     li.item:nth-child(5n + 1) > .item-image::after, li.item:nth-child(5n + 4) > .item-image::after { content: ""; position: absolute; pointer-events: none; }
     li.item:nth-child(5n + 1) > .item-image::after { left: 24%; top: -15px; width: 44px; height: 20px; rotate: -5deg; background: url("../../assets/sheet/tape.webp") center / 100% 100%; }
     li.item:nth-child(5n + 4) > .item-image::after { right: 2px; top: -16px; width: 13px; height: 44px; rotate: 8deg; background: url("../../assets/sheet/clip.webp") center / contain no-repeat; }
-    li[data-html-element-toggled="on"]:has(> .item-summary:not(:empty)) { rotate: 0deg; grid-template-columns: 84px 1fr; padding: 5px 10px 8px 5px;
-      .item-name { display: block; height: auto; margin: 0; font-size: 17px; line-height: 1.2; }
-      &::before { width: 84px; } } }
+    li[data-html-element-toggled="on"]:has(> .item-summary:not(:empty)) { rotate: 0deg; grid-template-columns: 84px 1fr; column-gap: 12px; padding: 5px 10px 6px 5px;
+      & > .item-controls { padding: 5px 0 0; .item-control { color: var(--dasc-teal); &:hover { color: var(--dasc-red); } } }
+      .item-name { display: block; height: auto; margin: 4px 0 2px; font-size: 17px; line-height: 1.2; }
+      &::before { grid-area: 1 / 1 / 3 / 2; width: 84px; } } }
 
   /* Money and notes: a torn sheet under a clip. */
   .possessions .inventory .cash { --color-text-primary: var(--dasc-ink); --color-text: var(--dasc-ink); --color-labels: var(--dasc-red); --color-interact: var(--dasc-teal); --color-border: rgba(20, 25, 27, .4);
