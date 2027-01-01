@@ -1,4 +1,4 @@
-// The look of the CoC7 system — investigator sheet: leather, silk, enamel and paper (dark theme only for now), and the
+// The look of the CoC7 system — investigator sheet: foggy night, torn paper and photographs (dark theme only for now), and the
 // Equipment tab shown as compartments instead of a list.
 // styles/system/sheet.css does the look; this switches it and prepares the Equipment tab. Spec: docs/SPEC-SYSTEM-UI.md.
 import { MODULE_ID, setting, t } from "../constants.mjs";
@@ -31,6 +31,7 @@ function prepareItem(row) {
   row.dataset.dascReady = "1";
   const name = row.querySelector(":scope > .item-name"), item = fromUuidSync(row.dataset.itemUuid);
   if ( !name || !item ) return;
+  row.dataset.dascType = item.type;
   const quantity = Number(item.system.quantity), text = name.firstChild;
   if ( (item.type === "item") && (text?.nodeType === Node.TEXT_NODE) ) {
     const at = text.data.lastIndexOf(item.name);
@@ -64,15 +65,27 @@ function prepareEquipment(app) {
   for ( const row of tab.querySelectorAll(".gear li.item") ) prepareItem(row);
 }
 
-/** The system's small ribbons only have an icon and a tooltip: the painted ones show that name when they slide out. */
-function nameSmallRibbons(app) {
-  for ( const ribbon of app.element.querySelectorAll("nav.sheet-tabs .small-ribbon[data-tooltip]") ) {
-    ribbon.dataset.dascName = game.i18n.localize(ribbon.dataset.tooltip);
+/** The ribbons only show a picture: the name is their tooltip. The system gives one to the small ribbons only. */
+function nameRibbons(app) {
+  const look = setting("sheetLook");
+  for ( const ribbon of app.element.querySelectorAll("nav.sheet-tabs .tab:not(.small-ribbon)") ) {
+    const name = ribbon.querySelector("span")?.textContent.trim();
+    if ( look && name ) ribbon.dataset.tooltip = name;
+    else delete ribbon.dataset.tooltip;
+  }
+}
+
+/** How full each of the four gauges is, from 0 to 1. */
+function fillGauges(app) {
+  for ( const box of app.element.querySelectorAll(".secondary-attribute") ) {
+    const value = parseFloat(box.querySelector(".attribute-value")?.value), total = parseFloat(box.querySelector(".attribute-total")?.value);
+    box.style.setProperty("--dasc-fill", total > 0 ? Math.clamp(value / total, 0, 1) || 0 : 0);
   }
 }
 
 function prepareSheet(app) {
-  nameSmallRibbons(app);
+  nameRibbons(app);
+  fillGauges(app);
   prepareEquipment(app);
 }
 

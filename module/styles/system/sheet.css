@@ -33,116 +33,203 @@
 }
 
 /* ---------- 3. Painted look ----------
-   Materials, not mouldings: leather, cloth, felt and paper, told apart by thin lines. One brass ornament only, the eye. */
+   In the spirit of Arkham Horror: a blue-green night lost in fog, torn cream paper held by photo corners, objects as
+   small photographs, large Didone titles. The pages are written in ink, except Equipment, whose photographs lie on the night. */
+@font-face { font-family: "DASC Oranienbaum"; src: url("../../assets/fonts/oranienbaum-latin-ext.woff2") format("woff2"); font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "DASC Oranienbaum"; src: url("../../assets/fonts/oranienbaum-latin.woff2") format("woff2"); font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, body.theme-dark :not(.theme-light)) {
-  --dasc-gold: #d8b878;
-  --dasc-bone: #e6dcc3;
-  --dasc-ink: #1d120a;
-  --color-labels: #c9a45c;
-  --color-interact: var(--dasc-gold);
-  --color-text-primary: var(--dasc-bone);
-  --color-text: var(--dasc-bone);
-  --color-fieldset-border: rgba(184, 150, 88, .22);
-  --color-tint: rgba(0, 0, 0, .28);
-  --dasc-hair: rgba(201, 164, 92, .34);
+  --dasc-title: "DASC Oranienbaum", serif;
+  --dasc-ivory: #f6f0df;
+  --dasc-ink: #14191b;
+  --dasc-glow: #4fe0c6;
+  --dasc-teal: #0c5f56;
+  --dasc-red: #a3261f;
+  --dasc-hair: rgba(246, 240, 223, .35);
+  --dasc-night: url("../../assets/sheet/night.webp");
+  --dasc-head: 92px; --dasc-up: 36px; /* height of the page title, and how far it climbs beside the padlock */
+  --dasc-night-x: -319px; --dasc-night-y: calc(var(--dasc-up) - 56px); /* where the title stands in the window */
+  --color-labels: var(--dasc-glow);
+  --color-interact: var(--dasc-ivory);
+  --color-text-primary: var(--dasc-ivory);
+  --color-text: var(--dasc-ivory);
+  --color-tint: rgba(0, 0, 0, .3);
 
-  & > .window-header { background: #0d0b09 url("../../assets/sheet/leather.webp") center / 500px; border-bottom: 0; color: var(--dasc-bone); position: relative; }
-  .window-content { background: #0b0d0a url("../../assets/sheet/wallpaper.webp") center / cover; box-shadow: inset 0 0 60px rgba(0, 0, 0, .7); }
+  & > .window-header { background: #05090b; border-bottom: 0; color: var(--dasc-ivory); }
+  /* A container, so that the page titles can show the very piece of night they stand on. */
+  .window-content { container-type: size; box-shadow: none;
+    background: url("../../assets/sheet/band.webp") 0 0 / 334px 9px repeat-x, #071013 var(--dasc-night) 0 0 / cover no-repeat; }
+  div.investigator { background: none; }
+  .sheet-extras { background: none; z-index: 4; }
+  .sheet-extras .button, .sheet-extras .tag { border: 0; color: var(--dasc-ivory); filter: drop-shadow(0 1px 2px #000); }
 
-  /* The eye above the sheet, the one brass ornament. */
-  div.investigator { background: url("../../assets/sheet/ornament.webp") 64% -4px / auto 52px no-repeat, linear-gradient(90deg, transparent, var(--dasc-hair) 30% 90%, transparent) 0 21px / 100% 1px no-repeat; }
-  .sheet-extras { background: radial-gradient(closest-side, rgba(8, 7, 5, .9), transparent); }
-  .sheet-extras .button, .sheet-extras .tag { border: 0; color: var(--dasc-gold); filter: drop-shadow(0 1px 2px #000); }
+  /* ----- Left: the photograph under its clip, with another one behind. ----- */
+  aside.personal-details { --portrait-scale: .84; }
+  .photo-frame { flex: none; top: calc(var(--offset) + 9px); isolation: isolate; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .7)); z-index: 3;
+    &::before { content: ""; position: absolute; z-index: -1; left: calc(12px * var(--portrait-scale)); top: calc(14px * var(--portrait-scale)); width: calc(195px * var(--portrait-scale)); height: calc(229px * var(--portrait-scale)); rotate: 7deg; background: linear-gradient(120deg, #f3e8ca, #d9c9a2); }
+    &::after { content: ""; position: absolute; left: calc(95px * var(--portrait-scale) - 14px); top: -8px; width: 56px; height: 52px; rotate: 3deg; pointer-events: none; background: url("../../assets/sheet/bulldog.webp") center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .6)); } }
 
-  /* The portrait keeps the system's paper photograph. */
-  .photo-frame { filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .65)); }
+  .character-details .character-detail {
+    .title { font: 15px/24px var(--dasc-title); letter-spacing: .05em; color: var(--dasc-glow); }
+    .detail-value { color: var(--dasc-ivory); font-size: 17px; }
+    &:first-child { .title { display: none; } .detail-value { font: 31px/36px var(--dasc-title); height: 36px; padding-left: 0; } }
+    &:nth-child(2) { margin-bottom: 4px; .title { display: none; } .detail-value { font-style: italic; color: #bfe9df; padding-left: 0; } } }
 
-  /* Who they are. */
-  .character-detail .title { color: var(--dasc-gold); text-shadow: 0 1px 2px #000; }
-  .character-detail .detail-value { color: var(--dasc-bone); }
-
-  /* Characteristics and derived values: the same leather, between two thin lines. */
-  .primary-attributes, .derived-attributes { padding: 8px 4px; border-radius: 2px; background: rgba(12, 10, 8, .62); border-block: 1px solid var(--dasc-hair);
+  .primary-attributes, .derived-attributes { background: none; border-radius: 0; border-top: 1px solid var(--dasc-hair); padding-top: 12px;
     &::before, &::after { content: none; } }
-  .primary-attributes .characteristic-name { color: var(--dasc-gold); text-shadow: 0 1px 2px #000; }
-  .primary-attributes .char-box .char-box-values { background: rgba(0, 0, 0, .38); border-radius: 2px; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8); }
-  .derived-attribute-name { color: var(--dasc-gold); }
+  .primary-attributes { margin-top: 4px; padding-bottom: 8px;
+    .characteristics { row-gap: 11px; }
+    .char-box { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
+    .characteristic-name { min-width: 48px; padding: 3px 7px; font: 14px/1 var(--dasc-title); letter-spacing: .09em; color: var(--dasc-ivory); text-shadow: none; background: #06090a; border: 1px solid var(--dasc-ivory); box-shadow: inset 0 0 0 2px #06090a, inset 0 0 0 3px rgba(246, 240, 223, .4); }
+    .characteristic-name:hover { background: var(--dasc-teal); }
+    &.show-part-values .characteristics .char-box .char-box-values, .characteristics .char-box .char-box-values { background: none; margin: 0; padding: 0; grid-template-columns: 38px 18px; column-gap: 2px; box-shadow: none;
+      input[type=text].detail-value { font: 31px/32px var(--dasc-title); height: 32px; color: var(--dasc-ivory); padding: 0; text-align: right; }
+      .part-detail-value { font: 600 12px/1 var(--coc7-font-serif, Lusitana), serif; color: #b9d8d2; } } }
 
-  /* Hit points, magic, luck, sanity: a plain colour each. */
-  .secondary-attributes { gap: 7px; }
-  .secondary-attribute { position: relative; border-radius: 3px; height: 62px; grid-template: "name name" 28px "value total" 24px / 1fr 1fr; --tint: #222; background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .5)) var(--tint); box-shadow: 0 2px 6px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 240, 205, .1); overflow: hidden;
-    .attribute-name { grid-area: name; color: #f0e2bd; text-shadow: 0 1px 2px #000, 0 0 5px #000; padding-top: 3px; }
-    input { color: #fff; text-shadow: 0 1px 2px #000, 0 0 5px #000; }
-    .attribute-value { grid-area: value; text-align: right; font-size: 22px; padding: 0 5px 0 0; }
-    .attribute-total { grid-area: total; height: 1.375rem; background: none; border-radius: 0; color: #d9c9a0; font-size: 15px; text-align: left; padding: 4px 0 0 5px; border-left: 1px solid rgba(216, 184, 120, .5); }
-    &.attr-hp { --tint: #6e211d; }
-    &.attr-mp { --tint: #27405c; }
-    &.attr-luck { --tint: #7a5423; }
-    &.attr-sanity { --tint: #2a4d34; } }
+  /* Hit points, magic, luck, sanity: a bright colour each, and a gauge. */
+  .secondary-attributes { gap: 8px; }
+  .secondary-attribute { position: relative; height: 78px; grid-template: "name name" 24px "value total" 34px / 1fr 1fr; border: 1px solid rgba(246, 240, 223, .7); border-radius: 0; background: radial-gradient(circle at 50% 30%, var(--c), var(--k)); box-shadow: 0 0 14px var(--h), inset 0 0 0 3px rgba(0, 0, 0, .3), inset 0 0 0 4px rgba(246, 240, 223, .25);
+    .attribute-name { grid-area: name; padding-top: 7px; font: 15px/1 var(--dasc-title); letter-spacing: .08em; color: var(--dasc-ivory); text-transform: uppercase; }
+    input { color: var(--dasc-ivory); }
+    .attribute-value { grid-area: value; height: 34px; font: 29px/34px var(--dasc-title); text-align: right; padding: 0 2px 0 0; }
+    .attribute-total { grid-area: total; height: 34px; background: none; border-radius: 0; font: 15px/1 var(--dasc-title); text-align: left; padding: 5px 0 0 9px; opacity: .9; }
+    &::before { content: "/"; position: absolute; left: calc(50% + 3px); top: 32px; font: 16px/1 var(--dasc-title); color: var(--dasc-ivory); opacity: .8; }
+    &::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 5px; background: linear-gradient(90deg, var(--b) calc(var(--dasc-fill, 0) * 100%), rgba(0, 0, 0, .5) 0); }
+    &.attr-hp { --c: #c4322b; --k: #5f0f12; --h: rgba(210, 58, 50, .4); --b: #ffb4a2; }
+    &.attr-mp { --c: #2f6fc0; --k: #122c5e; --h: rgba(59, 130, 221, .4); --b: #a9d0ff; }
+    &.attr-luck { --c: #d18a22; --k: #68390a; --h: rgba(224, 154, 46, .35); --b: #ffe0a0; }
+    &.attr-sanity { --c: #1c9a83; --k: #07453f; --h: rgba(47, 208, 176, .4); --b: #9ff5e2; } }
 
-  /* The page: leather with a thin line. */
-  .sheet-main { --top-decoration-h: 8px; --bottom-decoration-h: 12px; border-radius: 3px; background: url("../../assets/sheet/leather.webp") center / cover;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(0, 0, 0, .9), inset 0 0 0 2px var(--dasc-hair);
-    &::before, &::after { background: none; }
-    .sheet-body { padding: 0 8px; } }
+  .derived-attributes { margin-top: 5px; padding-top: 6px;
+    .derived-attributes-box { font-size: 16px; }
+    .derived-attribute-name { color: #a9ddd2; font-weight: 400; }
+    .derived-attribute-value { color: var(--dasc-ivory); } }
 
-  .tab > .tab-header { border-bottom: 1px solid var(--dasc-hair); padding: 0 6px 2px; }
-  .tab > .tab-header h2.tab-heading { color: var(--dasc-gold); margin: 4px 0 6px; letter-spacing: .05em; text-shadow: 0 2px 3px #000, 0 0 14px rgba(216, 184, 120, .22); }
-  .tab .section-header { border-bottom: 1px solid var(--dasc-hair); }
-  .tab .section-header h4.section-heading { color: var(--dasc-gold); letter-spacing: .03em; }
-  .sheet-body :is(input:not([type=checkbox], [type=radio]), select, textarea) { background: rgba(0, 0, 0, .35); border-color: rgba(201, 164, 92, .2); color: var(--dasc-bone); }
-  .item-controls .item-control { color: #b89b66; }
-  .item-controls .item-control:hover { color: #f4dfae; text-shadow: 0 0 6px rgba(216, 184, 120, .7); }
+  /* ----- Right: the page. ----- */
+  .sheet-main { --top-decoration-h: 0px; --bottom-decoration-h: 0px; background: none; border-radius: 0; box-shadow: none; margin-top: calc(-1 * var(--dasc-up)); height: calc(100% + var(--dasc-up));
+    &::before, &::after { content: none; } }
 
-  .weapon-list ul.item-list li.item { border-bottom: 1px solid rgba(184, 150, 88, .3);
-    &.no-skill-set { background: linear-gradient(90deg, rgba(122, 24, 18, .75), rgba(122, 24, 18, .25)); } }
+  .sheet-body > .tab { padding: 0 8px; }
+  /* The title stays while the page scrolls; what passes under it is hidden by the same night. */
+  .sheet-body > .tab > .tab-header { position: sticky; top: 0; z-index: 3; flex: 0 0 var(--dasc-head); height: var(--dasc-head); box-sizing: border-box; margin: 0 -8px; padding: 0 8px 38px; border: 0;
+    background:
+      url("../../assets/sheet/icons/keeper.svg") 50% 59px / 19px no-repeat,
+      radial-gradient(circle at 50% 68px, #071013 15px, var(--dasc-ivory) 15.5px 16.5px, #071013 17px 18.5px, rgba(246, 240, 223, .55) 19px 19.8px, transparent 20.3px),
+      linear-gradient(90deg, transparent, var(--dasc-hair) 20% 80%, transparent) 50% 66px / 72% 1px no-repeat,
+      linear-gradient(90deg, transparent, var(--dasc-hair) 20% 80%, transparent) 50% 69px / 72% 1px no-repeat,
+      #071013 var(--dasc-night) var(--dasc-night-x) var(--dasc-night-y) / max(100cqw, 125cqh) auto no-repeat;
+    h2.tab-heading { margin: 4px 0 0; font: 41px/1.1 var(--dasc-title); letter-spacing: .03em; color: var(--dasc-ivory); text-shadow: 0 0 24px rgba(63, 214, 189, .5); }
+    .item-control { color: var(--dasc-ivory); } }
+  .section-header { border-bottom: 1px solid var(--dasc-hair); }
+  .section-header h4.section-heading { font: 21px/1.1 var(--dasc-title); letter-spacing: .03em; }
+  .sheet-body :is(input:not([type=checkbox], [type=radio]), select, textarea) { background: rgba(0, 0, 0, .3); border-color: rgba(246, 240, 223, .25); color: var(--dasc-ivory); }
 
-  /* Money and notes: a card lying on the leather, written in ink. */
-  .possessions .inventory .cash { --color-text-primary: var(--dasc-ink); --color-text: var(--dasc-ink); --color-labels: #6d2a1c; --color-interact: #6d2a1c; --color-border: rgba(42, 28, 16, .45); --color-tint: rgba(42, 28, 16, .1);
-    align-self: start; padding: 24px 11px 14px; color: var(--dasc-ink); text-shadow: none; overflow: hidden; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .75));
-    background: url("../../assets/sheet/paper.webp") center / 100% 100% no-repeat, linear-gradient(#c2b08c, #c2b08c) center / calc(100% - 8px) calc(100% - 8px) no-repeat; background-blend-mode: multiply;
+  /* Everything but Equipment is written on a torn sheet. The paper is the background of the scrolling box, so it does not move;
+     its lower edge is the border, which the text never crosses. */
+  .sheet-body > .tab:not(.possessions) { --color-text-primary: var(--dasc-ink); --color-text: var(--dasc-ink); --color-labels: var(--dasc-red); --color-interact: var(--dasc-teal); --color-sheet-front: var(--dasc-ink);
+    --color-border: rgba(20, 25, 27, .35); --color-tint: rgba(20, 25, 27, .07); --color-tint-light: rgba(20, 25, 27, .1); --color-tint-darker: rgba(20, 25, 27, .14); --dasc-hair-ink: rgba(20, 25, 27, .17);
+    color: var(--dasc-ink); padding: 0 27px; border-bottom: 24px solid transparent; background-origin: border-box; background-clip: border-box; scrollbar-color: rgba(12, 95, 86, .6) transparent;
+    background-image: url("../../assets/sheet/corner-tl.webp"), url("../../assets/sheet/corner-tr.webp"), url("../../assets/sheet/corner-bl.webp"), url("../../assets/sheet/corner-br.webp"), url("../../assets/sheet/paper.webp");
+    background-position: 0 calc(var(--dasc-head) + 2px), 100% calc(var(--dasc-head) + 2px), 0 100%, 100% 100%, 50% 100%;
+    background-size: 44px, 44px, 44px, 44px, calc(100% - 10px) calc(100% - var(--dasc-head) - 6px);
+    background-repeat: no-repeat;
+    & > .tab-header { margin: 0 -27px 14px; }
+    .section-header { border-bottom-color: rgba(163, 38, 31, .4); }
+    .section-header h4.section-heading { color: var(--dasc-red); }
+    :is(input:not([type=checkbox], [type=radio]), select, textarea) { background: rgba(20, 25, 27, .06); border-color: rgba(20, 25, 27, .25); color: var(--dasc-ink); }
+    option { background: #f3ead2; color: var(--dasc-ink); }
+    & > :not(.tab-header) .item-control { color: var(--dasc-teal); }
+    .item-control .fa-info-circle { color: inherit; }
+    & > :not(.tab-header) .item-control:hover { color: var(--dasc-red); text-shadow: none; }
+    .rollable:hover { color: var(--dasc-red); text-shadow: none; } }
+
+  /* Skills: the system's white pictograms printed in green ink; any other picture keeps its colours. */
+  .sheet-body > .tab:not(.possessions) .item-image[style*=".svg"] { filter: brightness(0) invert(24%) sepia(60%) saturate(900%) hue-rotate(126deg) brightness(90%); }
+  :is(.skills, .combat) li.skill { border-bottom: 1px solid var(--dasc-hair-ink);
+    .skill-name { font-weight: 600; }
+    .skill-value { flex-basis: 26px; width: 26px; font: 20px/20px var(--dasc-title); }
+    .skill-calc { flex-basis: 44px; width: 44px; color: #55513f; } }
+  :is(.skills, .combat) li.specialization-header { font: 16px/1.3 var(--dasc-title); letter-spacing: .04em; color: var(--dasc-red); text-transform: uppercase; }
+  .tab.skills ul.item-list, .tab.combat ul.item-list.skill-list { column-gap: 22px; column-rule: 1px solid rgba(20, 25, 27, .22); }
+
+  .combat .weapon-list ul.item-list li.item { border-bottom: 1px solid var(--dasc-hair-ink);
+    &.no-skill-set { background: rgba(163, 38, 31, .14); color: var(--dasc-ink); } }
+  .effects-list .items-header { border-width: 0 0 1px; border-color: rgba(163, 38, 31, .4); }
+  .effects-list .items-header .section-heading { font: 19px/1.2 var(--dasc-title); color: var(--dasc-red); }
+  /* « Clear all conditions » stands under the title, which stays in the middle. */
+  .keeper > .tab-header .item-controls:first-child { position: absolute; left: 52px; bottom: 3px; }
+  .keeper > .tab-header .item-controls:last-child { display: none; }
+  .development {
+    .header-section { border: 1px solid var(--dasc-ink); background: var(--dasc-teal); font-family: var(--dasc-title); }
+    /* The columns keep the system's colours, as a wash under the ink. */
+    ul.skills-list { --investigator-sheet-points-color-development: rgba(163, 38, 31, .2); --investigator-sheet-points-color-occupation: rgba(47, 111, 192, .22); --investigator-sheet-points-color-archetype: rgba(209, 138, 34, .25); --investigator-sheet-points-color-experience: rgba(28, 154, 131, .28); --investigator-sheet-points-color-base: transparent; }
+    ul.skills-list li.item { border-color: var(--dasc-hair-ink); }
+    ul.skills-list li.item:nth-child(2n) { background-color: rgba(20, 25, 27, .05); }
+    ul.skills-list li.item .adjustment-value { border-color: var(--dasc-hair-ink); }
+    ul.skills-list li.item .adjustment-value :is(span, input) { color: var(--dasc-ink); } }
+
+  /* Equipment as photographs: green light for objects, red for books, violet for spells, amber for weapons. */
+  .possessions { scrollbar-color: rgba(246, 240, 223, .4) transparent; }
+  .possessions .gear .section-header h4.section-heading { color: var(--dasc-ivory); }
+  .possessions.dasc-grid .gear {
+    .item-list { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 13px 10px; }
+    li.item { --light: #36b7a3, #0d5650 48%, #06201f; gap: 0; padding: 5px 5px 0; color: var(--dasc-ink); background: linear-gradient(130deg, #fdf6e2, #e9dcbd); box-shadow: 0 4px 9px rgba(0, 0, 0, .65);
+      &[data-dasc-type=book] { --light: #c9503c, #64161a 50%, #22070a; }
+      &[data-dasc-type=spell] { --light: #6a63c9, #2a2566 50%, #0d0b27; }
+      &[data-dasc-type=weapon] { --light: #c98b36, #5e3a10 50%, #1f1204; }
+      &:nth-child(3n + 1) { rotate: -1.2deg; }
+      &:nth-child(3n) { rotate: 1.1deg; }
+      &:hover { rotate: 0deg; z-index: 2; } }
+    .item-image { padding: 7%; border-radius: 0; background-color: transparent; z-index: 1; grid-area: 1 / 1; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .7)); }
+    li.item::before { content: ""; grid-area: 1 / 1; width: 100%; aspect-ratio: 1; background: radial-gradient(circle at 50% 55%, var(--light)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .45); }
+    li.item:hover::before { filter: brightness(1.25); }
+    .item-name { -webkit-box-pack: center; height: 26px; margin: 4px -3px; font: 600 12px/13px var(--coc7-font-serif, Lusitana), serif; color: var(--dasc-ink); }
+    .item-name:hover { color: var(--dasc-red); text-shadow: none; }
+    li.item > .item-controls { z-index: 2; left: 5px; right: 5px; top: 5px; .item-control { color: var(--dasc-ivory); } }
+    li[data-dasc-quantity]::after { z-index: 2; right: 8px; margin-top: calc(100% - 31px); padding: 1px 5px; font: 15px/1.1 var(--dasc-title); color: var(--dasc-ivory); background: #06090a; border: 1px solid var(--dasc-ivory); border-radius: 0; }
+    /* Here and there, a piece of tape or a paper clip. */
+    li.item:nth-child(5n + 1) > .item-image::after, li.item:nth-child(5n + 4) > .item-image::after { content: ""; position: absolute; pointer-events: none; }
+    li.item:nth-child(5n + 1) > .item-image::after { left: 24%; top: -15px; width: 44px; height: 20px; rotate: -5deg; background: url("../../assets/sheet/tape.webp") center / 100% 100%; }
+    li.item:nth-child(5n + 4) > .item-image::after { right: 2px; top: -16px; width: 13px; height: 44px; rotate: 8deg; background: url("../../assets/sheet/clip.webp") center / contain no-repeat; }
+    li[data-html-element-toggled="on"]:has(> .item-summary:not(:empty)) { rotate: 0deg; grid-template-columns: 84px 1fr; padding: 5px 10px 8px 5px;
+      .item-name { display: block; height: auto; margin: 0; font-size: 17px; line-height: 1.2; }
+      &::before { width: 84px; } } }
+
+  /* Money and notes: a torn sheet under a clip. */
+  .possessions .inventory .cash { --color-text-primary: var(--dasc-ink); --color-text: var(--dasc-ink); --color-labels: var(--dasc-red); --color-interact: var(--dasc-teal); --color-border: rgba(20, 25, 27, .4);
+    align-self: start; padding: 58px 17px 24px; color: var(--dasc-ink); text-shadow: none; overflow: hidden; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .7));
+    background: url("../../assets/sheet/bulldog.webp") 50% 0 / 58px no-repeat, url("../../assets/sheet/paper.webp") 0 100% / 100% calc(100% - 22px) no-repeat;
     label, span { color: var(--dasc-ink); }
-    .coc7-ledger-sheet-money { border: 0; border-bottom: 1px solid rgba(42, 28, 16, .45); border-radius: 0; background: none; padding-left: 0; padding-right: 0; }
+    .coc7-ledger-sheet-money { border: 0; border-bottom: 1px solid rgba(20, 25, 27, .35); border-radius: 0; background: none; padding-left: 0; padding-right: 0; }
     .cash-row { font-size: 13px; flex-wrap: wrap; }
-    .cash-row > span { margin-left: auto; text-align: right; }
-    input, textarea { color: var(--dasc-ink); background: rgba(42, 28, 16, .09); border: 0; border-bottom: 1px solid rgba(42, 28, 16, .45); border-radius: 0; font-family: var(--coc7-font-serif, Lusitana), serif; }
-    textarea::placeholder { color: rgba(42, 28, 16, .55); } }
+    .cash-row > span { margin-left: auto; text-align: right; font: 15px/1.1 var(--dasc-title); }
+    button { color: var(--dasc-ink); background: none; border: 1px solid var(--dasc-ink); border-radius: 20px; box-shadow: none; }
+    button:hover { color: var(--dasc-ivory); background: var(--dasc-teal); }
+    input, textarea { color: var(--dasc-ink); background: rgba(20, 25, 27, .07); border: 0; border-bottom: 1px solid rgba(20, 25, 27, .4); border-radius: 0; font-family: var(--coc7-font-serif, Lusitana), serif; }
+    textarea::placeholder { color: rgba(20, 25, 27, .55); } }
 
-  /* Compartments: dark felt, hollowed in the leather. */
-  .possessions.dasc-grid .gear .item-image { background-color: transparent; padding: 11%; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .8)); }
-  .possessions.dasc-grid .gear li.item::before { content: ""; grid-area: 1 / 1; width: 100%; aspect-ratio: 1; background: url("../../assets/sheet/cell.webp") center / 100% 100% no-repeat; border-radius: 3px; box-shadow: inset 0 2px 7px rgba(0, 0, 0, .85), 0 1px 0 rgba(255, 240, 205, .1); transition: filter .12s; }
-  .possessions.dasc-grid .gear li.item:hover::before { filter: brightness(1.35); }
-  .possessions.dasc-grid .gear .item-image { grid-area: 1 / 1; z-index: 1; }
-  .possessions.dasc-grid .gear li.item > .item-controls { z-index: 2; }
-  .possessions.dasc-grid .gear li.item::after { z-index: 2; }
-
-  .sheet-body .effects-list .items-header { border-width: 0 0 1px; border-color: var(--dasc-hair); }
-  .sheet-body .development li { border-color: var(--dasc-hair); }
-
-  /* Ribbons: plain cloth with a stitch along each edge and a pictogram. At rest the pictogram shows; the chosen one, or the one
-     under the mouse, slides out with its name. */
-  nav.sheet-tabs { row-gap: 7px; width: 168px; align-items: stretch; padding-bottom: 14px;
-    .tab { --tint: #3a2c17; --rest: 112px; right: auto; width: 168px; height: 40px; flex: 0 0 40px; margin: 0; padding: 0 10px 0 56px; writing-mode: horizontal-tb; align-items: center; justify-content: center; background: none;
-      translate: var(--rest) 0; filter: brightness(.85) drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); transition: translate .18s ease-out, filter .18s; }
+  /* ----- Ribbons: cream paper with a picture of the module, turquoise for the open page. The name is the tooltip. ----- */
+  nav.sheet-tabs { row-gap: 7px; width: 76px; align-items: flex-end; padding-bottom: 14px;
+    .tab { right: auto; width: 62px; height: 46px; flex: 0 0 46px; margin: 0; padding: 0; background: none; writing-mode: horizontal-tb; translate: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); transition: width .15s ease-out; }
+    .tab::before { content: ""; position: absolute; inset: 0; width: auto; height: auto; border: 0; rotate: none; transform: none; z-index: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%);
+      background: var(--picture) 17px center / auto 38px no-repeat, linear-gradient(90deg, #fbf3dd, #e6d8b6 75%, #a59877); }
     .tab::after { content: none; }
-    .tab::before { content: ""; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border: 0; rotate: none; transform: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%);
-      background: var(--picto) 20px center / 27px no-repeat,
-        linear-gradient(rgba(234, 223, 196, .35), rgba(234, 223, 196, .35)) 0 3px / 100% 1px no-repeat, linear-gradient(rgba(234, 223, 196, .35), rgba(234, 223, 196, .35)) 0 calc(100% - 3px) / 100% 1px no-repeat,
-        linear-gradient(90deg, transparent 70%, rgba(0, 0, 0, .45)), repeating-linear-gradient(rgba(0, 0, 0, .05) 0 1px, transparent 1px 3px) var(--tint); }
-    .tab:is(.active, :hover) { translate: 0 0; filter: brightness(1.15) drop-shadow(0 3px 4px rgba(0, 0, 0, .7)); right: auto; }
-    .tab span, .tab.small-ribbon::after { max-width: none; font-size: 16px; white-space: nowrap; color: #f0e2bd; text-shadow: 0 1px 2px #000; }
-    .tab.active span, .tab.small-ribbon.active::after { color: #ffe9b4; }
-    .tab.small-ribbon { --rest: 116px; margin: 0; padding: 0 10px 0 52px; height: 34px; flex-basis: 34px; }
-    .tab.small-ribbon::before { background-size: 23px, 100% 1px, 100% 1px, auto, auto; }
-    .tab.small-ribbon i { display: none; }
-    .tab.small-ribbon::after { content: attr(data-dasc-name); position: static; width: auto; height: auto; background: none; border: 0; rotate: none; font-family: customSheetFont, "Modesto Condensed"; font-size: 14px; text-transform: uppercase; }
+    .tab:is(.active, :hover) { width: 76px; right: auto; }
+    .tab.active::before { background: var(--picture) 24px center / auto 40px no-repeat, linear-gradient(#aef3e6, #aef3e6) 0 3px / 100% 1px no-repeat, linear-gradient(#aef3e6, #aef3e6) 0 calc(100% - 3px) / 100% 1px no-repeat, linear-gradient(90deg, #14a08d, #0b5f56); }
+    .tab > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* still read aloud */
+    .tab.small-ribbon { margin: 0; padding: 0; width: 54px; height: 38px; flex-basis: 38px; }
+    .tab.small-ribbon:is(.active, :hover) { width: 66px; }
+    .tab.small-ribbon::before { background-size: auto 31px, auto; }
+    .tab.small-ribbon.active::before { background-size: auto 32px, 100% 1px, 100% 1px, auto; }
     .tab.effects { margin-bottom: auto; }
-    .tab.skills { --tint: #7c2420; --picto: url("../../assets/sheet/icons/skills.svg"); }
-    .tab.combat { --tint: #2b4767; --picto: url("../../assets/sheet/icons/combat.svg"); }
-    .tab.possessions { --tint: #875c24; --picto: url("../../assets/sheet/icons/possessions.svg"); }
-    .tab.background { --tint: #2e563a; --picto: url("../../assets/sheet/icons/background.svg"); }
-    .tab.effects { --tint: #875c24; --picto: url("../../assets/sheet/icons/effects.svg"); }
-    .tab.development { --tint: #2b4767; --picto: url("../../assets/sheet/icons/development.svg"); }
-    .tab.keeper { --tint: #2e563a; --picto: url("../../assets/sheet/icons/keeper.svg"); }
+    .tab.skills { --picture: url("../../assets/icons/gear/magnifier.webp"); }
+    .tab.combat { --picture: url("../../assets/icons/weapons/revolver-38.webp"); }
+    .tab.possessions { --picture: url("../../assets/icons/gear/suitcase.webp"); }
+    .tab.background { --picture: url("../../assets/icons/gear/journal.webp"); }
+    .tab.effects { --picture: url("../../assets/icons/gear/strange-vial.webp"); }
+    .tab.development { --picture: url("../../assets/icons/gear/globe.webp"); }
+    .tab.keeper { --picture: url("../../assets/icons/gear/idol.webp"); }
   }
 }

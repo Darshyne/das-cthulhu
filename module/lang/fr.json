@@ -297,7 +297,7 @@
   "DASC.Settings.ChatFonts.Name": "Polices de la fiche dans le chat",
   "DASC.Settings.ChatFonts.Hint": "Les messages et les cartes de jet s'écrivent avec les polices de la fiche d'enquêteur, au lieu de celle de l'interface. Une police de fiche choisie dans les réglages du système est suivie.",
   "DASC.Settings.SheetLook.Name": "Feuille d'investigateur habillée (expérimental)",
-  "DASC.Settings.SheetLook.Hint": "Cuir, papier peint, filets fins et rubans à pictos sur la feuille d'investigateur. Thème sombre uniquement ; le thème clair garde l'aspect du système.",
+  "DASC.Settings.SheetLook.Hint": "Nuit brumeuse, papier déchiré, photos et titres Art déco sur la feuille d'investigateur, dans l'esprit d'Horreur à Arkham. Thème sombre uniquement ; le thème clair garde l'aspect du système.",
   "DASC.Settings.EquipmentGrid.Name": "Équipement en cases",
   "DASC.Settings.EquipmentGrid.Hint": "L'onglet Équipement montre chaque objet dans une case, en grand, au lieu d'une liste. Le bouton en haut à droite de l'onglet fait le même choix.",
   "DASC.Sheet.ShowGrid": "Afficher en cases",

@@ -120,5 +120,6 @@ What is missing is simply not played. No file of these packs is included here.
 
 MIT licence.
 
-The pictograms of the investigator sheet (`module/assets/sheet/icons/`) come from [Game Icons](https://game-icons.net), by Lorc, Delapouite
-and John Colburn, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); only their colour was changed.
+The titles of the investigator sheet use [Oranienbaum](https://fonts.google.com/specimen/Oranienbaum), by Oleg Pospelov and Jovanny Lemonad,
+SIL Open Font License 1.1 (`module/assets/fonts/oranienbaum-OFL.txt`). The skull under them (`module/assets/sheet/icons/keeper.svg`) comes from
+[Game Icons](https://game-icons.net), by Lorc, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); only its colour was changed.
