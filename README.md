@@ -69,14 +69,13 @@ No figures on screen: this is a game of mood first.
 - **Engraved states** — prone, dying, bout of madness…: a flat, woodcut-like icon takes the place of the system's on tokens,
   sheets, the token HUD's palette and the combat tracker. A state whose drawing is not made yet keeps the system's icon.
   Nothing is written in the world, and one setting turns it off.
-- **« Horror » sheet theme** — fog, torn paper, photographs and art deco titles on the investigator sheet, the same whether the
-  interface is light or dark. Chosen for the table in the module's settings, or by each player in the sheet configuration.
-- **Sheet fonts in the chat** — messages and roll cards are written with the investigator sheet's fonts, a custom sheet font
-  included. One setting turns it off.
-- **Engraved results in the chat** — a roll's result is printed in ink on the parchment, one ink and one to three
-  rules for each level of success; a critical and a fumble stand out in negative. One setting turns it off.
-- **Engraved buttons and frames in the chat** — buttons are flat plates with a clean line, a chosen option turns negative, labels lose their
-  box, grooves become cut rules; hatching in the margin marks what only the Keeper sees. One setting turns it off.
+- **Three themes**, one setting for the whole table:
+  - *Default* — the system's own sheet and chat.
+  - *Improved chat* — the system's sheet; messages and roll cards are written with the sheet's fonts, a roll's result is printed in
+    ink, one ink and one to three rules for each level of success (a critical and a fumble stand out in negative), buttons are flat
+    plates, and hatching in the margin marks what only the Keeper sees.
+  - *Horror* — fog, torn paper, photographs and art deco titles, on the investigator sheet and in the chat, the same whether the
+    interface is light or dark. Each player may take another theme for their own sheets in the sheet configuration.
 - **Settings window** — one button in Foundry's settings: Interface, Lights, Shadows, Shots, Map…; what the Keeper sets
   for the whole table, and what each player sets for their own machine.
 

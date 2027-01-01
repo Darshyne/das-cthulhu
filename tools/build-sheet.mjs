@@ -29,3 +29,5 @@ write("tape.webp", "tape", "scale=120:-2", 85);
 write("clip.webp", "clip", "scale=40:-2", 88);
 // The rule under the page titles: white ink on black, the black becomes transparent.
 write("rule-d.png", "rule", "crop=5632:316:0:194,scale=900:-2,format=rgba,geq=r=246:g=240:b=223:a='r(X,Y)'", 90);
+// The same in ink, for the chat cards.
+write("rule-d.png", "rule-ink", "crop=5632:316:0:194,scale=600:-2,format=rgba,geq=r=163:g=38:b=31:a='r(X,Y)'", 90);

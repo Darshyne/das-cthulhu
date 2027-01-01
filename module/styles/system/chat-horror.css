@@ -1,0 +1,48 @@
+/* The look of the CoC7 system — chat: the « Horror » theme, laid over the engraved chat (chat-cards, -results, -frames). The same
+   materials as the investigator sheet (sheet.css): the speaker on the foggy night, the card on torn cream paper, Didone titles.
+   As in chat-frames.css, bare elements are reached through :where(): another module's own cards keep their look. */
+body.dasc-chat-horror :is(.chat-message, #chat-message) { --dasc-label: "DASC Oranienbaum", serif; }
+
+body.dasc-chat-horror .chat-message {
+  --dasc-ink: #14191b; --dasc-bone: #f6f0df; --dasc-lose: #a3261f; --dasc-brass: #8a5a12; --dasc-teal: #0c5f56;
+  --dasc-veil: transparent;
+  color: var(--dasc-ink); border: 0; border-radius: 0; padding: 0 0 6px; box-shadow: 0 3px 8px rgba(0, 0, 0, .55);
+  background: url("../../assets/sheet/band.webp") 0 0 / 223px 6px repeat-x, linear-gradient(var(--dasc-veil), var(--dasc-veil)), #071013 url("../../assets/sheet/night.webp") center top / auto max(100%, 520px);
+
+  /* Who speaks, on the night. A whisper and a blind roll keep a colour of their own. */
+  &.whisper { --dasc-veil: rgba(74, 48, 130, .5); }
+  &.blind { --dasc-veil: rgba(120, 28, 30, .45); }
+  & .message-header { padding: 12px 10px 4px; color: var(--dasc-bone);
+    & .message-sender { color: var(--dasc-bone); font-size: 20px; letter-spacing: .03em; text-shadow: 0 0 14px rgba(63, 214, 189, .45); }
+    & :is(.message-metadata, .message-metadata a, .message-timestamp) { color: #a9ddd2; }
+    & :is(.flavor-text, .whisper-to) { color: #bfe9df; font-style: italic; } }
+
+  /* The card, on torn paper. */
+  & .message-content { margin: 0 4px; padding: 14px 13px 15px; border: 0; color: var(--dasc-ink);
+    border-image: url("../../assets/sheet/paper.webp") 46 fill / 13px / 0 stretch; }
+
+  & .message-content {
+    & .card-title { color: var(--dasc-ink); font-size: 25px; letter-spacing: .02em; }
+    & :is(h1, h2, h3, h4, h5, h6, .coc7-header):not(.dice-total, .card-title) { color: var(--dasc-lose); }
+    /* Who takes part: a small photograph, so that a pale silhouette does not vanish on the paper. */
+    & img.portrait { box-sizing: border-box; padding: 2px; border: 1px solid rgba(20, 25, 27, .35); border-radius: 0; object-fit: contain;
+      background: radial-gradient(circle at 50% 40%, #4fae9d, #1b6f64) content-box, #fbf5e4; box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+    & .tag { font-size: 15px; letter-spacing: .03em; }
+    & :is(.coc7-chat-header, .coc7-chat-header *):has(> .card-title) { background: url("../../assets/sheet/rule-ink.webp") bottom / min(240px, 90%) auto no-repeat; }
+  }
+}
+
+/* Buttons: black once chosen, turquoise under the mouse. */
+:where(body.dasc-chat-horror .chat-message) button { letter-spacing: .03em; background: rgba(20, 25, 27, .05); }
+:where(body.dasc-chat-horror .chat-message) button:where(:hover, :focus-visible):where(:not(:disabled)) { color: #f6f0df; background: #0c5f56; }
+
+/* Results: the number in the titles' letter; a critical and a fumble glow like the sheet's four gauges. */
+body.dasc-chat-horror .chat-message .dice-roll {
+  & .dice-total { font-size: 38px; font-weight: 400; line-height: 1; }
+  & .dice-total:is(.critical, .fumble), .ranged-results & .dice-formula:is(.critical, .fumble) {
+    --c: #d18a22; --k: #68390a; --h: rgba(224, 154, 46, .5);
+    color: #f6f0df; background: radial-gradient(circle at 50% 30%, var(--c), var(--k)); border: 1px solid rgba(246, 240, 223, .7);
+    box-shadow: 0 0 12px var(--h), inset 0 0 0 3px rgba(0, 0, 0, .3), inset 0 0 0 4px rgba(246, 240, 223, .25);
+  }
+  & .dice-total.fumble, .ranged-results & .dice-formula.fumble { --c: #c4322b; --k: #5f0f12; --h: rgba(210, 58, 50, .5); }
+}

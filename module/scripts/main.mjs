@@ -51,8 +51,7 @@ Hooks.once("init", () => {
   registerSettings({
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows,
     periodIcons: () => { refreshIcons(); refresh(); }, conditionIcons: refreshConditions,
-    chatFonts: refreshChatCards, chatResults: refreshChatCards, chatFrames: refreshChatCards,
-    sheetTheme: refreshSheets, equipmentGrid: refreshSheets
+    theme: () => { refreshChatCards(); refreshSheets(); }, equipmentGrid: refreshSheets
   });
   registerSettingsMenu();
   if ( !isCoC7() ) return;

@@ -29,6 +29,7 @@
     "styles/system/chat-cards.css",
     "styles/system/chat-results.css",
     "styles/system/chat-frames.css",
+    "styles/system/chat-horror.css",
     "styles/system/sheet.css"
   ],
   "socket": true,

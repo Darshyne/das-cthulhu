@@ -13,8 +13,24 @@ affiche déjà**.
 - **R3** — Le CSS d'abord ; du JavaScript seulement là où une feuille de style n'atteint pas (pions dessinés sur la
   carte, adresse des images).
 - **R4** — Ce qui n'est pas encore habillé garde l'aspect du système : on avance image par image.
-- **R5** — Un réglage par élément habillé, dans l'onglet « Système » de la fenêtre de réglages (choix du Gardien, pour
-  toute la table).
+- **R5** — La feuille et le chat se choisissent ensemble, par un **thème** (section « Les thèmes ») ; les états gravés gardent leur
+  réglage. Tout est dans l'onglet « Système » de la fenêtre de réglages (choix du Gardien, pour toute la table).
+
+## Les thèmes (demande du MJ, 2027-01-01)
+
+Un seul réglage, `theme`, pour toute la table.
+
+- **T1** — **Défaut** : la feuille et le chat du système, tels quels.
+- **T2** — **Chat amélioré** : la feuille du système, et le chat du lot 2 (C1 à C18). C'est le thème de départ d'un monde.
+- **T3** — **Horror** : la feuille du lot 3 et le chat Horror (T4, T5), ensemble. Un joueur peut prendre un autre thème pour ses
+  feuilles (F7) ; le chat suit toujours celui de la table.
+- **T4** — Le chat Horror prend les matières de la feuille : qui parle est écrit sur la **brume**, la carte est un **papier déchiré**,
+  les titres sont en Oranienbaum sous le filet à l'éventail, à l'encre rouge. La brume d'un message privé tire sur le violet, celle
+  d'un jet caché sur le rouge sombre.
+- **T5** — Il garde les règles du chat amélioré (encres des niveaux, filets, hachures du Gardien, étiquettes ; C17 compris). Le critique et la
+  maladresse luisent, laiton et rouge. Un jet sans difficulté reste à l'encre noire : le rouge d'un nombre veut dire échec. Les
+  portraits et les armes sont de petites photos. Un bouton n'a qu'un trait ; il devient turquoise sous la souris.
+- **T6** — Même aspect, interface claire ou sombre.
 
 ## 2. Où vit le code
 
@@ -141,7 +157,7 @@ l'écart avec la difficulté par des icônes modernes : étoiles, médailles, ar
   Ashton Smith du 7 novembre 1930, retracée par nous. Jamais l'étoile à l'œil de Derleth ni le Signe jaune : Chaosium en
   revendique les dessins, et ce module est public. Pas d'étoile non plus : elle fait shérif (décision du MJ, 2026-12-26).
 - **C10** — Aucun texte, aucune infobulle, aucun jet ne change ; les rouges vifs d'une ligne de résultat (enrayage, niveau
-  acheté) prennent les mêmes encres. Un réglage à part de celui des polices.
+  acheté) prennent les mêmes encres.
 
 ### Les boutons et les cadres
 
@@ -162,7 +178,7 @@ sous tout ce que le Gardien est seul à voir.
   opposé) se lit entre deux filets, sans plaque. Le gagnant d'un jet opposé est encadré de laiton, une égalité d'encre.
 - **C17** — Un bouton, une étiquette ou un champ d'un autre module, ou d'un message libre, prend cet habillage ; dès que ce
   module lui donne le sien, c'est le sien qui gagne.
-- **C18** — Aucun texte, aucune place, aucune action ne change. Un réglage à part.
+- **C18** — Aucun texte, aucune place, aucune action ne change.
 
 | Marque du système | Fichier (`art/icons/results/`) |
 |---|---|

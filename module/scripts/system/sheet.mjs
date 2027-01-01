@@ -15,13 +15,13 @@ export function refreshSheets() {
 /** « Horror » beside Light and Dark in Foundry's own sheet configuration: each player's choice, for one investigator or for all. */
 function offerTheme() {
   const sheet = CONFIG.Actor.sheetClasses.character?.[SHEET];
-  if ( sheet?.themes ) sheet.themes = { ...sheet.themes, [THEME]: "DASC.SheetTheme.horror" };
+  if ( sheet?.themes ) sheet.themes = { ...sheet.themes, [THEME]: "DASC.Theme.horror" };
 }
 
 /** The player's own choice first, else the table's. */
 function isHorror(app) {
   const own = foundry.applications.apps.DocumentSheetConfig.getSheetThemeForDocument(app.document);
-  return (own || setting("sheetTheme")) === THEME;
+  return (own || setting("theme")) === THEME;
 }
 
 /** Horror is drawn over the system's dark theme, whatever the interface's: the sheet carries both classes. */
