@@ -23,3 +23,5 @@ write("corner-clip.png", "corner-br", `${CORNER},hflip,vflip`, 88);
 write("corner-clip.png", "bulldog", "crop=880:820:1462:346,scale=150:-2", 88);
 write("tape.webp", "tape", "scale=120:-2", 85);
 write("clip.webp", "clip", "scale=40:-2", 88);
+// The rule under the page titles: white ink on black, the black becomes transparent.
+write("rule-d.png", "rule", "crop=5632:316:0:194,scale=900:-2,format=rgba,geq=r=246:g=240:b=223:a='r(X,Y)'", 90);

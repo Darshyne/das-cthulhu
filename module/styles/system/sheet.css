@@ -65,11 +65,9 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
   .sheet-extras { background: none; z-index: 4; }
   .sheet-extras .button, .sheet-extras .tag { border: 0; color: var(--dasc-ivory); filter: drop-shadow(0 1px 2px #000); }
 
-  /* ----- Left: the photograph under its clip, with another one behind. ----- */
+  /* ----- Left: the system's paper photograph, as it is. ----- */
   aside.personal-details { --portrait-scale: .84; }
-  .photo-frame { flex: none; top: calc(var(--offset) + 9px); isolation: isolate; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .7)); z-index: 3;
-    &::before { content: ""; position: absolute; z-index: -1; left: calc(12px * var(--portrait-scale)); top: calc(14px * var(--portrait-scale)); width: calc(195px * var(--portrait-scale)); height: calc(229px * var(--portrait-scale)); rotate: 7deg; background: linear-gradient(120deg, #f3e8ca, #d9c9a2); }
-    &::after { content: ""; position: absolute; left: calc(95px * var(--portrait-scale) - 14px); top: -8px; width: 56px; height: 52px; rotate: 3deg; pointer-events: none; background: url("../../assets/sheet/bulldog.webp") center / contain no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .6)); } }
+  .photo-frame { flex: none; top: calc(var(--offset) + 9px); z-index: 3; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .7)); }
 
   .character-details .character-detail {
     .title { font: 15px/24px var(--dasc-title); letter-spacing: .05em; color: var(--dasc-glow); }
@@ -115,10 +113,7 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
   /* The title stays while the page scrolls; what passes under it is hidden by the same night. */
   .sheet-body > .tab > .tab-header { position: sticky; top: 0; z-index: 3; flex: 0 0 var(--dasc-head); height: var(--dasc-head); box-sizing: border-box; margin: 0 -8px; padding: 0 8px 38px; border: 0;
     background:
-      url("../../assets/sheet/icons/keeper.svg") 50% 59px / 19px no-repeat,
-      radial-gradient(circle at 50% 68px, #071013 15px, var(--dasc-ivory) 15.5px 16.5px, #071013 17px 18.5px, rgba(246, 240, 223, .55) 19px 19.8px, transparent 20.3px),
-      linear-gradient(90deg, transparent, var(--dasc-hair) 20% 80%, transparent) 50% 66px / 72% 1px no-repeat,
-      linear-gradient(90deg, transparent, var(--dasc-hair) 20% 80%, transparent) 50% 69px / 72% 1px no-repeat,
+      url("../../assets/sheet/rule.webp") 50% 56px / min(440px, 86%) auto no-repeat,
       #071013 var(--dasc-night) var(--dasc-night-x) var(--dasc-night-y) / max(100cqw, 125cqh) auto no-repeat;
     h2.tab-heading { margin: 4px 0 0; font: 41px/1.1 var(--dasc-title); letter-spacing: .03em; color: var(--dasc-ivory); text-shadow: 0 0 24px rgba(63, 214, 189, .5); }
     .item-control { color: var(--dasc-ivory); } }
@@ -158,8 +153,9 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
     &.no-skill-set { background: rgba(163, 38, 31, .14); color: var(--dasc-ink); } }
   .effects-list .items-header { border-width: 0 0 1px; border-color: rgba(163, 38, 31, .4); }
   .effects-list .items-header .section-heading { font: 19px/1.2 var(--dasc-title); color: var(--dasc-red); }
-  /* « Clear all conditions » stands under the title, which stays in the middle. */
-  .keeper > .tab-header .item-controls:first-child { position: absolute; left: 52px; bottom: 3px; }
+  /* « Clear all conditions »: an icon on the right, like the controls of the other pages; its text is the tooltip. */
+  .keeper > .tab-header .item-controls:first-child { position: absolute; right: 8px; top: 40px; }
+  .keeper > .tab-header .item-controls:first-child .button { display: grid; place-content: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; i { font-size: 15px; } }
   .keeper > .tab-header .item-controls:last-child { display: none; }
   .development {
     .header-section { border: 1px solid var(--dasc-ink); background: var(--dasc-teal); font-family: var(--dasc-title); }

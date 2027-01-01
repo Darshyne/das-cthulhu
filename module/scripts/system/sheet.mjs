@@ -65,11 +65,11 @@ function prepareEquipment(app) {
   for ( const row of tab.querySelectorAll(".gear li.item") ) prepareItem(row);
 }
 
-/** The ribbons only show a picture: the name is their tooltip. The system gives one to the small ribbons only. */
+/** The ribbons, and « Clear all conditions », only show a picture: the name is their tooltip. The system names the small ribbons only. */
 function nameRibbons(app) {
   const look = setting("sheetLook");
-  for ( const ribbon of app.element.querySelectorAll("nav.sheet-tabs .tab:not(.small-ribbon)") ) {
-    const name = ribbon.querySelector("span")?.textContent.trim();
+  for ( const ribbon of app.element.querySelectorAll("nav.sheet-tabs .tab:not(.small-ribbon), .tab-header [data-action=clear-conditions]") ) {
+    const name = ribbon.textContent.trim();
     if ( look && name ) ribbon.dataset.tooltip = name;
     else delete ribbon.dataset.tooltip;
   }

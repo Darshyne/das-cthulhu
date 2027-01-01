@@ -178,14 +178,15 @@ Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des 
 - **F1** — Le fond est une brume bleu-vert neutre : rien d'astronomique, et pas de paysage (décisions du MJ). Dessus, du **papier crème déchiré**
   tenu par des coins de photo : toutes les pages y sont écrites à l'encre, sauf Équipement. Une première version en cuir et papier
   peint a été refusée (« un peu terne et triste »), et avant elle les cadres moulurés (« c'est too much »).
-- **F2** — Le portrait garde la photo papier du système, sous une pince, avec une seconde photo derrière. Le nom est en grand, sans
+- **F2** — Le portrait garde la photo papier du système, seule : ni pince, ni seconde photo derrière (décision du MJ). Le nom est en grand, sans
   libellé ; l'occupation en italique dessous.
 - **F3** — Les rubans sont courts, en papier crème, turquoise pour la page ouverte, avec une **icône d'objet du module** chacun. Pas de
   nom écrit : il est en infobulle (décision du MJ). Ni illustration peinte pour l'occasion, ni picto blanc.
 - **F4** — PV, PM, Chance et SAN : une couleur vive, la valeur, le maximum et une jauge. Pas de picto (décision du MJ).
 - **F5** — L'argent et les notes sont sur une feuille déchirée, sous une pince.
 - **F5 bis** — Titres en Oranienbaum (licence OFL, fichier joint), au plus près des titres d'Horreur à Arkham ; la police de ceux-ci est
-  commerciale et ce dépôt est public. Le titre de la page reste en place quand la page défile.
+  commerciale et ce dépôt est public. Le titre de la page reste en place quand la page défile. Dessous, un filet d'imprimeur tout en courbes, à petit éventail
+  (le double trait droit au crâne a été refusé : « trop droit »).
 - **F6** — L'onglet Équipement se montre en **liste** ou en **cases**, au choix de chaque joueur (bouton en haut à droite de l'onglet,
   même choix dans les réglages). Une case : l'image en grand, le nom dessous (avec
   l'habillage, une petite photo : lumière verte pour un objet, rouge pour un ouvrage, violette pour un sort, ambre pour une arme), la quantité si elle n'est pas 1, les actions au survol ;
