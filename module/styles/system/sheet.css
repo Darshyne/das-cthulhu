@@ -121,16 +121,21 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
   .section-header h4.section-heading { font: 21px/1.1 var(--dasc-title); letter-spacing: .03em; }
   .sheet-body :is(input:not([type=checkbox], [type=radio]), select, textarea) { background: rgba(0, 0, 0, .3); border-color: rgba(246, 240, 223, .25); color: var(--dasc-ivory); }
 
+  /* The flaps of the photo corners, over the paper and over the text that scrolls: the sheet is slipped inside. */
+  .sheet-body { position: relative; }
+  .sheet-body:has(> .tab.active:not(.possessions))::after { content: ""; position: absolute; z-index: 4; inset: var(--dasc-head) 0 0; pointer-events: none;
+    background: url("../../assets/sheet/flap-tl.webp") 0 0, url("../../assets/sheet/flap-tr.webp") 100% 0, url("../../assets/sheet/flap-bl.webp") 0 100%, url("../../assets/sheet/flap-br.webp") 100% 100%; background-size: 52px; background-repeat: no-repeat; }
+
   /* Everything but Equipment is written on a torn sheet. The paper is the background of the scrolling box, so it does not move;
      its lower edge is the border, which the text never crosses. */
   .sheet-body > .tab:not(.possessions) { --color-text-primary: var(--dasc-ink); --color-text: var(--dasc-ink); --color-labels: var(--dasc-red); --color-interact: var(--dasc-teal); --color-sheet-front: var(--dasc-ink);
     --color-border: rgba(20, 25, 27, .35); --color-tint: rgba(20, 25, 27, .07); --color-tint-light: rgba(20, 25, 27, .1); --color-tint-darker: rgba(20, 25, 27, .14); --dasc-hair-ink: rgba(20, 25, 27, .17);
     color: var(--dasc-ink); padding: 0 27px; border-bottom: 24px solid transparent; background-origin: border-box; background-clip: border-box; scrollbar-color: rgba(12, 95, 86, .6) transparent;
-    background-image: url("../../assets/sheet/corner-tl.webp"), url("../../assets/sheet/corner-tr.webp"), url("../../assets/sheet/corner-bl.webp"), url("../../assets/sheet/corner-br.webp"), url("../../assets/sheet/paper.webp");
-    background-position: 0 calc(var(--dasc-head) + 2px), 100% calc(var(--dasc-head) + 2px), 0 100%, 100% 100%, 50% 100%;
-    background-size: 44px, 44px, 44px, 44px, calc(100% - 10px) calc(100% - var(--dasc-head) - 6px);
+    background-image: url("../../assets/sheet/paper.webp"), url("../../assets/sheet/corner-tl.webp"), url("../../assets/sheet/corner-tr.webp"), url("../../assets/sheet/corner-bl.webp"), url("../../assets/sheet/corner-br.webp");
+    background-position: 50% 100%, 0 var(--dasc-head), 100% var(--dasc-head), 0 100%, 100% 100%;
+    background-size: 100% calc(100% - var(--dasc-head) + 1px), 52px, 52px, 52px, 52px;
     background-repeat: no-repeat;
-    & > .tab-header { margin: 0 -27px 14px; }
+    & > .tab-header { margin: 0 -27px 20px; }
     .section-header { border-bottom-color: rgba(163, 38, 31, .4); }
     .section-header h4.section-heading { color: var(--dasc-red); }
     :is(input:not([type=checkbox], [type=radio]), select, textarea) { background: rgba(20, 25, 27, .06); border-color: rgba(20, 25, 27, .25); color: var(--dasc-ink); }

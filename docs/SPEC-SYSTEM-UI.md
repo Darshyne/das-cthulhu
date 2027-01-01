@@ -176,7 +176,7 @@ sous tout ce que le Gardien est seul à voir.
 Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des matières qui ont l'air vraies. Version sombre d'abord.
 
 - **F1** — Le fond est une brume bleu-vert neutre : rien d'astronomique, et pas de paysage (décisions du MJ). Dessus, du **papier crème déchiré**
-  tenu par des coins de photo : toutes les pages y sont écrites à l'encre, sauf Équipement. Une première version en cuir et papier
+  tenu par des coins de photo **dans lesquels il est glissé** (le fond du coin derrière la feuille, le rabat devant, demande du MJ) : toutes les pages y sont écrites à l'encre, sauf Équipement. Une première version en cuir et papier
   peint a été refusée (« un peu terne et triste »), et avant elle les cadres moulurés (« c'est too much »).
 - **F2** — Le portrait garde la photo papier du système, seule : ni pince, ni seconde photo derrière (décision du MJ). Le nom est en grand, sans
   libellé ; l'occupation en italique dessous.
