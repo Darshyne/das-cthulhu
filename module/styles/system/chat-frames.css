@@ -53,6 +53,9 @@ body.dasc-chat-frames .chat-message .message-content {
     background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--dasc-ink), transparent 35%) 0 1px, transparent 1px 3.5px) left / 5px 100% no-repeat;
   }
 
+  /* A weapon's description (price, catalogue…) is for its sheet, not for a fight: gone from the cards. Its « Special » stays. */
+  & .coc7-chat-description.flexcol > .overflowable:not(:has(> .coc7-tags)), & .coc7-chat-description.flexcol:not(:has(> :nth-child(2), > .coc7-tags, > .overflowable > .coc7-tags)) { display: none; }
+
   /* Rules. */
   & .coc7-chat-header { border: 0; }
   & :is(.coc7-chat-header, .coc7-chat-header *):has(> .card-title) { padding-bottom: 20px; background: url(../../assets/ornaments/card-title.svg) bottom / 250px 16px no-repeat; }
