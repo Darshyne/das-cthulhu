@@ -33,7 +33,7 @@
   }
 }
 
-/* ---------- 3. Painted look ----------
+/* ---------- 3. The « Horror » theme ----------
    In the spirit of Arkham Horror: a blue-green night lost in fog, torn cream paper held by photo corners, objects as
    small photographs, large Didone titles. The pages are written in ink, except Equipment, whose photographs lie on the night. */
 @font-face { font-family: "DASC Oranienbaum"; src: url("../../assets/fonts/oranienbaum-latin-ext.woff2") format("woff2"); font-display: swap;
@@ -41,7 +41,7 @@
 @font-face { font-family: "DASC Oranienbaum"; src: url("../../assets/fonts/oranienbaum-latin.woff2") format("woff2"); font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, body.theme-dark :not(.theme-light)) {
+.application.coc7-actor-sheet.investigator.theme-horror {
   --dasc-title: "DASC Oranienbaum", serif;
   --dasc-ivory: #f6f0df;
   --dasc-ink: #14191b;
@@ -163,12 +163,13 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
     &.no-skill-set { background: rgba(163, 38, 31, .14); color: var(--dasc-ink); } }
   .effects-list .items-header { border-width: 0 0 1px; border-color: rgba(163, 38, 31, .4); }
   .effects-list .items-header .section-heading { font: 19px/1.2 var(--dasc-title); color: var(--dasc-red); }
-  /* « Clear all conditions »: an icon on the right, like the controls of the other pages; its text is the tooltip. */
-  .keeper > .tab-header .item-controls:first-child { position: absolute; right: 8px; top: 40px; }
-  .keeper > .tab-header .item-controls:first-child .button { display: grid; place-content: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; i { font-size: 15px; } }
+  /* « Clear all conditions » and « Add a section »: an icon on the right, like the controls of the other pages; its text is the tooltip. */
+  :is(.keeper > .tab-header .item-controls:first-child, .background > .tab-header .item-controls:has(button)) { position: absolute; right: 8px; top: 40px; }
+  :is(.keeper, .background) > .tab-header .item-controls :is(button, .button) { display: grid; place-content: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 0; i { font-size: 15px; } }
   .keeper > .tab-header .item-controls:last-child { display: none; }
   .development {
     .header-section { border: 1px solid var(--dasc-ink); background: var(--dasc-teal); font-family: var(--dasc-title); }
+    .header-section label { background: none; }
     /* The columns keep the system's colours, as a wash under the ink. */
     ul.skills-list { --investigator-sheet-points-color-development: rgba(163, 38, 31, .2); --investigator-sheet-points-color-occupation: rgba(47, 111, 192, .22); --investigator-sheet-points-color-archetype: rgba(209, 138, 34, .25); --investigator-sheet-points-color-experience: rgba(28, 154, 131, .28); --investigator-sheet-points-color-base: transparent; }
     ul.skills-list li.item { border-color: var(--dasc-hair-ink); }
@@ -198,7 +199,7 @@ body.dasc-sheet-look .application.coc7-actor-sheet.investigator:is(.theme-dark, 
     /* Here and there, a piece of tape or a paper clip. */
     li.item:nth-child(5n + 1) > .item-image::after, li.item:nth-child(5n + 4) > .item-image::after { content: ""; position: absolute; pointer-events: none; }
     li.item:nth-child(5n + 1) > .item-image::after { left: 24%; top: -15px; width: 44px; height: 20px; rotate: -5deg; background: url("../../assets/sheet/tape.webp") center / 100% 100%; }
-    li.item:nth-child(5n + 4) > .item-image::after { right: 2px; top: -16px; width: 13px; height: 44px; rotate: 8deg; background: url("../../assets/sheet/clip.webp") center / contain no-repeat; }
+    li.item:nth-child(5n + 4) > .item-image::after { right: 2px; top: -8px; width: 11px; height: 37px; rotate: 8deg; background: url("../../assets/sheet/clip.webp") center / contain no-repeat; }
     li[data-html-element-toggled="on"]:has(> .item-summary:not(:empty)) { rotate: 0deg; grid-template-columns: 84px 1fr; column-gap: 12px; padding: 5px 10px 6px 5px;
       & > .item-controls { padding: 5px 0 0; .item-control { color: var(--dasc-teal); &:hover { color: var(--dasc-red); } } }
       .item-name { display: block; height: auto; margin: 4px 0 2px; font-size: 17px; line-height: 1.2; }

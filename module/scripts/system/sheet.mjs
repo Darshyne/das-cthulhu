@@ -1,15 +1,39 @@
-// The look of the CoC7 system — investigator sheet: foggy night, torn paper and photographs (dark theme only for now), and the
-// Equipment tab shown as compartments instead of a list.
-// styles/system/sheet.css does the look; this switches it and prepares the Equipment tab. Spec: docs/SPEC-SYSTEM-UI.md.
+// The investigator sheet: the « Horror » theme (foggy night, torn paper and photographs, the same whether the interface is light or
+// dark), and the Equipment tab shown as compartments instead of a list.
+// styles/system/sheet.css draws the theme; this offers it, puts it on and prepares the Equipment tab. Spec: docs/SPEC-SYSTEM-UI.md.
 import { MODULE_ID, setting, t } from "../constants.mjs";
 
-const LOOK = "dasc-sheet-look", GRID = "dasc-grid";
+const THEME = "horror", GRID = "dasc-grid";
+const SHEET = "CoC7.CoC7ModelsActorCharacterSheetV3";
 
 const isInvestigator = app => app.element?.classList.contains("investigator") && (app.document?.type === "character");
 
 export function refreshSheets() {
-  document.body.classList.toggle(LOOK, setting("sheetLook"));
   for ( const app of foundry.applications.instances.values() ) if ( isInvestigator(app) ) prepareSheet(app);
+}
+
+/** « Horror » beside Light and Dark in Foundry's own sheet configuration: each player's choice, for one investigator or for all. */
+function offerTheme() {
+  const sheet = CONFIG.Actor.sheetClasses.character?.[SHEET];
+  if ( sheet?.themes ) sheet.themes = { ...sheet.themes, [THEME]: "DASC.SheetTheme.horror" };
+}
+
+/** The player's own choice first, else the table's. */
+function isHorror(app) {
+  const own = foundry.applications.apps.DocumentSheetConfig.getSheetThemeForDocument(app.document);
+  return (own || setting("sheetTheme")) === THEME;
+}
+
+/** Horror is drawn over the system's dark theme, whatever the interface's: the sheet carries both classes. */
+function applyTheme(app) {
+  const classes = app.element.classList, horror = isHorror(app);
+  if ( horror === (classes.contains(`theme-${THEME}`) && classes.contains("theme-dark")) ) return;
+  classes.remove("themed", "theme-light", "theme-dark", `theme-${THEME}`);
+  if ( horror ) classes.add("themed", "theme-dark", `theme-${THEME}`);
+  else {
+    const own = foundry.applications.apps.DocumentSheetConfig.getSheetThemeForDocument(app.document);
+    if ( own ) classes.add("themed", `theme-${own}`);
+  }
 }
 
 /** The button of the Equipment tab: compartments or list, each player's own choice. */
@@ -65,10 +89,10 @@ function prepareEquipment(app) {
   for ( const row of tab.querySelectorAll(".gear li.item") ) prepareItem(row);
 }
 
-/** The ribbons, and « Clear all conditions », only show a picture: the name is their tooltip. The system names the small ribbons only. */
+/** The ribbons, « Clear all conditions » and « Add a section » only show a picture: the name is their tooltip. The system names the small ribbons only. */
 function nameRibbons(app) {
-  const look = setting("sheetLook");
-  for ( const ribbon of app.element.querySelectorAll("nav.sheet-tabs .tab:not(.small-ribbon), .tab-header [data-action=clear-conditions]") ) {
+  const look = isHorror(app);
+  for ( const ribbon of app.element.querySelectorAll("nav.sheet-tabs .tab:not(.small-ribbon), :is(.keeper, .background) > .tab-header .item-control:is(button, .button)") ) {
     const name = ribbon.textContent.trim();
     if ( look && name ) ribbon.dataset.tooltip = name;
     else delete ribbon.dataset.tooltip;
@@ -84,12 +108,13 @@ function fillGauges(app) {
 }
 
 function prepareSheet(app) {
+  applyTheme(app);
   nameRibbons(app);
   fillGauges(app);
   prepareEquipment(app);
 }
 
 export function registerSheet() {
-  refreshSheets();
+  Hooks.once("ready", offerTheme); // the system's sheets are registered by then
   Hooks.on("renderApplicationV2", app => { if ( isInvestigator(app) ) prepareSheet(app); });
 }

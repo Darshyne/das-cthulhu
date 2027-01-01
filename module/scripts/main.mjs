@@ -52,7 +52,7 @@ Hooks.once("init", () => {
     "*": refresh, contactShadows: refreshAllShadows, castShadows: refreshAllShadows, shadowStrength: refreshAllShadows,
     periodIcons: () => { refreshIcons(); refresh(); }, conditionIcons: refreshConditions,
     chatFonts: refreshChatCards, chatResults: refreshChatCards, chatFrames: refreshChatCards,
-    sheetLook: refreshSheets, equipmentGrid: refreshSheets
+    sheetTheme: refreshSheets, equipmentGrid: refreshSheets
   });
   registerSettingsMenu();
   if ( !isCoC7() ) return;

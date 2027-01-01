@@ -173,7 +173,7 @@ sous tout ce que le Gardien est seul à voir.
 
 ## Lot 3. La feuille d'investigateur (expérimental, ouvert le 2027-01-01)
 
-Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des matières qui ont l'air vraies. Version sombre d'abord.
+Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des matières qui ont l'air vraies. D'abord une version sombre, devenue le thème « Horror ».
 
 - **F1** — Le fond est une brume bleu-vert neutre : rien d'astronomique, et pas de paysage (décisions du MJ). Dessus, du **papier crème déchiré**
   tenu par des coins de photo **dans lesquels il est glissé** (le fond du coin derrière la feuille, le rabat devant, demande du MJ) : toutes les pages y sont écrites à l'encre, sauf Équipement. Une première version en cuir et papier
@@ -189,10 +189,11 @@ Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des 
   (le double trait droit au crâne a été refusé : « trop droit »).
 - **F6** — L'onglet Équipement se montre en **liste** ou en **cases**, au choix de chaque joueur (bouton en haut à droite de l'onglet,
   même choix dans les réglages). Une case : l'image en grand, le nom dessous (avec
-  l'habillage, une petite photo : lumière verte pour un objet, rouge pour un ouvrage, violette pour un sort, ambre pour une arme), la quantité si elle n'est pas 1, les actions au survol ;
-  cliquer l'image fait comme cliquer le nom. Vaut aussi en thème clair et sans l'habillage.
-- **F7** — L'habillage ne vaut qu'en thème sombre ; en thème clair la feuille reste celle du système. Réglage éteint par défaut tant
-  que c'est expérimental.
+  le thème Horror, une petite photo : lumière verte pour un objet, rouge pour un ouvrage, violette pour un sort, ambre pour une arme), la quantité si elle n'est pas 1, les actions au survol ;
+  cliquer l'image fait comme cliquer le nom. Vaut aussi en thème clair et sans le thème Horror.
+- **F7** — L'habillage est un **thème de feuille** nommé « Horror » (demande du MJ). Il a le **même aspect** que l'interface soit claire ou
+  sombre (décision du MJ). Foundry le propose à côté de Clair et Sombre dans la configuration de la feuille : chacun le choisit pour un
+  investigateur ou pour tous. Un réglage de la table le donne à ceux qui n'ont rien choisi ; par défaut, celui du système.
 - **F8** — Aucun jet, aucun texte, aucun champ ne change.
 - **F9** — Toujours actif : les rubans restent collés à la feuille même avec le module Lock View, dont la règle `.sheet-tabs` (marges
   de 16 px et défilement, pour la fenêtre de scène) touche toutes les fenêtres et détachait le ruban choisi.

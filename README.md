@@ -69,6 +69,8 @@ No figures on screen: this is a game of mood first.
 - **Engraved states** — prone, dying, bout of madness…: a flat, woodcut-like icon takes the place of the system's on tokens,
   sheets, the token HUD's palette and the combat tracker. A state whose drawing is not made yet keeps the system's icon.
   Nothing is written in the world, and one setting turns it off.
+- **« Horror » sheet theme** — fog, torn paper, photographs and art deco titles on the investigator sheet, the same whether the
+  interface is light or dark. Chosen for the table in the module's settings, or by each player in the sheet configuration.
 - **Sheet fonts in the chat** — messages and roll cards are written with the investigator sheet's fonts, a custom sheet font
   included. One setting turns it off.
 - **Engraved results in the chat** — a roll's result is printed in ink on the parchment, one ink and one to three
