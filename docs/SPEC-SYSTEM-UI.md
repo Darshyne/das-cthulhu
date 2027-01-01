@@ -171,7 +171,9 @@ sous tout ce que le Gardien est seul à voir.
 | araignée : échec | `failure` |
 | crâne : maladresse | `fumble` |
 
-## Lot 3. La feuille d'investigateur (expérimental, ouvert le 2027-01-01)
+## Lot 3. La feuille d'investigateur, thème « Horror » (validé par le MJ le 2027-01-01)
+
+L'aspect décrit ici est celui que le MJ a retenu : ne pas le retoucher sans sa demande.
 
 Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des matières qui ont l'air vraies. D'abord une version sombre, devenue le thème « Horror ».
 
