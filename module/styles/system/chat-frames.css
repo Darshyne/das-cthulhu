@@ -56,6 +56,18 @@ body.dasc-chat-frames .chat-message .message-content {
   /* A weapon's description (price, catalogue…) is for its sheet, not for a fight: gone from the cards. Its « Special » stays. */
   & .coc7-chat-description.flexcol > .overflowable:not(:has(> .coc7-tags)), & .coc7-chat-description.flexcol:not(:has(> :nth-child(2), > .coc7-tags, > .overflowable > .coc7-tags)) { display: none; }
 
+  /* Attack cards, closer together: a choice is as wide as its words, so that two or three share a line. */
+  & .coc7-card-buttons.coc7-half-buttons { gap: 3px; padding: 2px 0;
+    & button { flex: 1 1 auto; width: auto; min-width: 0; max-width: 100%; min-height: 20px; padding: 1px 3px; line-height: 1.15; letter-spacing: 0; white-space: nowrap; }
+    /* The four ranges go two by two. */
+    & button:is([data-set="baseRange"], [data-set="longRange"], [data-set="extremeRange"], [data-set="outOfRange"]) { flex-basis: calc(50% - 3px); } }
+  & .coc7-chat-content { margin: 3px 0; }
+  & .coc7-chat-content > label { margin: 3px 0 0; line-height: 1.2; }
+  /* The scale under it, from -2 to +2, says which side is which. */
+  & .bonus-penalty-selector { margin: 0 6px;
+    & .bonus-penalty-header:first-child:not(:only-of-type) { display: none; }
+    & input[type="range"] { height: 14px; } }
+
   /* Rules. */
   & .coc7-chat-header { border: 0; }
   & :is(.coc7-chat-header, .coc7-chat-header *):has(> .card-title) { padding-bottom: 20px; background: url(../../assets/ornaments/card-title.svg) bottom / 250px 16px no-repeat; }

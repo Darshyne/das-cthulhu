@@ -178,9 +178,12 @@ sous tout ce que le Gardien est seul à voir.
   opposé) se lit entre deux filets, sans plaque. Le gagnant d'un jet opposé est encadré de laiton, une égalité d'encre.
 - **C17** — Un bouton, une étiquette ou un champ d'un autre module, ou d'un message libre, prend cet habillage ; dès que ce
   module lui donne le sien, c'est le sien qui gagne.
-- **C18** — Aucun texte, aucune place, aucune action ne change, sauf C19.
+- **C18** — Aucun texte, aucune place, aucune action ne change, sauf C19 et C20.
 - **C19** — La **description d'une arme** (prix, catégorie, histoire) ne s'affiche plus sur ses cartes de tir, de mêlée et de dégâts (demande du
   MJ, 2027-01-01) : elle se lit sur la fiche de l'arme. Son texte « Spécial », qui est une règle, reste. Thème Défaut : rien ne change.
+- **C20** — Les cartes d'attaque (tir et mêlée) sont **compactes** (demande du MJ, 2027-01-02) : un bouton est large comme son texte, toujours sur
+  une ligne, et plusieurs tiennent côte à côte ; les quatre portées vont deux par deux. La ligne « Dés de Pénalité / Dés Bonus » au-dessus
+  de la réglette disparaît : l'échelle de -2 à +2 le dit. Aucun choix ne manque. Thème Défaut : rien ne change.
 
 | Marque du système | Fichier (`art/icons/results/`) |
 |---|---|
