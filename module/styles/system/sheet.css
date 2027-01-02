@@ -124,7 +124,7 @@
   .sheet-body > .tab > .tab-header { position: sticky; top: 0; z-index: 3; flex: 0 0 var(--dasc-head); height: var(--dasc-head); box-sizing: border-box; margin: 0 -8px; padding: 0 8px 38px; border: 0;
     background:
       url("../../assets/sheet/rule.webp") 50% 56px / min(440px, 86%) auto no-repeat,
-      #071013 var(--dasc-night) var(--dasc-night-x) var(--dasc-night-y) / var(--dasc-night-size) no-repeat;
+      var(--dasc-night) var(--dasc-night-x) var(--dasc-night-y) / var(--dasc-night-size) no-repeat;
     h2.tab-heading { margin: 4px 0 0; font: 41px/1.1 var(--dasc-title); letter-spacing: .03em; color: var(--dasc-ivory); text-shadow: 0 0 24px rgba(63, 214, 189, .5); }
     .item-control, .dasc-view { color: var(--dasc-glow); } }
   .section-header { border-bottom: 1px solid var(--dasc-hair); }
