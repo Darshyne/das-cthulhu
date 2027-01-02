@@ -69,7 +69,7 @@
       background: #071013 var(--dasc-night) 0 0 / cover no-repeat; } }
   div.investigator { background: none; }
   .sheet-extras { background: none; z-index: 4; }
-  .sheet-extras .button, .sheet-extras .tag { border: 0; color: var(--dasc-ivory); filter: drop-shadow(0 1px 2px #000); }
+  .sheet-extras .button, .sheet-extras .tag { border: 0; color: var(--dasc-glow); filter: drop-shadow(0 1px 2px #000); }
 
   /* ----- Left: the system's paper photograph, as it is. ----- */
   aside.personal-details { --portrait-scale: .84; }
@@ -126,7 +126,7 @@
       url("../../assets/sheet/rule.webp") 50% 56px / min(440px, 86%) auto no-repeat,
       #071013 var(--dasc-night) var(--dasc-night-x) var(--dasc-night-y) / var(--dasc-night-size) no-repeat;
     h2.tab-heading { margin: 4px 0 0; font: 41px/1.1 var(--dasc-title); letter-spacing: .03em; color: var(--dasc-ivory); text-shadow: 0 0 24px rgba(63, 214, 189, .5); }
-    .item-control { color: var(--dasc-ivory); } }
+    .item-control, .dasc-view { color: var(--dasc-glow); } }
   .section-header { border-bottom: 1px solid var(--dasc-hair); }
   .section-header h4.section-heading { font: 21px/1.1 var(--dasc-title); letter-spacing: .03em; }
   .sheet-body :is(input:not([type=checkbox], [type=radio]), select, textarea) { background: rgba(0, 0, 0, .3); border-color: rgba(246, 240, 223, .25); color: var(--dasc-ivory); }

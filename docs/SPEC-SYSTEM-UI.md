@@ -220,6 +220,8 @@ Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des 
 - **F10** — La **barre de titre n'a pas de fond à elle** : la brume de la feuille monte derrière, d'un seul tenant et sans liseré en haut
   (celui des cartes du chat reste), et le titre prend la police de la feuille (demande du MJ). Les boutons gardent leur place et leur action. Réduite,
   la fenêtre garde la brume.
+- **F11** — Les pictos d'action posés sur la brume (cadenas, lien, tri, valeurs, liste / cases) sont **turquoise**, comme les libellés
+  (demande du MJ). Ceux de la barre de titre restent ivoire.
 
 Images : `art/sheet/arkham/` (hors dépôt), découpées par `tools/build-sheet.mjs` vers `module/assets/sheet/`.
 Scénario : `coc7/scenarios/das-cthulhu-feuille.mjs` du banc.
