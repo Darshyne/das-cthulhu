@@ -217,6 +217,9 @@ Demande du MJ : l'esprit d'Horreur à Arkham, une mise en page graphique et des 
 - **F8** — Aucun jet, aucun texte, aucun champ ne change.
 - **F9** — Toujours actif : les rubans restent collés à la feuille même avec le module Lock View, dont la règle `.sheet-tabs` (marges
   de 16 px et défilement, pour la fenêtre de scène) touche toutes les fenêtres et détachait le ruban choisi.
+- **F10** — La **barre de titre n'a pas de fond à elle** : la brume de la feuille monte derrière, d'un seul tenant et sans liseré en haut
+  (celui des cartes du chat reste), et le titre prend la police de la feuille (demande du MJ). Les boutons gardent leur place et leur action. Réduite,
+  la fenêtre garde la brume.
 
 Images : `art/sheet/arkham/` (hors dépôt), découpées par `tools/build-sheet.mjs` vers `module/assets/sheet/`.
 Scénario : `coc7/scenarios/das-cthulhu-feuille.mjs` du banc.

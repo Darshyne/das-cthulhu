@@ -51,17 +51,22 @@
   --dasc-hair: rgba(246, 240, 223, .35);
   --dasc-night: url("../../assets/sheet/night.webp");
   --dasc-head: 92px; --dasc-up: 36px; /* height of the page title, and how far it climbs beside the padlock */
-  --dasc-night-x: -319px; --dasc-night-y: calc(var(--dasc-up) - 56px); /* where the title stands in the window */
+  --dasc-night-x: -319px; --dasc-night-y: calc(var(--dasc-up) - 56px - var(--dasc-bar)); /* where the title stands in the window */
+  --dasc-bar: var(--header-height, 36px); --dasc-night-size: max(100cqw + 8px, 125cqh + 1.25 * (16px + var(--dasc-bar))) auto; /* one picture of night behind the whole window: title bar and padding included */
   --color-labels: var(--dasc-glow);
   --color-interact: var(--dasc-ivory);
   --color-text-primary: var(--dasc-ivory);
   --color-text: var(--dasc-ivory);
   --color-tint: rgba(0, 0, 0, .3);
 
-  & > .window-header { background: #05090b; border-bottom: 0; color: var(--dasc-ivory); }
+  /* The title bar has no ground of its own: the night of the sheet goes up behind it. Alone once the window is minimized. */
+  & > .window-header { background: linear-gradient(rgba(3, 7, 9, .55), transparent); border-bottom: 0; color: var(--dasc-ivory); text-shadow: 0 1px 3px #000;
+    .window-title { font-family: var(--dasc-title); font-size: 16px; letter-spacing: .03em; } }
+  &.minimized > .window-header { background: #071013 var(--dasc-night) 0 0 / 980px auto; }
   /* A container, so that the page titles can show the very piece of night they stand on. */
-  .window-content { container-type: size; box-shadow: none;
-    background: url("../../assets/sheet/band.webp") 0 0 / 334px 9px repeat-x, #071013 var(--dasc-night) 0 0 / cover no-repeat; }
+  .window-content { container-type: size; box-shadow: none; background: none;
+    &::before { content: ""; position: absolute; inset: calc(-1 * var(--dasc-bar)) 0 0; z-index: -1; pointer-events: none; border-radius: 5px;
+      background: #071013 var(--dasc-night) 0 0 / cover no-repeat; } }
   div.investigator { background: none; }
   .sheet-extras { background: none; z-index: 4; }
   .sheet-extras .button, .sheet-extras .tag { border: 0; color: var(--dasc-ivory); filter: drop-shadow(0 1px 2px #000); }
@@ -119,7 +124,7 @@
   .sheet-body > .tab > .tab-header { position: sticky; top: 0; z-index: 3; flex: 0 0 var(--dasc-head); height: var(--dasc-head); box-sizing: border-box; margin: 0 -8px; padding: 0 8px 38px; border: 0;
     background:
       url("../../assets/sheet/rule.webp") 50% 56px / min(440px, 86%) auto no-repeat,
-      #071013 var(--dasc-night) var(--dasc-night-x) var(--dasc-night-y) / max(100cqw, 125cqh) auto no-repeat;
+      #071013 var(--dasc-night) var(--dasc-night-x) var(--dasc-night-y) / var(--dasc-night-size) no-repeat;
     h2.tab-heading { margin: 4px 0 0; font: 41px/1.1 var(--dasc-title); letter-spacing: .03em; color: var(--dasc-ivory); text-shadow: 0 0 24px rgba(63, 214, 189, .5); }
     .item-control { color: var(--dasc-ivory); } }
   .section-header { border-bottom: 1px solid var(--dasc-hair); }
